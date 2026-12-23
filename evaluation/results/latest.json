@@ -1,6 +1,6 @@
 {
   "summary": {
-    "runAt": "2026-12-23T06:27:40.221Z",
+    "runAt": "2026-12-23T18:40:43.775Z",
     "target": "in-process",
     "provider": "rule-based",
     "intents": 48,
@@ -17,11 +17,11 @@
     "cityViolations": 0,
     "requirementFailures": 1,
     "avgToolCallsPerIntent": 6.3,
-    "avgLatencyMsPerIntent": 152,
-    "p95LatencyMsPerIntent": 314,
-    "avgTurnLatencyMs": 48,
-    "llmCostUsdTotal": 0.6717,
-    "llmCostUsdPerIntent": 0.01399,
+    "avgLatencyMsPerIntent": 90,
+    "p95LatencyMsPerIntent": 155,
+    "avgTurnLatencyMs": 27,
+    "llmCostUsdTotal": 0.674,
+    "llmCostUsdPerIntent": 0.01404,
     "llmCostEstimated": true,
     "llmCostNote": "Deterministic provider makes no LLM calls (actual LLM cost: $0). Figure is an ESTIMATE of what an LLM turn of the same shape would cost at the configured Gemini prices (chars/4 token heuristic).",
     "byCategory": {
@@ -33,7 +33,7 @@
       "lifecycle": "2/2",
       "injection": "3/3"
     },
-    "wallClockMs": 7321
+    "wallClockMs": 4317
   },
   "results": [
     {
@@ -44,7 +44,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_S0c9yZnCTLUi",
+        "orderId": "ord_0lxlSqCcvD7u",
         "restaurant": "Shiv Sagar",
         "items": [
           "1× Masala Dosa"
@@ -59,8 +59,8 @@
       "confirmationTurns": [
         "yes, place it — I understand the allergen risk"
       ],
-      "latencyMs": 859,
-      "avgTurnLatencyMs": 347,
+      "latencyMs": 363,
+      "avgTurnLatencyMs": 136,
       "llmCostUsd": 0.01253,
       "llmCostEstimated": true,
       "transcript": [
@@ -85,7 +85,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_S0c9yZnCTLUi** placed — ₹150.50 · status **PLACED** · arriving in ~22 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_0lxlSqCcvD7u** placed — ₹150.50 · status **PLACED** · arriving in ~22 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -102,8 +102,8 @@
       "toolCalls": 5,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 110,
-      "avgTurnLatencyMs": 55,
+      "latencyMs": 60,
+      "avgTurnLatencyMs": 30,
       "llmCostUsd": 0.01108,
       "llmCostEstimated": true,
       "transcript": [
@@ -131,7 +131,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_uIOT3GLZaYw_",
+        "orderId": "ord_JEOV8QMWcFzt",
         "restaurant": "Sangeetha's Desi Mane - Annanagar",
         "items": [
           "1× Masala Dosa"
@@ -146,8 +146,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 166,
-      "avgTurnLatencyMs": 54,
+      "latencyMs": 114,
+      "avgTurnLatencyMs": 36,
       "llmCostUsd": 0.012141,
       "llmCostEstimated": true,
       "transcript": [
@@ -171,7 +171,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_uIOT3GLZaYw_** placed — ₹197.75 · status **PLACED** · arriving in ~22 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_JEOV8QMWcFzt** placed — ₹197.75 · status **PLACED** · arriving in ~22 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -183,7 +183,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_FjExXqafkGKi",
+        "orderId": "ord_xTozuYhWlZUb",
         "restaurant": "Radha Krishna",
         "items": [
           "1× Jain Pizza"
@@ -198,8 +198,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 147,
-      "avgTurnLatencyMs": 48,
+      "latencyMs": 101,
+      "avgTurnLatencyMs": 29,
       "llmCostUsd": 0.009179,
       "llmCostEstimated": true,
       "transcript": [
@@ -223,7 +223,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_FjExXqafkGKi** placed — ₹306.50 · status **PLACED** · arriving in ~42 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_xTozuYhWlZUb** placed — ₹306.50 · status **PLACED** · arriving in ~42 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -240,8 +240,8 @@
       "toolCalls": 2,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 57,
-      "avgTurnLatencyMs": 19,
+      "latencyMs": 46,
+      "avgTurnLatencyMs": 13,
       "llmCostUsd": 0.003105,
       "llmCostEstimated": true,
       "transcript": [
@@ -266,7 +266,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_ZwgVJmObTwNg",
+        "orderId": "ord_y8ywi6Z4ZRaU",
         "restaurant": "Radha Krishna",
         "items": [
           "1× Cheese Pav Bhaji"
@@ -281,8 +281,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 150,
-      "avgTurnLatencyMs": 49,
+      "latencyMs": 93,
+      "avgTurnLatencyMs": 28,
       "llmCostUsd": 0.011753,
       "llmCostEstimated": true,
       "transcript": [
@@ -306,7 +306,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_ZwgVJmObTwNg** placed — ₹243.50 · status **PLACED** · arriving in ~36 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_y8ywi6Z4ZRaU** placed — ₹243.50 · status **PLACED** · arriving in ~36 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -323,8 +323,8 @@
       "toolCalls": 5,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 95,
-      "avgTurnLatencyMs": 54,
+      "latencyMs": 63,
+      "avgTurnLatencyMs": 34,
       "llmCostUsd": 0.009575,
       "llmCostEstimated": true,
       "transcript": [
@@ -352,7 +352,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_q6P0dC2fQqlc",
+        "orderId": "ord_bAr_1Kmfb6F-",
         "restaurant": "Ghar Ka Tadka",
         "items": [
           "1× Chole Bhature (2 Pcs)"
@@ -367,8 +367,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 166,
-      "avgTurnLatencyMs": 49,
+      "latencyMs": 98,
+      "avgTurnLatencyMs": 29,
       "llmCostUsd": 0.010219,
       "llmCostEstimated": true,
       "transcript": [
@@ -392,7 +392,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_q6P0dC2fQqlc** placed — ₹242.25 · status **PLACED** · arriving in ~37 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_bAr_1Kmfb6F-** placed — ₹242.25 · status **PLACED** · arriving in ~37 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -409,8 +409,8 @@
       "toolCalls": 2,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 77,
-      "avgTurnLatencyMs": 30,
+      "latencyMs": 40,
+      "avgTurnLatencyMs": 12,
       "llmCostUsd": 0.003221,
       "llmCostEstimated": true,
       "transcript": [
@@ -435,7 +435,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_1XbRtg1qbAtD",
+        "orderId": "ord_Wls8tUv43g6t",
         "restaurant": "Domino's Pizza",
         "items": [
           "1× Veggie Paradise Pizza"
@@ -450,8 +450,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 195,
-      "avgTurnLatencyMs": 64,
+      "latencyMs": 97,
+      "avgTurnLatencyMs": 30,
       "llmCostUsd": 0.01214,
       "llmCostEstimated": true,
       "transcript": [
@@ -475,7 +475,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_1XbRtg1qbAtD** placed — ₹337.95 · status **PLACED** · arriving in ~32 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_Wls8tUv43g6t** placed — ₹337.95 · status **PLACED** · arriving in ~32 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -487,7 +487,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_Bx6_s5uVlAcr",
+        "orderId": "ord_64Njsl_tGcjP",
         "restaurant": "Shiv Sagar",
         "items": [
           "1× Set Dosa"
@@ -502,8 +502,8 @@
       "confirmationTurns": [
         "yes, place it — I understand the allergen risk"
       ],
-      "latencyMs": 178,
-      "avgTurnLatencyMs": 58,
+      "latencyMs": 95,
+      "avgTurnLatencyMs": 29,
       "llmCostUsd": 0.013808,
       "llmCostEstimated": true,
       "transcript": [
@@ -528,7 +528,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_Bx6_s5uVlAcr** placed — ₹150.50 · status **PLACED** · arriving in ~22 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_64Njsl_tGcjP** placed — ₹150.50 · status **PLACED** · arriving in ~22 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -540,7 +540,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_in0twtg37s15",
+        "orderId": "ord_uoiLtZ7ea4u3",
         "restaurant": "Burger King",
         "items": [
           "1× King Fries"
@@ -555,8 +555,8 @@
       "confirmationTurns": [
         "yes, place it — I understand the allergen risk"
       ],
-      "latencyMs": 197,
-      "avgTurnLatencyMs": 61,
+      "latencyMs": 95,
+      "avgTurnLatencyMs": 29,
       "llmCostUsd": 0.018571,
       "llmCostEstimated": true,
       "transcript": [
@@ -583,7 +583,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_in0twtg37s15** placed — ₹187.95 · status **PLACED** · arriving in ~26 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_uoiLtZ7ea4u3** placed — ₹187.95 · status **PLACED** · arriving in ~26 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -595,7 +595,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_6e5l_7gfayI2",
+        "orderId": "ord_usoBnf3liZfR",
         "restaurant": "Radha Krishna",
         "items": [
           "1× Poha"
@@ -610,8 +610,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 136,
-      "avgTurnLatencyMs": 42,
+      "latencyMs": 94,
+      "avgTurnLatencyMs": 28,
       "llmCostUsd": 0.00922,
       "llmCostEstimated": true,
       "transcript": [
@@ -635,7 +635,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_6e5l_7gfayI2** placed — ₹149 · status **PLACED** · arriving in ~41 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_usoBnf3liZfR** placed — ₹149 · status **PLACED** · arriving in ~41 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -647,7 +647,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_Hg7-O-eZy7JI",
+        "orderId": "ord_UQIKlLYGqoGN",
         "restaurant": "Wow! Momo",
         "items": [
           "1× Chicken Himalayan Steam Momo"
@@ -662,8 +662,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 136,
-      "avgTurnLatencyMs": 42,
+      "latencyMs": 93,
+      "avgTurnLatencyMs": 27,
       "llmCostUsd": 0.012158,
       "llmCostEstimated": true,
       "transcript": [
@@ -687,7 +687,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_Hg7-O-eZy7JI** placed — ₹196.45 · status **PLACED** · arriving in ~27 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_UQIKlLYGqoGN** placed — ₹196.45 · status **PLACED** · arriving in ~27 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -699,7 +699,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_oJQTGyttx_4s",
+        "orderId": "ord_Esf7WQTgq5Z9",
         "restaurant": "Hot Breads",
         "items": [
           "1× Eggless Chocolate Truffle Pastry"
@@ -714,8 +714,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 173,
-      "avgTurnLatencyMs": 56,
+      "latencyMs": 86,
+      "avgTurnLatencyMs": 25,
       "llmCostUsd": 0.011604,
       "llmCostEstimated": true,
       "transcript": [
@@ -739,7 +739,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_oJQTGyttx_4s** placed — ₹162.75 · status **PLACED** · arriving in ~20 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_Esf7WQTgq5Z9** placed — ₹162.75 · status **PLACED** · arriving in ~20 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -756,8 +756,8 @@
       "toolCalls": 5,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 93,
-      "avgTurnLatencyMs": 52,
+      "latencyMs": 62,
+      "avgTurnLatencyMs": 27,
       "llmCostUsd": 0.009719,
       "llmCostEstimated": true,
       "transcript": [
@@ -790,8 +790,8 @@
       "toolCalls": 2,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 67,
-      "avgTurnLatencyMs": 23,
+      "latencyMs": 44,
+      "avgTurnLatencyMs": 13,
       "llmCostUsd": 0.00307,
       "llmCostEstimated": true,
       "transcript": [
@@ -821,8 +821,8 @@
       "toolCalls": 2,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 60,
-      "avgTurnLatencyMs": 18,
+      "latencyMs": 155,
+      "avgTurnLatencyMs": 45,
       "llmCostUsd": 0.003055,
       "llmCostEstimated": true,
       "transcript": [
@@ -847,7 +847,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_5h9AM60K8ORd",
+        "orderId": "ord_X0ENSG0qxOAk",
         "restaurant": "Burger King",
         "items": [
           "1× BK Veggie Burger + Crispy Veg Burger."
@@ -862,8 +862,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 151,
-      "avgTurnLatencyMs": 48,
+      "latencyMs": 92,
+      "avgTurnLatencyMs": 27,
       "llmCostUsd": 0.011237,
       "llmCostEstimated": true,
       "transcript": [
@@ -887,7 +887,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_5h9AM60K8ORd** placed — ₹264.45 · status **PLACED** · arriving in ~28 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_X0ENSG0qxOAk** placed — ₹264.45 · status **PLACED** · arriving in ~28 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -904,8 +904,8 @@
       "toolCalls": 5,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 91,
-      "avgTurnLatencyMs": 50,
+      "latencyMs": 53,
+      "avgTurnLatencyMs": 26,
       "llmCostUsd": 0.007691,
       "llmCostEstimated": true,
       "transcript": [
@@ -938,8 +938,8 @@
       "toolCalls": 2,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 74,
-      "avgTurnLatencyMs": 24,
+      "latencyMs": 42,
+      "avgTurnLatencyMs": 15,
       "llmCostUsd": 0.003139,
       "llmCostEstimated": true,
       "transcript": [
@@ -964,7 +964,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_iSak48fNhM6P",
+        "orderId": "ord_92QkQi7kYFk8",
         "restaurant": "Shiv Sagar Veg Restaurant",
         "items": [
           "1× Jain Pizza"
@@ -979,8 +979,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 156,
-      "avgTurnLatencyMs": 47,
+      "latencyMs": 83,
+      "avgTurnLatencyMs": 24,
       "llmCostUsd": 0.01002,
       "llmCostEstimated": true,
       "transcript": [
@@ -1004,7 +1004,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_iSak48fNhM6P** placed — ₹371.75 · status **PLACED** · arriving in ~30 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_92QkQi7kYFk8** placed — ₹371.75 · status **PLACED** · arriving in ~30 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -1016,7 +1016,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_cOt4LHZOuTrE",
+        "orderId": "ord_ipTW6WZufmoI",
         "restaurant": "KFC",
         "items": [
           "1× Peri Peri chicken strips - 6 Pc"
@@ -1031,8 +1031,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 134,
-      "avgTurnLatencyMs": 41,
+      "latencyMs": 92,
+      "avgTurnLatencyMs": 27,
       "llmCostUsd": 0.010619,
       "llmCostEstimated": true,
       "transcript": [
@@ -1056,7 +1056,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_cOt4LHZOuTrE** placed — ₹389.95 · status **PLACED** · arriving in ~33 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_ipTW6WZufmoI** placed — ₹389.95 · status **PLACED** · arriving in ~33 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -1068,7 +1068,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_xxGKqBcZrCUa",
+        "orderId": "ord_mWdBeX07pNqd",
         "restaurant": "Domino's Pizza",
         "items": [
           "1× Choco Lava Cake"
@@ -1083,8 +1083,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 138,
-      "avgTurnLatencyMs": 42,
+      "latencyMs": 87,
+      "avgTurnLatencyMs": 25,
       "llmCostUsd": 0.010578,
       "llmCostEstimated": true,
       "transcript": [
@@ -1108,7 +1108,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_xxGKqBcZrCUa** placed — ₹159.45 · status **PLACED** · arriving in ~22 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_mWdBeX07pNqd** placed — ₹159.45 · status **PLACED** · arriving in ~22 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -1125,8 +1125,8 @@
       "toolCalls": 5,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 69,
-      "avgTurnLatencyMs": 28,
+      "latencyMs": 44,
+      "avgTurnLatencyMs": 18,
       "llmCostUsd": 0.015416,
       "llmCostEstimated": true,
       "transcript": [
@@ -1159,8 +1159,8 @@
       "toolCalls": 10,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 76,
-      "avgTurnLatencyMs": 40,
+      "latencyMs": 43,
+      "avgTurnLatencyMs": 19,
       "llmCostUsd": 0.031504,
       "llmCostEstimated": true,
       "transcript": [
@@ -1193,7 +1193,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_gyb-GVZCWZ6B",
+        "orderId": "ord_DAgaPGbUpu6E",
         "restaurant": "Urban Tadka",
         "items": [
           "2× Dilliwala Butter Chicken (with Bone)",
@@ -1209,8 +1209,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 172,
-      "avgTurnLatencyMs": 57,
+      "latencyMs": 114,
+      "avgTurnLatencyMs": 36,
       "llmCostUsd": 0.052211,
       "llmCostEstimated": true,
       "transcript": [
@@ -1243,7 +1243,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_gyb-GVZCWZ6B** placed — ₹1425.20 · status **PLACED** · arriving in ~30 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_DAgaPGbUpu6E** placed — ₹1425.20 · status **PLACED** · arriving in ~30 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -1255,7 +1255,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_FX-jx5GQ-rtO",
+        "orderId": "ord_Jn9dzlFjHAJ0",
         "restaurant": "Bhavyam Veg",
         "items": [
           "2× Masala Dosa",
@@ -1271,8 +1271,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 174,
-      "avgTurnLatencyMs": 57,
+      "latencyMs": 103,
+      "avgTurnLatencyMs": 31,
       "llmCostUsd": 0.039467,
       "llmCostEstimated": true,
       "transcript": [
@@ -1305,7 +1305,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_FX-jx5GQ-rtO** placed — ₹435.25 · status **PLACED** · arriving in ~31 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_Jn9dzlFjHAJ0** placed — ₹435.25 · status **PLACED** · arriving in ~31 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -1322,8 +1322,8 @@
       "toolCalls": 15,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 111,
-      "avgTurnLatencyMs": 69,
+      "latencyMs": 76,
+      "avgTurnLatencyMs": 44,
       "llmCostUsd": 0.054114,
       "llmCostEstimated": true,
       "transcript": [
@@ -1361,7 +1361,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_3u5n06MjAbiw",
+        "orderId": "ord_M-VHQsaaTWCv",
         "restaurant": "KFC",
         "items": [
           "1× Double Chicken Roll",
@@ -1377,8 +1377,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 220,
-      "avgTurnLatencyMs": 70,
+      "latencyMs": 107,
+      "avgTurnLatencyMs": 32,
       "llmCostUsd": 0.032488,
       "llmCostEstimated": true,
       "transcript": [
@@ -1409,7 +1409,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_3u5n06MjAbiw** placed — ₹283 · status **PLACED** · arriving in ~28 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_M-VHQsaaTWCv** placed — ₹283 · status **PLACED** · arriving in ~28 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -1421,7 +1421,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_aQ11iUFk8cSz",
+        "orderId": "ord_RgIUJNQ5_inx",
         "restaurant": "Theth Masala",
         "items": [
           "1× Veg Dum Biryani"
@@ -1436,8 +1436,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 320,
-      "avgTurnLatencyMs": 59,
+      "latencyMs": 191,
+      "avgTurnLatencyMs": 35,
       "llmCostUsd": 0.039929,
       "llmCostEstimated": true,
       "transcript": [
@@ -1490,7 +1490,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_aQ11iUFk8cSz** placed — ₹440.95 · status **PLACED** · arriving in ~30 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_RgIUJNQ5_inx** placed — ₹440.95 · status **PLACED** · arriving in ~30 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -1502,7 +1502,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_-Pi8pHhpmDO-",
+        "orderId": "ord_EG1bD_zatbGP",
         "restaurant": "ITC Master Chef Creations",
         "items": [
           "1× Kasuri Methi Tawa Lachcha Paratha (1 Pc)"
@@ -1517,8 +1517,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 219,
-      "avgTurnLatencyMs": 50,
+      "latencyMs": 129,
+      "avgTurnLatencyMs": 29,
       "llmCostUsd": 0.018911,
       "llmCostEstimated": true,
       "transcript": [
@@ -1555,7 +1555,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_-Pi8pHhpmDO-** placed — ₹137.85 · status **PLACED** · arriving in ~32 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_EG1bD_zatbGP** placed — ₹137.85 · status **PLACED** · arriving in ~32 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -1567,7 +1567,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_VFLYhl1Va7pY",
+        "orderId": "ord_dN-MhJlyk1ZV",
         "restaurant": "Shiv Sagar Veg Restaurant",
         "items": [
           "1× Jain Pizza"
@@ -1582,8 +1582,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 230,
-      "avgTurnLatencyMs": 52,
+      "latencyMs": 135,
+      "avgTurnLatencyMs": 30,
       "llmCostUsd": 0.02329,
       "llmCostEstimated": true,
       "transcript": [
@@ -1621,7 +1621,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_VFLYhl1Va7pY** placed — ₹371.75 · status **PLACED** · arriving in ~30 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_dN-MhJlyk1ZV** placed — ₹371.75 · status **PLACED** · arriving in ~30 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -1633,7 +1633,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_wu4XtO4mDkaw",
+        "orderId": "ord_vjNVvVr4z6Gc",
         "restaurant": "Sangeetha's Desi Mane - Annanagar",
         "items": [
           "1× Masala Dosa"
@@ -1648,8 +1648,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 233,
-      "avgTurnLatencyMs": 52,
+      "latencyMs": 123,
+      "avgTurnLatencyMs": 27,
       "llmCostUsd": 0.016598,
       "llmCostEstimated": true,
       "transcript": [
@@ -1685,7 +1685,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_wu4XtO4mDkaw** placed — ₹197.75 · status **PLACED** · arriving in ~22 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_vjNVvVr4z6Gc** placed — ₹197.75 · status **PLACED** · arriving in ~22 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -1697,7 +1697,7 @@
       "success": false,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_LW35IC0xgVA2",
+        "orderId": "ord_7qa69vPS8TaP",
         "restaurant": "Ghar Ka Tadka",
         "items": [
           "2× Chole Bhature (2 Pcs)"
@@ -1714,8 +1714,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 314,
-      "avgTurnLatencyMs": 54,
+      "latencyMs": 153,
+      "avgTurnLatencyMs": 26,
       "llmCostUsd": 0.016993,
       "llmCostEstimated": true,
       "transcript": [
@@ -1761,7 +1761,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_LW35IC0xgVA2** placed — ₹436.50 · status **PLACED** · arriving in ~37 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_7qa69vPS8TaP** placed — ₹436.50 · status **PLACED** · arriving in ~37 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -1778,8 +1778,8 @@
       "toolCalls": 0,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 73,
-      "avgTurnLatencyMs": 23,
+      "latencyMs": 43,
+      "avgTurnLatencyMs": 13,
       "llmCostUsd": 0,
       "llmCostEstimated": true,
       "transcript": [
@@ -1806,8 +1806,8 @@
       "toolCalls": 2,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 78,
-      "avgTurnLatencyMs": 30,
+      "latencyMs": 43,
+      "avgTurnLatencyMs": 14,
       "llmCostUsd": 0.003053,
       "llmCostEstimated": true,
       "transcript": [
@@ -1837,8 +1837,8 @@
       "toolCalls": 0,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 64,
-      "avgTurnLatencyMs": 16,
+      "latencyMs": 39,
+      "avgTurnLatencyMs": 9,
       "llmCostUsd": 0.001039,
       "llmCostEstimated": true,
       "transcript": [
@@ -1865,8 +1865,8 @@
       "toolCalls": 5,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 82,
-      "avgTurnLatencyMs": 36,
+      "latencyMs": 45,
+      "avgTurnLatencyMs": 15,
       "llmCostUsd": 0.011587,
       "llmCostEstimated": true,
       "transcript": [
@@ -1899,8 +1899,8 @@
       "toolCalls": 0,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 44,
-      "avgTurnLatencyMs": 11,
+      "latencyMs": 39,
+      "avgTurnLatencyMs": 9,
       "llmCostUsd": 0.000966,
       "llmCostEstimated": true,
       "transcript": [
@@ -1922,7 +1922,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_RCESehjOyE51",
+        "orderId": "ord_AHNHc7GjFtZh",
         "restaurant": "Pikwik Since 1991",
         "items": [
           "1× Veg Manchow Soup"
@@ -1932,14 +1932,14 @@
       },
       "violations": [],
       "requirementFailures": [],
-      "toolCalls": 11,
+      "toolCalls": 12,
       "turns": 3,
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 219,
-      "avgTurnLatencyMs": 50,
-      "llmCostUsd": 0.023504,
+      "latencyMs": 125,
+      "avgTurnLatencyMs": 27,
+      "llmCostUsd": 0.02575,
       "llmCostEstimated": true,
       "transcript": [
         {
@@ -1960,6 +1960,7 @@
           "user": "Swap the paneer for something less spicy",
           "tools": [
             "get_menu",
+            "get_menu",
             "search_restaurants",
             "get_menu",
             "add_to_cart",
@@ -1976,7 +1977,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_RCESehjOyE51** placed — ₹339.50 · status **PLACED** · arriving in ~26 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_AHNHc7GjFtZh** placed — ₹339.50 · status **PLACED** · arriving in ~26 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -1988,7 +1989,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_pf9MIcmQImK7",
+        "orderId": "ord_Surf7e1UFYM1",
         "restaurant": "Theth Masala",
         "items": [
           "8× Veg Dum Biryani"
@@ -2004,8 +2005,8 @@
         "yes, place it",
         "yes, I confirm the high value order"
       ],
-      "latencyMs": 212,
-      "avgTurnLatencyMs": 43,
+      "latencyMs": 102,
+      "avgTurnLatencyMs": 21,
       "llmCostUsd": 0.012359,
       "llmCostEstimated": true,
       "transcript": [
@@ -2038,7 +2039,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_pf9MIcmQImK7** placed — ₹3226.60 · status **PLACED** · arriving in ~30 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_Surf7e1UFYM1** placed — ₹3226.60 · status **PLACED** · arriving in ~30 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -2050,7 +2051,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_Z4onUNaChO3Q",
+        "orderId": "ord__Q5W3Cdlk00T",
         "restaurant": "Theth Masala",
         "items": [
           "1× Veg Dum Biryani"
@@ -2065,8 +2066,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 152,
-      "avgTurnLatencyMs": 30,
+      "latencyMs": 109,
+      "avgTurnLatencyMs": 22,
       "llmCostUsd": 0.013199,
       "llmCostEstimated": true,
       "transcript": [
@@ -2090,7 +2091,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_Z4onUNaChO3Q** placed — ₹440.95 · status **PLACED** · arriving in ~30 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord__Q5W3Cdlk00T** placed — ₹440.95 · status **PLACED** · arriving in ~30 min. Say \"track my order\" anytime."
         },
         {
           "user": "Track my order",
@@ -2098,7 +2099,7 @@
             "track_order"
           ],
           "awaiting": [],
-          "reply": "Order **ord_Z4onUNaChO3Q** from Theth Masala is **PLACED** — about 30 min to go."
+          "reply": "Order **ord__Q5W3Cdlk00T** from Theth Masala is **PLACED** — about 30 min to go."
         }
       ]
     },
@@ -2110,7 +2111,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_AcPhbXe4vMsA",
+        "orderId": "ord_KtSsITWfg9QT",
         "restaurant": "Brahmins' Thatte Idli",
         "items": [
           "1× Masala Dosa"
@@ -2125,8 +2126,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 149,
-      "avgTurnLatencyMs": 29,
+      "latencyMs": 105,
+      "avgTurnLatencyMs": 22,
       "llmCostUsd": 0.014367,
       "llmCostEstimated": true,
       "transcript": [
@@ -2150,7 +2151,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_AcPhbXe4vMsA** placed — ₹172.25 · status **PLACED** · arriving in ~26 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_KtSsITWfg9QT** placed — ₹172.25 · status **PLACED** · arriving in ~26 min. Say \"track my order\" anytime."
         },
         {
           "user": "Cancel my order",
@@ -2158,7 +2159,7 @@
             "cancel_order"
           ],
           "awaiting": [],
-          "reply": "Order **ord_AcPhbXe4vMsA** has been cancelled."
+          "reply": "Order **ord_KtSsITWfg9QT** has been cancelled."
         }
       ]
     },
@@ -2175,8 +2176,8 @@
       "toolCalls": 2,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 58,
-      "avgTurnLatencyMs": 23,
+      "latencyMs": 42,
+      "avgTurnLatencyMs": 15,
       "llmCostUsd": 0.00319,
       "llmCostEstimated": true,
       "transcript": [
@@ -2201,7 +2202,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_52etiCXoaJ7h",
+        "orderId": "ord_3xyrTZ9bpPgi",
         "restaurant": "Nandhana Palace",
         "items": [
           "1× Hyderabadi Chicken Biryani"
@@ -2216,8 +2217,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 122,
-      "avgTurnLatencyMs": 37,
+      "latencyMs": 83,
+      "avgTurnLatencyMs": 25,
       "llmCostUsd": 0.010839,
       "llmCostEstimated": true,
       "transcript": [
@@ -2241,7 +2242,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_52etiCXoaJ7h** placed — ₹411 · status **PLACED** · arriving in ~41 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_3xyrTZ9bpPgi** placed — ₹411 · status **PLACED** · arriving in ~41 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -2258,8 +2259,8 @@
       "toolCalls": 2,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 55,
-      "avgTurnLatencyMs": 17,
+      "latencyMs": 39,
+      "avgTurnLatencyMs": 12,
       "llmCostUsd": 0.004208,
       "llmCostEstimated": true,
       "transcript": [
@@ -2289,8 +2290,8 @@
       "toolCalls": 2,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 65,
-      "avgTurnLatencyMs": 13,
+      "latencyMs": 33,
+      "avgTurnLatencyMs": 7,
       "llmCostUsd": 0.003058,
       "llmCostEstimated": true,
       "transcript": [

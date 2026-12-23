@@ -1083,6 +1083,8 @@ export class RuleBasedProvider implements Provider {
     const SIDE = /\b(naan|roti|paratha|kulcha|bread|raita|salad|papad|chutney|drinks?|beverages?|juice|lassi|soda|shake|desserts?|sweets?|ice cream|sides?|add[- ]?ons?|extras?|rice)\b/i;
     const targetIsSide = SIDE.test(`${target.name} ${target.category ?? ''}`);
     const isSide = (d: any) => SIDE.test(`${d.name} ${d.category ?? ''}`);
+    const NOT_A_MEAL = /\b(ice ?creams?|desserts?|sweets?|mithai|cakes?|pastr(y|ies)|shakes?|juices?|beverages?|drinks?|kulfi|falooda|anjeer|chocolates?|cookies?|brownies?|sundae|scoops?|payasam|kheer|halwa|ladoo|laddu|jamun|\d+\s*(ml|gm?s?|kg))\b/i;
+    const notAMeal = (d: any) => isSide(d) || NOT_A_MEAL.test(`${d.name} ${d.category ?? ''}`);
     let pick: any = null;
     for (const args of tries) {
       const m = await runTool(ctx, 'get_menu', args);
@@ -1092,14 +1094,16 @@ export class RuleBasedProvider implements Provider {
       const similarity = (d: any) =>
         scoreDish(d, { query: main ?? '', quantity: 1 }, relaxed) + (d.diet === target.diet ? 2 : 0) + tokenHits(d.name, target.name.toLowerCase().replace(/[^a-z ]/g, ' ')) * 0.7 - Math.abs(d.price - target.unitPrice) / 400 - (!targetIsSide && SIDE.test(`${d.name} ${d.category ?? ''}`) ? 4 : 0) + (d.category && d.category === target.category ? 1.5 : 0);
       cands.sort((a, b) => similarity(b) - similarity(a));
-      if (cands.length) {
-        pick = cands[0];
-        break;
+      // a main dish is replaced by a main dish; a side/sweet is kept only as a last resort (and checked below)
+      const best = targetIsSide ? cands[0] : cands.find((d) => !notAMeal(d)) ?? cands[0];
+      if (best) {
+        pick = best;
+        if (targetIsSide || !notAMeal(best)) break;
       }
     }
     // only a side is left here (e.g. a bread for a curry): look for a proper dish at another Twiggy restaurant instead
     let moved: { restaurantId: string; name: string } | null = null;
-    if ((!pick || (!targetIsSide && isSide(pick))) && cart.items.length === 1) {
+    if ((!pick || (!targetIsSide && notAMeal(pick))) && cart.items.length === 1) {
       const c2: Constraints = { ...(ctx.state.constraints ?? {}), minSpice: less ? undefined : ctx.state.constraints?.minSpice, maxSpice: less ? ctx.state.constraints?.maxSpice : undefined };
       // the whole order (taxes + fees included) must still fit the budget
       const cap = this.perItemCap(c2.budget ?? user.defaultBudget, target.quantity);
@@ -1108,8 +1112,7 @@ export class RuleBasedProvider implements Provider {
       const mainCuisine = (target.cuisines ?? []).find((x: string) => !NON_MAIN.has(x));
       let r = mainCuisine ? await runTool(ctx, 'search_restaurants', { ...base, cuisine: mainCuisine }) : null;
       if (!r?.ok || !(r.data.restaurants as any[]).some((x) => x.kind !== 'store')) r = await runTool(ctx, 'search_restaurants', base);
-      const NOT_A_MEAL = /\b(ice ?creams?|desserts?|sweets?|mithai|cakes?|pastr(y|ies)|shakes?|juices?|beverages?|drinks?|kulfi|falooda|anjeer|chocolates?|cookies?|brownies?|sundae|scoops?|\d+\s*(ml|gm?s?|kg))\b/i;
-      const isMeal = (d: any) => !isSide(d) && !NOT_A_MEAL.test(`${d.name} ${d.category ?? ''}`) && !(d.cuisines ?? []).every((x: string) => NON_MAIN.has(x));
+      const isMeal = (d: any) => !notAMeal(d) && !(d.cuisines ?? []).every((x: string) => NON_MAIN.has(x));
       const kitchens = r.ok ? (r.data.restaurants as any[]).filter((x) => x.kind !== 'store' && (x.cuisines ?? []).some((cu: string) => !NON_MAIN.has(cu))) : [];
       for (const rest of kitchens) {
         const m = await runTool(ctx, 'get_menu', { restaurantId: rest.restaurantId, ...spiceArgs, limit: 60 });
@@ -1121,9 +1124,11 @@ export class RuleBasedProvider implements Provider {
         }
       }
     }
-    if (!pick) {
-      say(`No ${less ? 'milder' : 'spicier'} option for **${target.name}** here. Say "another restaurant" to look elsewhere.`);
-      return ['clarification'];
+    if (!pick || (!targetIsSide && !moved && notAMeal(pick))) {
+      // never swap a main dish for a sweet, drink or side: say so and leave the cart as it is
+      const what = `${less ? 'milder' : 'spicier'} main dish${avoid.length ? ` without ${avoid.join(' ')}` : ''}`;
+      say(`I couldn't find a ${what} ${less && cur <= 1 ? `(**${target.name}** is already mild)` : ''} at **${cart.restaurant.name}** or other Twiggy restaurants nearby, so your cart is unchanged. Try "something cheaper", "show more options", or name a dish.`.replace(/\s+\(/, ' (').replace(/\s{2,}/g, ' '));
+      return this.previewAndPropose(ctx, user, say);
     }
     if (moved) {
       const add = await runTool(ctx, 'add_to_cart', { dishId: pick.dishId, quantity: target.quantity, mode: 'set', replaceCart: true });

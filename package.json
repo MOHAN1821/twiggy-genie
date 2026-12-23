@@ -2,7 +2,7 @@
   "name": "twiggy-genie",
   "version": "1.0.0",
   "private": true,
-  "description": "Twiggy + Genie \u2014 AI-First Food Ordering Platform (Commerce API + remote MCP server + Genie AI agent)",
+  "description": "Twiggy + Genie — AI-First Food Ordering Platform (Commerce API + remote MCP server + Genie AI agent)",
   "type": "module",
   "engines": {
     "node": ">=20.10"
@@ -40,14 +40,12 @@
     "@modelcontextprotocol/sdk": "^1.32.3",
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
-    "csv-parse": "^6.1.0",
     "dotenv": "^17.2.3",
-    "exceljs": "^4.4.0",
     "express": "^5.2.1",
     "express-rate-limit": "^8.2.1",
     "helmet": "^8.1.0",
     "jsonwebtoken": "^9.0.3",
-    "mongoose": "^8.19.0",
+    "mongoose": "^9.13.6",
     "nodemailer": "^10.6.10",
     "pino": "^10.0.0",
     "pino-http": "^11.0.0",
@@ -63,10 +61,16 @@
     "@types/nodemailer": "^8.0.2",
     "@types/supertest": "^6.0.3",
     "concurrently": "^9.2.1",
-    "mongodb-memory-server-core": "^10.2.3",
+    "csv-parse": "^7.0.3",
+    "exceljs": "^4.4.0",
+    "mongodb-memory-server-core": "^12.1.0",
     "supertest": "^7.1.4",
     "tsx": "^4.20.6",
     "typescript": "~5.9.3",
-    "vitest": "^3.2.4"
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "unzipper": "^0.12.5",
+    "uuid": "^11.1.1"
   }
 }

@@ -439,7 +439,7 @@ Outputs: terminal report, `evaluation/results/latest.json` (+ timestamped copy, 
 Numbers below were measured on the default 6-city catalogue (`--profile challenge`).
 
 <!-- EVAL:START -->
-_Last run: 2026-12-23T06:27:40.221Z · target: in-process · provider: rule-based · 48 intents (generated (scripts/generate-intents.ts) — not the official challenge intents)_
+_Last run: 2026-12-23T18:40:43.775Z · target: in-process · provider: rule-based · 48 intents (generated (scripts/generate-intents.ts) — not the official challenge intents)_
 
 | Metric | Value |
 |---|---|
@@ -450,9 +450,9 @@ _Last run: 2026-12-23T06:27:40.221Z · target: in-process · provider: rule-base
 | ETA / spice / city violations | 0 / 0 / 0 |
 | Requirement failures | 1 |
 | Avg tool calls per intent | 6.3 |
-| Avg / p95 latency per intent | 152 ms / 314 ms |
-| Avg latency per agent turn | 48 ms |
-| LLM cost | $0.6717 total, $0.01399/intent (estimate — see note) |
+| Avg / p95 latency per intent | 90 ms / 155 ms |
+| Avg latency per agent turn | 27 ms |
+| LLM cost | $0.674 total, $0.01404/intent (estimate — see note) |
 | By category | single 25/25, multi_item 5/5, multi_turn 5/6, edge 4/4, safety 3/3, lifecycle 2/2, injection 3/3 |
 
 > Deterministic provider makes no LLM calls (actual LLM cost: $0). Figure is an ESTIMATE of what an LLM turn of the same shape would cost at the configured Gemini prices (chars/4 token heuristic).

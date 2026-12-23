@@ -43,7 +43,8 @@ test('Sign up; address form offers current location AND manual entry; Deliver to
   await expect(page.getByTestId('toasts')).toContainText('Delivering to Visakhapatnam');
   // Visakhapatnam's real partner menus (data/partners/visakhapatnam.csv) — never restaurants from another city
   await expect(page.getByRole('heading', { name: /restaurants? in Visakhapatnam/ })).toBeVisible();
-  await expect(page.locator('main')).toContainText('Suchi Ruchi Restaurant');
+  // one of the two real Visakhapatnam partners (Suchi Ruchi closes at 22:00, so at night only Sri Sai Ram's is listed)
+  await expect(page.locator('main')).toContainText(/Suchi Ruchi Restaurant|Sri Sai Ram's Sun Rise Restaurant/);
   await expect(page.locator('main')).not.toContainText('Kolkata');
   const cards = page.getByTestId('restaurant-card');
   await expect(cards.first()).toBeVisible();
