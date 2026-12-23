@@ -19,7 +19,7 @@ export interface SupportedCity {
   radiusKm: number;
 }
 
-/** Known cities: state, PIN pattern, centre, metro radius. The default six are first. */
+/** Known cities: state, PIN pattern, centre, metro radius. The default seven are first: the official dataset's six cities (Bengaluru, Mumbai, Delhi, Hyderabad, Chennai, Pune) plus Visakhapatnam (real partner menus). */
 const KNOWN_CITIES: readonly SupportedCity[] = [
   { city: 'Visakhapatnam', cityKey: 'visakhapatnam', state: 'Andhra Pradesh', pinPattern: /^53[01]\d{3}$/, pinHint: '530xxx–531xxx', center: { lat: 17.6868, lng: 83.2185 }, radiusKm: 30 },
   { city: 'Bengaluru', cityKey: 'bengaluru', state: 'Karnataka', pinPattern: /^56[0-2]\d{3}$/, pinHint: '560xxx–562xxx', center: { lat: 12.9716, lng: 77.5946 }, radiusKm: 35 },
@@ -27,8 +27,8 @@ const KNOWN_CITIES: readonly SupportedCity[] = [
   { city: 'New Delhi', cityKey: 'new delhi', state: 'Delhi', pinPattern: /^110\d{3}$/, pinHint: '110xxx', center: { lat: 28.6139, lng: 77.209 }, radiusKm: 30 },
   { city: 'Mumbai', cityKey: 'mumbai', state: 'Maharashtra', pinPattern: /^40[01]\d{3}$/, pinHint: '400xxx–401xxx', center: { lat: 19.076, lng: 72.8777 }, radiusKm: 40 },
   { city: 'Hyderabad', cityKey: 'hyderabad', state: 'Telangana', pinPattern: /^50[0-2]\d{3}$/, pinHint: '500xxx–502xxx', center: { lat: 17.385, lng: 78.4867 }, radiusKm: 35 },
-  // used only when SUPPORTED_CITIES in .env names them (e.g. to match the official challenge dataset)
   { city: 'Pune', cityKey: 'pune', state: 'Maharashtra', pinPattern: /^41[1-2]\d{3}$/, pinHint: '411xxx–412xxx', center: { lat: 18.5204, lng: 73.8567 }, radiusKm: 30 },
+  // used only when SUPPORTED_CITIES in .env names them (e.g. to match the official challenge dataset)
   { city: 'Kolkata', cityKey: 'kolkata', state: 'West Bengal', pinPattern: /^7[01]\d{4}$/, pinHint: '700xxx–711xxx', center: { lat: 22.5726, lng: 88.3639 }, radiusKm: 30 },
   { city: 'Ahmedabad', cityKey: 'ahmedabad', state: 'Gujarat', pinPattern: /^38[0-2]\d{3}$/, pinHint: '380xxx–382xxx', center: { lat: 23.0225, lng: 72.5714 }, radiusKm: 30 },
   { city: 'Jaipur', cityKey: 'jaipur', state: 'Rajasthan', pinPattern: /^30[23]\d{3}$/, pinHint: '302xxx–303xxx', center: { lat: 26.9124, lng: 75.7873 }, radiusKm: 30 },
@@ -46,7 +46,7 @@ const KNOWN_CITIES: readonly SupportedCity[] = [
  */
 function configuredCities(): SupportedCity[] {
   const raw = (process.env.SUPPORTED_CITIES ?? '').trim();
-  const defaults = KNOWN_CITIES.slice(0, 6) as SupportedCity[];
+  const defaults = KNOWN_CITIES.slice(0, 7) as SupportedCity[];
   if (!raw) return defaults;
   const out: SupportedCity[] = [];
   for (const part of raw.split(',').map((x) => x.trim()).filter(Boolean)) {

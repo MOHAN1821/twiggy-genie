@@ -13,6 +13,7 @@ const CITIES = [
   { city: 'New Delhi', state: 'Delhi', street: 'Janpath', locality: 'Connaught Place', pin: '110001', menus: true },
   { city: 'Mumbai', state: 'Maharashtra', street: 'Bandra Kurla Complex', locality: 'Bandra East', pin: '400051', menus: true },
   { city: 'Hyderabad', state: 'Telangana', street: 'Hitech City Main Road', locality: 'Madhapur', pin: '500081', menus: true },
+  { city: 'Pune', state: 'Maharashtra', street: 'FC Road', locality: 'Shivajinagar', pin: '411005', menus: true },
 ];
 
 test.beforeAll(async ({ browser }) => {
@@ -26,8 +27,8 @@ test.beforeAll(async ({ browser }) => {
   await page.waitForURL('**/addresses?setup=1');
 });
 
-test('address form: City is a dropdown of exactly the six cities; state follows; wrong-city PIN is refused', async () => {
-  await expect(page.locator('#a-city option')).toHaveCount(7);
+test('address form: City is a dropdown of the seven served cities; state follows; wrong-city PIN is refused', async () => {
+  await expect(page.locator('#a-city option')).toHaveCount(8); // placeholder + 7 cities
   const opts = await page.locator('#a-city option').evaluateAll((els) => els.map((e) => (e.textContent ?? '').trim()));
   expect(opts.map((o) => o.replace(/\s*\(.*\)$/, '')).filter((o) => o !== 'Choose a city')).toEqual(CITIES.map((c) => c.city));
   expect(opts.join(' ')).not.toMatch(/Kolkata/);
@@ -63,7 +64,8 @@ for (const c of CITIES) {
 
     // Discover: results only for this city
     await page.goto('/discover');
-    if (c.menus) await expect(page.getByRole('heading', { name: new RegExp(`restaurants? in ${c.city}`) })).toBeVisible();
+    // the organisers' dataset names the city "Delhi"; addresses use "New Delhi"
+    if (c.menus) await expect(page.getByRole('heading', { name: new RegExp(`restaurants? in ${c.city === 'New Delhi' ? '(New )?Delhi' : c.city}`) })).toBeVisible();
     else await expect(page.getByTestId('store-only-notice')).toContainText(`no partner restaurant menus in ${c.city}`);
     await page.getByLabel('Search restaurants and dishes').fill('biryani');
     await page.keyboard.press('Escape');
@@ -79,17 +81,17 @@ for (const c of CITIES) {
     const input = page.getByPlaceholder(/Ask for any food/);
     await input.fill('Find biryani');
     await input.press('Enter');
-    await expect(page.getByText(new RegExp(`for ${c.city}`)).first()).toBeVisible({ timeout: 20000 });
+    await expect(page.getByText(new RegExp(`for ${c.city === 'New Delhi' ? '(New )?Delhi' : c.city}`)).first()).toBeVisible({ timeout: 20000 });
     await expect(page.getByText('search_food_catalog').first()).toBeVisible();
   });
 }
 
-test('Genie: an unsupported city asks for one of the six and searches nothing', async () => {
+test('Genie: an unsupported city asks for one of the served cities and searches nothing', async () => {
   await page.goto('/genie');
   const input = page.getByPlaceholder(/Ask for any food/);
   await input.fill('Find pizza in Kolkata');
   await input.press('Enter');
   await expect(page.getByText(/delivers only in/).first()).toBeVisible({ timeout: 15000 });
-  await expect(page.getByText(/Which of these six cities should I use/).first()).toBeVisible();
+  await expect(page.getByText(/Which of these (six|seven|\d+) cities should I use/).first()).toBeVisible();
   expect(errors).toEqual([]);
 });

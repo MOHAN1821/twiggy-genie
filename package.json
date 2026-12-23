@@ -25,6 +25,7 @@
     "mcp:inspect": "npx @modelcontextprotocol/inspector",
     "build:all": "npm --prefix frontend ci && npm --prefix frontend run build && npm run build",
     "eval:readme": "tsx evaluation/run-eval.ts --update-readme",
+    "eval:own": "tsx evaluation/run-eval.ts --intents evaluation/intents.json",
     "test:fixture": "tsx scripts/make-test-fixture.ts",
     "dev:all": "concurrently -k -n api,web -c blue,magenta \"npm run dev\" \"npm run frontend:dev\"",
     "test:all": "npm test && npm --prefix frontend test",
@@ -32,7 +33,8 @@
     "maps:check": "tsx scripts/check-maps.ts",
     "test:e2e": "playwright test -c e2e/playwright.config.ts",
     "cities:verify": "tsx scripts/verify-cities.ts",
-    "seed": "tsx scripts/import-dataset.ts --dir data/challenge && tsx scripts/import-partners.ts --in data/partners",
+    "seed": "tsx scripts/import-official.ts --in data/official && tsx scripts/import-partners.ts --in data/partners",
+    "seed:public": "tsx scripts/import-dataset.ts --dir data/challenge && tsx scripts/import-partners.ts --in data/partners",
     "dataset:export-challenge": "tsx scripts/export-challenge.ts",
     "partners:import": "tsx scripts/import-partners.ts"
   },

@@ -115,13 +115,17 @@ test('Cart: persists after refresh; quantity, remove, totals recalculated', asyn
   await page.waitForTimeout(700);
   const after = (await apiJson('/api/cart')).body.cart;
   expect(after.pricing.subtotal).toBeGreaterThan(before.pricing.subtotal);
-  await page.getByRole('button', { name: `Remove ${after.items[after.items.length - 1].name}` }).click();
+  // the organisers' data has duplicate dish names in one restaurant (two "Fish Fry"), so pick the last such button
+  await page.getByRole('button', { name: `Remove ${after.items[after.items.length - 1].name}` }).last().click();
   await page.waitForTimeout(700);
   expect((await apiJson('/api/cart')).body.cart.items).toHaveLength(after.items.length - 1);
 });
 
 test('Checkout (Cash on Delivery): one click = one order → confirmation → track → cancel', async () => {
   await page.goto('/checkout');
+  // the organisers' prices are higher than the old catalogue's: raise this order's budget (under ₹2,000) first
+  await page.getByRole('spinbutton').first().fill('1999');
+  await page.getByRole('button', { name: 'Recalculate' }).click();
   await expect(page.getByTestId('payment-methods')).toBeVisible();
   await expect(page.getByTestId('checkout-address')).toContainText('Hitech City Main Road');
   const ordersBefore = (await apiJson('/api/orders')).body.orders.length;

@@ -14,6 +14,8 @@ export function isOpenNow(r: { isOpen?: boolean | null; openingHours?: any }, no
   if (r.isOpen === false) return false;
   const h = r.openingHours;
   if (!h || typeof h.open !== 'string' || typeof h.close !== 'string') return true;
+  // hours that are only informational: the dataset's explicit is_open flag is the rule (official dataset README)
+  if (h.enforced === false) return true;
   const t = minutesIST(now);
   const o = toMin(h.open);
   const c = toMin(h.close);

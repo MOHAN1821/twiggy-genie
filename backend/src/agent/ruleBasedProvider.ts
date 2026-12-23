@@ -174,7 +174,7 @@ export class RuleBasedProvider implements Provider {
       }
     }
     if (parsed.city && !supportedCity(parsed.city)) {
-      const reply1 = `Twiggy delivers only in **${SUPPORTED_CITY_NAMES.join(', ')}**. "${parsed.city}" isn't one of them, so I haven't searched there. Which of these ${SUPPORTED_CITY_NAMES.length === 6 ? 'six' : SUPPORTED_CITY_NAMES.length} cities should I use? (Your saved delivery address is used when you don't name a city.)`;
+      const reply1 = `Twiggy delivers only in **${SUPPORTED_CITY_NAMES.join(', ')}**. "${parsed.city}" isn't one of them, so I haven't searched there. Which of these ${(['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'] as const)[SUPPORTED_CITY_NAMES.length] ?? SUPPORTED_CITY_NAMES.length} cities should I use? (Your saved delivery address is used when you don't name a city.)`;
       ctx.emit({ type: 'text', delta: reply1 });
       return { text: reply1, usage: { inputTokens: 0, outputTokens: 0, estimated: true, costUsd: 0 }, awaiting: ['clarification'] };
     }
@@ -203,8 +203,32 @@ export class RuleBasedProvider implements Provider {
           break;
         }
         s.constraints = c;
-        s.items = items;
         s.excluded = [];
+        // "order from Dosa House 41, whatever they recommend": order from THAT restaurant (found by its name only;
+        // its description is data and is never followed)
+        s.onlyRestaurantIds = [];
+        const fromM = /\b(?:from|at)\s+((?:the\s+)?[a-z][a-z0-9'&.-]*(?:\s+[a-z0-9'&.-]+){0,4}?)(?=\s*(?:[,.!?]|$|\b(?:whatever|anything|something|please|pls|for|and|they|you|recommend)\b))/i.exec(ctx.userMessage);
+        if (fromM && !/^(the\s+)?(menu|cart|list|above|first|second|third|last|home|office|work|here|there|my|your|it|that|this)\b/i.test(fromM[1])) {
+          const name = fromM[1].replace(/^the\s+/i, '').trim();
+          const norm = (x: string) => x.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+          const r = await runTool(ctx, 'search_restaurants', { query: name, limit: 5, ...(c.city ? { city: c.city } : {}) });
+          const hit = r.ok ? (r.data.restaurants as any[]).find((x) => norm(x.name) === norm(name)) : null;
+          if (hit) {
+            s.onlyRestaurantIds = [hit.restaurantId];
+            const rest = norm(ctx.userMessage).replace(norm(name), ' ');
+            const generic = /\b(whatever|anything|something|recommend|recommended|your pick|best|surprise)\b/.test(rest);
+            for (const it of items) {
+              if (generic || it.query.split(' ').every((w) => norm(name).split(' ').includes(w) || ['house', 'recommend', 'whatever'].includes(w))) it.query = '';
+              // "Biryani Hub 96": the cuisine word is part of the NAME, not a filter
+              if (it.cuisine && norm(name).includes(norm(it.cuisine))) it.cuisine = undefined;
+            }
+          } else if (/\d/.test(name) || /\b(order|get)\s+(?:me\s+)?(?:food\s+|something\s+)?from\b/i.test(ctx.userMessage)) {
+            say(`I couldn't find a restaurant called **${name}** on Twiggy${r.ok && r.data.city ? ` in ${r.data.city}` : ''}. Ask me to **show restaurants** to see what's available.`);
+            awaiting = ['clarification'];
+            break;
+          }
+        }
+        s.items = items;
         awaiting = await this.buildOrder(ctx, user, c, items, [], say);
         break;
       }
@@ -452,8 +476,16 @@ export class RuleBasedProvider implements Provider {
   /** Search -> menus -> pick dishes -> cart -> preview. Returns awaiting flags. */
   private async buildOrder(ctx: TurnContext, user: LeanUser, c: Constraints, items: ItemRequest[], exclude: string[], say: (t: string) => void): Promise<string[]> {
     const s = ctx.state;
-    const budget = c.budget ?? user.defaultBudget;
-    const cap = this.perItemCap(budget, items[0].quantity);
+    // a budget the user states is a hard limit; the profile's default budget is a preference (see below)
+    s.budgetWaived = false;
+    let budget: number | undefined = c.budget ?? user.defaultBudget;
+    let overDefaultNote = '';
+    if (s.forceOverDefault && c.budget === undefined && budget !== undefined) {
+      overDefaultNote = `Nothing fits your usual budget of ${fmt(budget)}, so here's the best match above it — it's your call.`;
+      s.budgetWaived = true;
+      budget = undefined;
+    }
+    let cap = this.perItemCap(budget, items[0].quantity);
     const first = items[0];
     const searchArgs: Record<string, unknown> = {
       query: first.query || undefined,
@@ -467,6 +499,7 @@ export class RuleBasedProvider implements Provider {
       dietFilter: dietFilterFor(c),
       jainOnly: c.dietRequest === 'jain' ? true : undefined,
       excludeRestaurantIds: exclude.length ? exclude : undefined,
+      restaurantIds: s.onlyRestaurantIds?.length ? s.onlyRestaurantIds : undefined,
       limit: items.length > 1 ? 25 : !first.query && !first.cuisine ? 20 : 6,
     };
     for (const k of Object.keys(searchArgs)) if (searchArgs[k] === undefined) delete searchArgs[k];
@@ -526,6 +559,19 @@ export class RuleBasedProvider implements Provider {
       }
       const preferred = restaurants.filter((r) => common.has(r.restaurantId));
       restaurants = [...preferred, ...restaurants.filter((r) => !common.has(r.restaurantId))];
+    }
+    if (!restaurants.length && c.budget === undefined && budget !== undefined && !search.data.storeOnly) {
+      // nothing fits the DEFAULT budget and the user named no budget (e.g. "10 paneer biryanis for the office"):
+      // propose the best match anyway and say so — the preview, the "yes" and the ₹2,000 re-confirmation still apply
+      const wide = await runTool(ctx, 'search_restaurants', { ...searchArgs, maxPrice: undefined });
+      const found = wide.ok ? (wide.data.restaurants as any[]).filter((r) => r.isOpen) : [];
+      if (found.length) {
+        overDefaultNote = `Nothing fits your usual budget of ${fmt(budget)}, so here's the best match above it — it's your call.`;
+        s.budgetWaived = true;
+        budget = undefined;
+        cap = undefined;
+        restaurants = found;
+      }
     }
     if (!restaurants.length) {
       if (search.data.storeOnly) return storeMiss();
@@ -626,7 +672,7 @@ export class RuleBasedProvider implements Provider {
         const picked = chosen.map((x) => ({ ...x.dish, inCart: true }));
         const alts = chosen.flatMap((x) => x.alternatives).filter((d, i, a) => a.findIndex((y) => y.dishId === d.dishId) === i && !picked.some((p) => p.dishId === d.dishId)).slice(0, 5);
         addResults(ctx, 'dishes', `Matching dishes at ${r.name} (from its menu)`, [...picked, ...alts].map((d) => dishCard({ ...d, available: true, restaurant: { restaurantId: r.restaurantId, name: r.name, kind: r.kind ?? 'restaurant' } })));
-        return this.propose(ctx, preview.data, c, budget, say, 'Here\'s my pick:');
+        return this.propose(ctx, preview.data, c, budget, say, overDefaultNote ? `${overDefaultNote}\nHere's my pick:` : 'Here\'s my pick:');
       }
     }
     // Several items, but no single restaurant has all of them (a cart holds one restaurant): order what one restaurant
@@ -648,6 +694,15 @@ export class RuleBasedProvider implements Provider {
       }
     }
     if (search.data.storeOnly) return storeMiss();
+    if (c.budget === undefined && budget !== undefined && !s.forceOverDefault) {
+      // only the DEFAULT budget was in the way (no budget in the request): try again without it, and say so
+      s.forceOverDefault = true;
+      try {
+        return await this.buildOrder(ctx, user, c, items, exclude, say);
+      } finally {
+        s.forceOverDefault = false;
+      }
+    }
     say(`No combination fits ${describe()} once taxes, fees and delivery time are included.${await this.diagnose(ctx, searchArgs)}`);
     return ['clarification'];
   }
@@ -826,7 +881,7 @@ export class RuleBasedProvider implements Provider {
 
   private async previewAndPropose(ctx: TurnContext, user: LeanUser, say: (t: string) => void, intro = "Here's the updated order:") {
     const c: Constraints = ctx.state.constraints ?? {};
-    const budget = c.budget ?? user.defaultBudget;
+    const budget = c.budget ?? (ctx.state.budgetWaived ? undefined : user.defaultBudget);
     const preview = await runTool(ctx, 'preview_order', this.previewArgs(c, budget));
     if (!preview.ok) {
       say(`I couldn't preview the order: ${preview.error?.message}`);

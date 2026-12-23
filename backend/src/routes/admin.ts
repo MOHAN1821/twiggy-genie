@@ -24,14 +24,14 @@ export const adminRouter = Router();
 adminRouter.use(requireAdmin);
 adminRouter.patch('/restaurants/:id', async (req, res) => {
   const body = parse(z.object({ isOpen: z.boolean() }), req.body);
-  const r = await Restaurant.findOneAndUpdate({ restaurantId: req.params.id }, { $set: body }, { new: true }).lean();
+  const r = await Restaurant.findOneAndUpdate({ restaurantId: req.params.id }, { $set: body }, { returnDocument: 'after' }).lean();
   if (!r) throw Errors.notFound('Restaurant');
   invalidateCatalogCache(); // search reads a cached catalogue
   res.json({ ok: true, restaurantId: r.restaurantId, isOpen: r.isOpen });
 });
 adminRouter.patch('/dishes/:id', async (req, res) => {
   const body = parse(z.object({ inStock: z.boolean().optional(), price: z.number().positive().optional() }), req.body);
-  const d = await Dish.findOneAndUpdate({ dishId: req.params.id }, { $set: body }, { new: true }).lean();
+  const d = await Dish.findOneAndUpdate({ dishId: req.params.id }, { $set: body }, { returnDocument: 'after' }).lean();
   if (!d) throw Errors.notFound('Dish');
   invalidateCatalogCache();
   res.json({ ok: true, dishId: d.dishId, inStock: d.inStock, price: d.price });

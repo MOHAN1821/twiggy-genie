@@ -20,6 +20,7 @@ const DishSchema = new Schema(
     jain: { type: String, enum: ['yes', 'no', 'unknown'], default: 'unknown' },
     allergens: { type: AllergenSchema, default: () => ({}) },
     spiceLevel: { type: Number, min: 0, max: 3, default: 1 },
+    sourceSpiceLevel: { type: Number, min: 0, max: 10 }, // the dataset's own spice_level (official data: 0–5), shown as-is
     cuisines: { type: [String], default: [] },
     prepTimeMinutes: { type: Number, default: 15 },
     isAddOn: { type: Boolean, default: false },

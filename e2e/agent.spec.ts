@@ -62,12 +62,12 @@ test('Genie: "Find fresh fruits under ₹200" shows product cards; Add puts that
   expect(errors).toEqual([]);
 });
 
-test('Genie: "order margherita pizza near me" → partner dish → preview → yes → real order id; "restaurants near me" → partner cards first', async () => {
+test('Genie: "order veg dum biryani near me" → partner dish → preview → yes → real order id; "restaurants near me" → partner cards first', async () => {
   await page.goto('/genie');
   const input = page.getByPlaceholder(/Ask for any food/);
-  await input.fill('order margherita pizza near me');
+  await input.fill('order veg dum biryani near me');
   await input.press('Enter');
-  await expect(page.getByText(/Margherita Pizza/).first()).toBeVisible({ timeout: 20000 });
+  await expect(page.getByText(/Veg Dum Biryani/).first()).toBeVisible({ timeout: 20000 });
   await expect(page.getByText('preview_order').first()).toBeVisible();
   await expect(page.getByText('discover_nearby')).toHaveCount(0); // a food request is never answered with map listings
   await input.fill('yes');

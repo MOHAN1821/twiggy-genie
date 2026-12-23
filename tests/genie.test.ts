@@ -143,7 +143,7 @@ describe('Genie rule-based agent', () => {
       const r2 = await runGenieTurn(uid, m);
       expect(r2.toolCalls, m).toHaveLength(0);
       expect(r2.awaiting).toContain('clarification');
-      expect(r2.text).toMatch(/delivers only in \*\*Visakhapatnam, Bengaluru, Chennai, New Delhi, Mumbai, Hyderabad\*\*/);
+      expect(r2.text).toMatch(/delivers only in \*\*Visakhapatnam, Bengaluru, Chennai, New Delhi, Mumbai, Hyderabad, Pune\*\*/);
     }
   });
 

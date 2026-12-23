@@ -65,7 +65,7 @@ test('#9: a network error / 500 on refresh does not log the user out', async () 
 test('#5: pending preview survives a reload; Stop is not an error; history on mobile', async () => {
   await page.goto('/genie');
   const box = page.getByRole('textbox').first();
-  await box.fill('paneer butter masala under 500');
+  await box.fill('veg dum biryani under 500');
   await box.press('Enter');
   await expect(page.getByText('Order preview')).toBeVisible({ timeout: 15000 });
   await page.waitForURL(/\/genie\/cnv_/);
@@ -89,6 +89,6 @@ test('#5: pending preview survives a reload; Stop is not an error; history on mo
   // mobile: history drawer
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByTestId('history-button').click();
-  await expect(page.getByTestId('history-drawer')).toContainText('paneer butter masala');
+  await expect(page.getByTestId('history-drawer')).toContainText('veg dum biryani');
   expect(errors).toEqual([]);
 });

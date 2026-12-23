@@ -211,7 +211,7 @@ export async function placeOrder(userId: string, input: PlaceInput, channel: 'mc
       const claimed = await OrderConfirmation.findOneAndUpdate(
         { confirmationId: conf.confirmationId, userId: conf.userId, status: 'pending', expiresAt: { $gt: new Date() } },
         { $set: { status: 'used', usedAt: new Date() } },
-        { new: true, session },
+        { returnDocument: 'after', session },
       );
       if (!claimed) {
         failure = Errors.conflict('CONFIRMATION_ALREADY_USED', 'This confirmation was already used or expired.');
@@ -324,7 +324,7 @@ export async function advanceOrder(order: any, now = new Date()): Promise<any> {
   const res = await Order.findOneAndUpdate(
     { orderId: order.orderId, status: order.status },
     { $set: { status: target }, $push: { statusHistory: { $each: steps } } },
-    { new: true },
+    { returnDocument: 'after' },
   ).lean();
   if (res) orderEvents.emit('order', { userId: String(res.userId), order: orderView(res) });
   return res ?? (await Order.findOne({ orderId: order.orderId }).lean());
@@ -374,7 +374,7 @@ export async function cancelOrder(userId: string, orderId: string, reason?: stri
   const res = await Order.findOneAndUpdate(
     { orderId, userId, status: { $in: CANCELLABLE } },
     { $set: { status: 'CANCELLED', cancelledReason: reason?.slice(0, 200) || 'Cancelled by customer', payment: paymentAfterCancel(cur.payment) }, $push: { statusHistory: { status: 'CANCELLED', at: new Date() } } },
-    { new: true },
+    { returnDocument: 'after' },
   ).lean();
   if (!res) throw Errors.conflict('CANCELLATION_NOT_ALLOWED', 'Order progressed and can no longer be cancelled.');
   const view = orderView(res);
@@ -449,7 +449,7 @@ export async function expireUnpaidOrders(now = new Date()) {
     const res = await Order.findOneAndUpdate(
       { orderId: o.orderId, status: 'PLACED', 'payment.status': { $in: ['pending', 'failed'] } },
       { $set: { status: 'CANCELLED', cancelledReason: 'Payment not completed in time', payment: paymentAfterCancel(o.payment) }, $push: { statusHistory: { status: 'CANCELLED', at: now } } },
-      { new: true },
+      { returnDocument: 'after' },
     ).lean();
     if (res) orderEvents.emit('order', { userId: String(res.userId), order: orderView(res) });
   }
@@ -471,7 +471,7 @@ let queueSeq = 0;
 const processMs = () => env.KITCHEN_QUEUE_PROCESS_MS ?? (env.NODE_ENV === 'test' ? 0 : 1500);
 
 async function acceptFromQueue(orderId: string) {
-  const o = await Order.findOneAndUpdate({ orderId, 'queue.state': 'queued' }, { $set: { 'queue.state': 'processing' }, $inc: { 'queue.attempts': 1 } }, { new: true }).lean();
+  const o = await Order.findOneAndUpdate({ orderId, 'queue.state': 'queued' }, { $set: { 'queue.state': 'processing' }, $inc: { 'queue.attempts': 1 } }, { returnDocument: 'after' }).lean();
   if (!o) return; // already handled (e.g. duplicate enqueue)
   const now = new Date();
   if (o.status !== 'PLACED') {
@@ -490,7 +490,7 @@ async function acceptFromQueue(orderId: string) {
   const res = await Order.findOneAndUpdate(
     { orderId, status: 'PLACED' },
     { $set: { status: 'ACCEPTED', schedule, 'queue.state': 'accepted', 'queue.processedAt': now }, $push: { statusHistory: { status: 'ACCEPTED', at: now } } },
-    { new: true },
+    { returnDocument: 'after' },
   ).lean();
   if (!res) {
     await Order.updateOne({ orderId }, { $set: { 'queue.state': 'skipped', 'queue.processedAt': now } });

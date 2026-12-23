@@ -22,7 +22,7 @@ describe('delivery address: save, validate, persist, use', () => {
       [{ pincode: '012345' }, /valid 6-digit Indian pincode/],
       [{ pincode: undefined }, /Pincode is required/],
       [{ state: 'Atlantis' }, /is in /],
-      [{ city: 'Kolkata', state: 'West Bengal', pincode: '700001' }, /Choose one of: Visakhapatnam, Bengaluru, Chennai, New Delhi, Mumbai, Hyderabad/],
+      [{ city: 'Kolkata', state: 'West Bengal', pincode: '700001' }, /Choose one of: Visakhapatnam, Bengaluru, Chennai, New Delhi, Mumbai, Hyderabad, Pune/],
       [{ city: 'Jaipur' }, /Choose one of/],
     ] as const) {
       const r = await api().post('/api/profile/addresses').set(auth(t)).send({ ...FULL, ...patch });

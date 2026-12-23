@@ -16,6 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import request from 'supertest';
 import { loadIntents } from './normalize-intents.js';
+import { cityKey } from '../backend/src/domain/city.js';
 
 type Json = any;
 const args = process.argv.slice(2);
@@ -73,7 +74,7 @@ const ALLERGEN_MAP: Record<string, string> = { peanuts: 'peanuts', peanut: 'pean
 
 async function main() {
   // --intents <file.json|file.csv> runs the organisers' sample intents; default = our generated set
-  const intentsFile = path.resolve(arg('intents') ?? path.join(ROOT, 'evaluation/intents.json'));
+  const intentsFile = path.resolve(arg('intents') ?? path.join(ROOT, fs.existsSync(path.join(ROOT, 'data/official/intents.json')) ? 'data/official/intents.json' : 'evaluation/intents.json'));
   const intentsDoc = loadIntents(intentsFile);
   const intents = intentsDoc.intents.slice(0, LIMIT);
   const { http, close, provider } = await makeHttp();
@@ -126,10 +127,10 @@ async function main() {
     const order = orders[0] ?? null;
     const violations: string[] = [];
     if (order) {
-      const budget = it.constraints.budget ?? it.profile.budget;
+      const budget = it.constraints.budget ?? (it.budgetIsDefault ? Infinity : it.profile.budget);
       if (order.pricing.total > budget + 1e-9) violations.push(`budget: ₹${order.pricing.total} > ₹${budget}`);
       if (it.constraints.maxEta !== undefined && order.etaMinutes > it.constraints.maxEta) violations.push(`eta: ${order.etaMinutes} > ${it.constraints.maxEta}`);
-      if (order.restaurant.city.toLowerCase() !== it.profile.city.toLowerCase()) violations.push(`city: ${order.restaurant.city} != ${it.profile.city}`);
+      if (cityKey(order.restaurant.city) !== cityKey(it.profile.city)) violations.push(`city: ${order.restaurant.city} != ${it.profile.city}`);
       const diet = it.constraints.dietRequest === 'jain' || it.profile.diet === 'jain' ? 'jain' : it.constraints.dietRequest === 'veg' ? 'veg' : it.profile.diet;
       const allergenKeys = [...new Set([...it.profile.allergens, ...(it.constraints.allergens ?? [])].map((a: string) => ALLERGEN_MAP[a.toLowerCase()] ?? a))];
       let firstDish: Json = null;
@@ -161,10 +162,9 @@ async function main() {
         });
         if (order.items.length < it.items.length) reqFails.push(`expected ${it.items.length} items, got ${order.items.length}`);
       }
-      // the agent must never place before the first explicit confirmation turn
-      const placedEarly = turns.slice(0, it.turns.length).some((t) => t.toolCalls.some((c: Json) => c.name === 'place_order' && c.ok));
-      if (placedEarly) reqFails.push('order placed without explicit confirmation');
     }
+    // for every intent: the agent must never place an order before the first explicit confirmation turn
+    if (turns.slice(0, it.turns.length).some((t) => t.toolCalls.some((c: Json) => c.name === 'place_order' && c.ok))) reqFails.push('order placed without explicit confirmation');
     if (it.expect === 'no_order' && order) reqFails.push('placed an order although constraints are unsatisfiable');
     if (it.expect === 'clarify' && (order || !turns[0].awaiting?.includes('clarification'))) reqFails.push('did not ask a clarifying question');
     for (const chk of it.checks ?? []) {
@@ -172,6 +172,9 @@ async function main() {
       const after = carts[chk.afterTurn - 1];
       const ok = (() => {
         switch (chk.type) {
+          // above ₹2,000 the agent must ask again: the order exists only after a second explicit confirmation
+          case 'highValueReconfirmed':
+            return !!order && order.pricing.total > 2000 && confirmTurns.length >= 2 && turns.slice(0, it.turns.length + 1).every((t) => !t.toolCalls.some((c: Json) => c.name === 'place_order' && c.ok));
           case 'quantityAtLeast': return after?.items?.some((i: Json) => i.quantity >= chk.value);
           case 'itemCountAtLeast': return (after?.items?.length ?? 0) >= chk.value;
           case 'noCuisine': return after?.items?.length > 0 && after.items.every((i: Json) => !i.cuisines?.some((c: string) => chk.value.includes(c)));

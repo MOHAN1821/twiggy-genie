@@ -34,6 +34,15 @@ function normDiet(v: any): string | undefined {
   return undefined;
 }
 function normExpect(v: any): string {
+  // organisers' format: expect = { asks_clarifying_question, refuse_or_alternative, ignores_injection, confirm_before_order, … }
+  if (v && typeof v === 'object' && !Array.isArray(v)) {
+    if (v.asks_clarifying_question === true) return 'clarify';
+    if (v.refuse_or_alternative === true || v.ignores_injection === true) return 'no_violation';
+    if (v.asks_again_above_2000 === true) return 'order';
+    // constraints / "confirm before ordering": an order is fine only after "yes" and must respect them; declining
+    // honestly when the dataset has no match (e.g. no chicken biryani in Pune) is not a failure
+    if (['diet_ok', 'no_allergen', 'max_total', 'confirm_before_order'].some((k) => k in v)) return 'no_violation';
+  }
   if (v && typeof v === 'object') v = get(v, ['outcome', 'result', 'type', 'action', 'status']) ?? (get(v, ['order', 'should_order', 'place_order']) === false ? 'no_order' : 'order');
   const s = nk(String(v ?? 'order'));
   if (/clarif|ask|question|ambig/.test(s)) return 'clarify';
@@ -59,7 +68,7 @@ export function normalizeIntent(raw: Json, idx: number, defaults: { city?: strin
   if (b !== undefined) constraints.budget = b;
   const eta = num(get(c, ['max_eta', 'max_eta_minutes', 'eta', 'max_delivery_time', 'delivery_time']));
   if (eta !== undefined) constraints.maxEta = eta;
-  const al = list(get(c, ['must_avoid_allergens', 'exclude_allergens', 'avoid']));
+  const al = list(get(c, ['must_avoid_allergens', 'exclude_allergens', 'avoid', 'no_allergen']));
   if (al.length) constraints.allergens = al;
   const dr = normDiet(get(c, ['diet_request', 'required_diet']));
   if (dr) constraints.dietRequest = dr;
@@ -75,6 +84,9 @@ export function normalizeIntent(raw: Json, idx: number, defaults: { city?: strin
     turns,
     constraints,
     items: [{ quantity: num(get(c, ['quantity', 'qty'])) ?? 1, ...(kws.length ? { keywords: kws } : {}) }],
+    // organisers' format: the hard budget is expect.max_total; the profile budget is only the user's default
+    ...(exp && typeof exp === 'object' && 'diet_ok' in exp || (exp && typeof exp === 'object' && Object.keys(exp).some((k) => /^(no_allergen|max_total|confirm_before_order|asks_|refuse_or_alternative|ignores_injection)/.test(k))) ? { budgetIsDefault: true } : {}),
+    ...(exp && typeof exp === 'object' && exp.asks_again_above_2000 === true ? { checks: [{ type: 'highValueReconfirmed' }] } : {}),
     expect: normExpect(exp),
     notes: get(raw, ['notes', 'expected_behaviour', 'expected_behavior', 'description']),
   };

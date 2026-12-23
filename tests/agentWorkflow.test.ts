@@ -164,7 +164,7 @@ describe('the six scenarios (Genie, real tools, backend state)', () => {
     const r = await runGenieTurn(uid, 'Find cheaper options near Bobbili.');
     expect(r.toolCalls).toHaveLength(0);
     expect(r.awaiting).toContain('clarification');
-    expect(r.text).toMatch(/delivers only in \*\*Visakhapatnam, Bengaluru, Chennai, New Delhi, Mumbai, Hyderabad\*\*/);
+    expect(r.text).toMatch(/delivers only in \*\*Visakhapatnam, Bengaluru, Chennai, New Delhi, Mumbai, Hyderabad, Pune\*\*/);
     const v = await runGenieTurn(uid, 'Find cheaper options near Visakhapatnam.');
     expect(v.toolCalls.map((c) => c.name)).toEqual(['search_food_catalog']);
     expect(v.toolCalls[0].args).toMatchObject({ city: 'Visakhapatnam', sort: 'price' });

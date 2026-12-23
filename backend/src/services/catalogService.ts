@@ -222,6 +222,8 @@ export function dishView(d: any, safety: SafetyResult, eta?: number) {
     diet: d.diet as string,
     jain: d.jain as string,
     spiceLevel: d.spiceLevel as number,
+    /** the dataset's own spice_level (official data: 0–5), when it uses a wider scale than Twiggy's 0–3 */
+    ...(d.sourceSpiceLevel !== undefined && d.sourceSpiceLevel !== null ? { spice_level: d.sourceSpiceLevel as number } : {}),
     cuisines: (d.cuisines ?? []) as string[],
     prepTimeMinutes: d.prepTimeMinutes as number,
     etaMinutes: eta ?? null,
@@ -287,6 +289,7 @@ export const SearchFiltersSchema = z.object({
   excludeAllergens: z.array(z.string().max(40)).max(12).optional().describe('Extra allergens to exclude in addition to the profile'),
   maxEtaMinutes: z.number().int().min(5).max(240).optional().describe('Maximum delivery time (prep + travel)'),
   excludeRestaurantIds: z.array(z.string()).max(50).optional(),
+  restaurantIds: z.array(z.string()).max(10).optional().describe('Only these restaurants (e.g. the one the user named)'),
   sortBy: z.enum(['relevance', 'distance', 'rating', 'eta']).optional().describe('Sort restaurants (default relevance). distance uses the estimated distance.'),
   includeNearby: z.boolean().optional().describe('When the city has no restaurants, suggest the nearest served cities (default true)'),
   includeClosed: z.boolean().optional(),
@@ -380,6 +383,7 @@ export async function searchRestaurants(user: LeanUser, filters: SearchFilters) 
   // a plain browse lists restaurants only. In a city without catalogue restaurants, Twiggy Mart is all there is.
   if (known && storeAllowed(user) && (toks.length || cuisineNames.length)) q.cityKey = { $in: [known.cityKey, STORE_CITY_KEY] };
   if (filters.excludeRestaurantIds?.length) q.restaurantId = { $nin: filters.excludeRestaurantIds };
+  if (filters.restaurantIds?.length) q.restaurantId = { ...(q.restaurantId ?? {}), $in: filters.restaurantIds };
 
   // Group per restaurant in the database so EVERY matching restaurant is considered (a flat dish
   // query with a cap silently dropped restaurants in large cities). Keep the best 40 dishes each.
@@ -397,6 +401,23 @@ export async function searchRestaurants(user: LeanUser, filters: SearchFilters) 
     }
     return [...by.entries()].map(([id, ds]) => ({ _id: id, n: ds.length, minPrice: Math.min(...ds.map((d) => d.price)), maxPrice: Math.max(...ds.map((d) => d.price)), dishes: ds.sort(byRating).slice(0, perRestaurant) }));
   };
+  // A query that names a restaurant ("Dosa House 41", "order from Chaat Point 23") returns that restaurant with
+  // its safe dishes, instead of dishes whose names share a word. Only the name matches — never its description.
+  const normName = (x: string) => String(x ?? '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const nq = normName(filters.query ?? '');
+  let nameHit: string[] = [];
+  if (nq.length >= 3 && nq.split(' ').length >= 2) {
+    const cks: string[] = typeof q.cityKey === 'string' ? [q.cityKey] : q.cityKey?.$in ?? [];
+    const all = cks.length ? await restaurantsForCities(cks) : [];
+    nameHit = all.filter((r: any) => { const n = normName(r.name); return n === nq || (` ${nq} `).includes(` ${n} `) || (` ${n} `).includes(` ${nq} `); }).map((r: any) => r.restaurantId);
+  }
+  if (nameHit.length) {
+    const { $or: _or, ...rest } = q;
+    q.restaurantId = { ...(typeof q.restaurantId === 'object' ? q.restaurantId : {}), $in: nameHit };
+    delete q.$or;
+    Object.assign(q, rest, { restaurantId: q.restaurantId });
+    toks = [];
+  }
   let groups = await runGroups(q);
   lap('dishes');
   let partial = false;

@@ -55,7 +55,7 @@ describe('Discover API', () => {
     const t = reg.body.token;
     const bad = await api().post('/api/profile/addresses').set(auth(t)).send({ type: 'home', house: '1-2', street: 'Main Road', city: 'Bobbili', state: 'Andhra Pradesh', pincode: '535558', lat: 18.573, lng: 83.358, fromGeolocation: true });
     expect(bad.status).toBe(400);
-    expect(bad.body.error.message).toMatch(/Choose one of: Visakhapatnam, Bengaluru, Chennai, New Delhi, Mumbai, Hyderabad/);
+    expect(bad.body.error.message).toMatch(/Choose one of: Visakhapatnam, Bengaluru, Chennai, New Delhi, Mumbai, Hyderabad, Pune/);
     const sec = await api().post('/api/profile/addresses').set(auth(t)).send({ type: 'home', house: '4', street: 'SD Road', city: 'Secunderabad', state: 'Telangana', pincode: '500003', lat: 17.4399, lng: 78.4983 });
     expect(sec.status).toBe(201);
     expect(sec.body.user).toMatchObject({ city: 'Hyderabad' });

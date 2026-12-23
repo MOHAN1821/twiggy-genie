@@ -102,7 +102,7 @@ describe('catalog search', () => {
     // unsupported cities are refused everywhere (eval token, search, profile) — never swapped
     const bad = await api().post('/api/eval/token').send({ diet: 'nonveg', allergens: [], city: 'Bobbili', budget: 500 });
     expect(bad.status).toBe(422);
-    expect(bad.body.error).toMatchObject({ code: 'UNSUPPORTED_CITY', details: { supportedCities: ['Visakhapatnam', 'Bengaluru', 'Chennai', 'New Delhi', 'Mumbai', 'Hyderabad'] } });
+    expect(bad.body.error).toMatchObject({ code: 'UNSUPPORTED_CITY', details: { supportedCities: ['Visakhapatnam', 'Bengaluru', 'Chennai', 'New Delhi', 'Mumbai', 'Hyderabad', 'Pune'] } });
     const t = await evalToken({ diet: 'nonveg', city: 'Hyderabad', budget: 500 });
     for (const c of ['Kolkata', 'Bobbili', 'Jaipur']) {
       const x = await api().get(`/api/restaurants?query=biryani&city=${c}`).set(auth(t));
@@ -147,7 +147,7 @@ describe('catalog search', () => {
     const cu = await api().get('/api/meta/cuisines');
     expect(cu.body.count).toBeGreaterThan(5);
     const ci = await api().get('/api/meta/cities');
-    expect(ci.body.cities.map((c: any) => c.city)).toEqual(['Visakhapatnam', 'Bengaluru', 'Chennai', 'New Delhi', 'Mumbai', 'Hyderabad']);
+    expect(ci.body.cities.map((c: any) => c.city)).toEqual(['Visakhapatnam', 'Bengaluru', 'Chennai', 'New Delhi', 'Mumbai', 'Hyderabad', 'Pune']);
     expect(ci.body.cities.find((c: any) => c.city === 'Visakhapatnam')).toMatchObject({ state: 'Andhra Pradesh', restaurants: 0 }); // no imported data → 0, never invented
     expect(ci.body.cities.find((c: any) => c.city === 'Hyderabad').restaurants).toBeGreaterThan(0);
   });

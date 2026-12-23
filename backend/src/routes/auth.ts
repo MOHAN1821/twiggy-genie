@@ -174,7 +174,7 @@ profileRouter.patch('/', async (req, res) => {
   const update: Record<string, unknown> = { ...body };
   if (body.city) update.city = requireSupportedCity(body.city).city;
   if (body.allergens) update.allergens = normalizeAllergenList(body.allergens);
-  const user = await User.findByIdAndUpdate(uid(req), { $set: update }, { new: true, runValidators: true }).lean();
+  const user = await User.findByIdAndUpdate(uid(req), { $set: update }, { returnDocument: 'after', runValidators: true }).lean();
   res.json({ ok: true, user: publicUser(user) });
 });
 

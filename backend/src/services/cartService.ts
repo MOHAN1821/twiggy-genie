@@ -23,7 +23,7 @@ export function safetyError(reasons: string[], dishName: string): AppError {
 }
 
 export async function getOrCreateCart(userId: string) {
-  return Cart.findOneAndUpdate({ userId }, { $setOnInsert: { userId, items: [], version: 0 } }, { upsert: true, new: true });
+  return Cart.findOneAndUpdate({ userId }, { $setOnInsert: { userId, items: [], version: 0 } }, { upsert: true, returnDocument: 'after' });
 }
 
 export function cartHash(cart: { restaurantId?: string | null; items: Array<{ dishId: string; quantity: number; unitPrice: number }> }): string {

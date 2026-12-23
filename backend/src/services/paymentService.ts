@@ -101,7 +101,7 @@ export async function completeDemoPayment(userId: string, orderId: string, sessi
       ? { 'payment.status': 'paid', 'payment.reference': `DEMO-${crypto.randomBytes(5).toString('hex').toUpperCase()}`, 'payment.paidAt': now, 'payment.updatedAt': now, 'payment.note': 'Simulated payment — no real money moved.' }
       : { 'payment.status': 'failed', 'payment.updatedAt': now, 'payment.note': 'Simulated payment failure. Retry or switch to Cash on Delivery.' };
   // atomic: only the current pending session can change the status
-  const res = await Order.findOneAndUpdate({ orderId, userId, 'payment.sessionId': sessionId, 'payment.status': 'pending', status: { $ne: 'CANCELLED' } }, { $set: set }, { new: true }).lean();
+  const res = await Order.findOneAndUpdate({ orderId, userId, 'payment.sessionId': sessionId, 'payment.status': 'pending', status: { $ne: 'CANCELLED' } }, { $set: set }, { returnDocument: 'after' }).lean();
   if (!res) throw Errors.conflict('PAYMENT_SESSION_INVALID', 'This payment session is not pending any more.');
   return res;
 }
@@ -111,7 +111,7 @@ export async function switchToCod(userId: string, orderId: string) {
   const res = await Order.findOneAndUpdate(
     { orderId, userId, status: { $ne: 'CANCELLED' }, 'payment.status': { $in: ['pending', 'failed'] } },
     { $set: { payment: { method: 'cod', status: 'cod_due', mode: 'cod', attempts: 0, updatedAt: new Date(), note: 'Switched to Cash on Delivery.' } } },
-    { new: true },
+    { returnDocument: 'after' },
   ).lean();
   if (!res) throw Errors.conflict('PAYMENT_STATE', 'Only unpaid online orders can switch to Cash on Delivery.');
   return res;

@@ -20,6 +20,8 @@ credentials*.json
 data/raw/
 # full processed dataset (114 MB > GitHub's 100 MB limit); the served subset is committed in data/challenge/
 data/processed/
+data/partner-processed/
+data/official-processed/
 *.log
 evaluation/results/*.tmp.json
 test-results/
