@@ -291,6 +291,34 @@ describe('Gemini provider (mocked HTTP, no network)', () => {
     expect(bodies[1].contents.find((c: any) => c.role === 'model').parts[0].thoughtSignature).toBe('sig-1');
   });
 
+  it('ends the turn right after a valid preview (no extra model call) and still waits for "yes"', async () => {
+    const t = await evalToken({ diet: 'veg', city: 'Chennai', budget: 800 });
+    const uid = await uidOf(t);
+    const sse = (obj: unknown) => `data: ${JSON.stringify(obj)}\r\n\r\n`;
+    const call = (name: string, args: Record<string, unknown>) => sse({ candidates: [{ content: { role: 'model', parts: [{ functionCall: { name, args } }] } }], usageMetadata: { promptTokenCount: 500, candidatesTokenCount: 5 } });
+    let n = 0;
+    const fakeFetch = (async (_url: any, init: any) => {
+      n++;
+      const body = JSON.parse(init.body);
+      const last = body.contents.at(-1).parts[0].functionResponse;
+      let text: string;
+      if (n === 1) text = call('search_restaurants', { maxPrice: 300, limit: 3 });
+      else if (n === 2) {
+        const dish = last.response.result.restaurants.flatMap((r: any) => r.matchingDishes ?? r.dishes ?? [])[0];
+        text = call('add_to_cart', { dishId: dish.dishId, quantity: 1, replaceCart: true });
+      } else if (n === 3) text = call('preview_order', {});
+      else text = sse({ candidates: [{ content: { role: 'model', parts: [{ text: 'should not be called' }] } }] });
+      return new Response(new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode(text)); c.close(); } }), { status: 200 });
+    }) as unknown as typeof fetch;
+    const r = await runGenieTurn(uid, 'order something veg under 300', { provider: new GeminiProvider('test-key', 'gemini-test', fakeFetch) });
+    expect(n).toBe(3);
+    expect(r.toolCalls.map((c) => c.name)).toEqual(['search_restaurants', 'add_to_cart', 'preview_order']);
+    expect(r.text).toMatch(/Total \*\*₹/);
+    expect(r.text).toMatch(/yes/i);
+    expect(r.awaiting).toContain('confirmation');
+    expect(await Order.countDocuments({ userId: uid })).toBe(0);
+  });
+
   it('a Gemini reply with only a thought part (no text, no tool call) also falls back', async () => {
     const t = await evalToken({ diet: 'veg', city: 'Chennai', budget: 800 });
     const uid = await uidOf(t);

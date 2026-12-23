@@ -127,6 +127,25 @@ async function* sseEvents(res: Response): AsyncGenerator<any> {
   if (rest) yield JSON.parse(rest); // last event without a trailing blank line
 }
 
+const inr = (n: number) => `₹${Math.round(n * 100) / 100}`;
+
+/**
+ * Text for a successful preview. Ending the turn here saves one full LLM round trip (the model would only restate
+ * the preview, which the UI already renders as a card). Ordering still needs the user's explicit "yes" next turn.
+ */
+export function previewSummary(p: any): string {
+  const items = (p.items ?? []).map((i: any) => `• ${i.quantity} × **${i.name}** — ${inr(i.lineTotal ?? i.unitPrice * i.quantity)}`).join('\n');
+  const parts = [`Here's your order from **${p.restaurant?.name}**${p.restaurant?.locality ? ` · ${p.restaurant.locality}` : ''} · ~${p.etaMinutes} min:\n${items}\nTotal **${inr(p.pricing?.total)}** incl. taxes & fees.`];
+  if (p.requiresAllergenAcknowledgement) {
+    const al = [...new Set((p.unverifiedAllergenDishes ?? []).flatMap((u: any) => u.allergens ?? []))].join(', ');
+    parts.push(`⚠️ **${al || 'Allergens'}: not verified.** The menu doesn't confirm it is free of ${al || 'your allergens'}. To order anyway, reply **"I understand the allergen risk, yes"**, or ask me for something else.`);
+  } else {
+    parts.push('Reply **"yes"** to place the order, or tell me what to change.');
+  }
+  if (p.requiresHighValueConfirmation) parts.push(`💰 This is above ${inr(p.highValueThreshold)}, so I'll ask you to confirm twice.`);
+  return parts.join('\n\n');
+}
+
 export class GeminiProvider implements Provider {
   name = 'gemini';
   constructor(
@@ -196,8 +215,10 @@ export class GeminiProvider implements Provider {
       if (!calls.length) break;
 
       const responses: GeminiPart[] = [];
+      let previewDone: any = null;
       for (const c of calls) {
         const r = await runTool(ctx, c.functionCall!.name, c.functionCall!.args ?? {});
+        if (c.functionCall!.name === 'preview_order' && r.ok && (r.data as any)?.ok) previewDone = r.data;
         responses.push({
           functionResponse: {
             name: c.functionCall!.name,
@@ -206,6 +227,14 @@ export class GeminiProvider implements Provider {
         });
       }
       contents.push({ role: 'user', parts: responses });
+      if (previewDone) {
+        // a valid preview ends the turn: the server writes the summary instead of another (slow) model call
+        const summary = previewSummary(previewDone);
+        const sep = finalText ? '\n\n' : '';
+        finalText += sep + summary;
+        ctx.emit({ type: 'text', delta: sep + summary });
+        break;
+      }
       if (stepText) {
         finalText += '\n\n';
         ctx.emit({ type: 'text', delta: '\n\n' });
