@@ -102,6 +102,8 @@ export default function Genie() {
   const [showHistory, setShowHistory] = useState(false);
   const streamingFor = useRef<string | undefined>(undefined);
   const [listening, setListening] = useState(false);
+  const recRef = useRef<any>(null);
+  const [heard, setHeard] = useState('');
   const [usual, setUsual] = useState<any>(null);
   const [voiceOut, setVoiceOut] = useState(() => {
     try {
@@ -316,12 +318,29 @@ export default function Genie() {
   };
 
   const mic = () => {
+    // second tap stops listening (a second start() on a running recogniser throws)
+    if (recRef.current) {
+      try { recRef.current.stop(); } catch { /* already stopped */ }
+      return;
+    }
     const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-    if (!SR) return setError(new Error('Voice input is not supported in this browser.'));
+    if (!SR) return setError(new Error('Voice input is not supported in this browser — use Chrome or Edge, or type your order.'));
+    if (!window.isSecureContext) return setError(new Error('Voice input needs a secure (https) page.'));
     const rec = new SR();
+    recRef.current = rec;
     rec.lang = 'en-IN';
-    rec.interimResults = false;
-    rec.onresult = (ev: any) => setInput((v) => `${v} ${ev.results[0][0].transcript}`.trim());
+    rec.interimResults = true;
+    rec.continuous = false;
+    setHeard('');
+    rec.onresult = (ev: any) => {
+      let interim = '';
+      for (let i = ev.resultIndex; i < ev.results.length; i++) {
+        const r = ev.results[i];
+        if (r.isFinal) setInput((v) => `${v} ${r[0].transcript}`.trim());
+        else interim += r[0].transcript;
+      }
+      setHeard(interim);
+    };
     rec.onerror = (ev: any) => {
       setListening(false);
       const msg: Record<string, string> = {
@@ -333,13 +352,18 @@ export default function Genie() {
       };
       if (ev?.error !== 'aborted') setError(new Error(msg[ev?.error] ?? `Voice input failed (${ev?.error ?? 'unknown error'}).`));
     };
-    rec.onend = () => setListening(false);
+    rec.onend = () => {
+      setListening(false);
+      setHeard('');
+      recRef.current = null;
+    };
     setError(null);
     setListening(true);
     try {
       rec.start();
     } catch (e) {
       setListening(false);
+      recRef.current = null;
       setError(new Error(`Voice input could not start: ${(e as Error).message}`));
     }
   };
@@ -502,9 +526,9 @@ export default function Genie() {
         )}
         <form onSubmit={(e) => { e.preventDefault(); void send(input); }} className="border-t border-stone-100 p-3">
           <div className="mx-auto flex max-w-2xl items-end gap-2">
-            <textarea rows={1} value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void send(input); } }} placeholder="Ask for any food, fruit, cake, drink or grocery — e.g. 1 kg apples and milk" className="input max-h-40 min-h-[44px] resize-none py-2.5" />
+            <textarea rows={1} value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void send(input); } }} placeholder={listening ? (heard ? `${heard}…` : 'Listening… speak now (tap the mic again to stop)') : 'Ask for any food, fruit, cake, drink or grocery — e.g. 1 kg apples and milk'} className="input max-h-40 min-h-[44px] resize-none py-2.5" />
             <button type="button" onClick={toggleVoice} title={voiceOut ? 'Voice replies on' : 'Voice replies off'} aria-pressed={voiceOut} className={`btn-ghost h-11 px-3 ${voiceOut ? 'border-brand-300 text-brand-600' : ''}`}>{voiceOut ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}</button>
-            <button type="button" onClick={mic} title="Voice input" className={`btn-ghost h-11 px-3 ${listening ? 'border-red-300 text-red-600' : ''}`}><Mic className="h-4 w-4" /></button>
+            <button type="button" onClick={mic} title={listening ? 'Stop listening' : 'Voice input'} aria-pressed={listening} data-testid="mic-button" className={`btn-ghost h-11 px-3 ${listening ? 'animate-pulse border-red-400 bg-red-50 text-red-600' : ''}`}><Mic className="h-4 w-4" /></button>
             {busy ? <button type="button" className="btn-ghost h-11 px-3" aria-label="Stop" title="Stop" onClick={() => abortRef.current?.abort()}><X className="h-4 w-4" /></button> : <button className="btn-primary h-11 px-4" disabled={!input.trim()}><Send className="h-4 w-4" /></button>}
           </div>
         </form>
