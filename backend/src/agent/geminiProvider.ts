@@ -94,6 +94,7 @@ interface GeminiPart {
   functionCall?: { name: string; args?: Record<string, unknown> };
   functionResponse?: { name: string; response: Record<string, unknown> };
   thoughtSignature?: string;
+  thought?: boolean;
 }
 interface GeminiContent {
   role: 'user' | 'model';
@@ -182,9 +183,10 @@ export class GeminiProvider implements Provider {
         }
       }
       // an empty reply (no text, no tool call) is a failure, not an answer — the caller falls back to the rule-based agent
-      if (!modelParts.length && !stepText) {
-        const reason = lastEv?.candidates?.[0]?.finishReason ?? lastEv?.promptFeedback?.blockReason ?? (lastEv ? 'no content' : 'no events');
-        throw new Error(`Gemini returned an empty response (${reason})`);
+      // only text or a function call counts as an answer (a part that is just a thought / signature does not)
+      if (!stepText.trim() && !modelParts.some((p) => p.functionCall)) {
+        const reason = lastEv?.candidates?.[0]?.finishReason ?? lastEv?.promptFeedback?.blockReason ?? (lastEv ? 'no text or tool call' : 'no events');
+        throw new Error(`Gemini returned no usable answer (${reason}): ${JSON.stringify(lastEv ?? null).slice(0, 220)}`);
       }
       usage.inputTokens += stepIn;
       usage.outputTokens += stepOut;

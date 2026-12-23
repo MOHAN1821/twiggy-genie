@@ -291,6 +291,16 @@ describe('Gemini provider (mocked HTTP, no network)', () => {
     expect(bodies[1].contents.find((c: any) => c.role === 'model').parts[0].thoughtSignature).toBe('sig-1');
   });
 
+  it('a Gemini reply with only a thought part (no text, no tool call) also falls back', async () => {
+    const t = await evalToken({ diet: 'veg', city: 'Chennai', budget: 800 });
+    const uid = await uidOf(t);
+    const ev = { candidates: [{ content: { role: 'model', parts: [{ thought: true, thoughtSignature: 'x' }] }, finishReason: 'STOP' }] };
+    const fakeFetch = (async () => new Response(new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode(`data: ${JSON.stringify(ev)}\r\n\r\n`)); c.close(); } }), { status: 200 })) as unknown as typeof fetch;
+    const r = await runGenieTurn(uid, 'find me dosa', { provider: new GeminiProvider('test-key', 'gemini-test', fakeFetch) });
+    expect(r.provider).toBe('rule-based (fallback)');
+    expect(r.text).not.toBe('Done.');
+  });
+
   it('an empty Gemini reply is a failure: the turn falls back to the rule-based agent instead of answering "Done."', async () => {
     const t = await evalToken({ diet: 'veg', city: 'Chennai', budget: 800 });
     const uid = await uidOf(t);
