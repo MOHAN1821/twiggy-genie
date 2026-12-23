@@ -331,7 +331,7 @@ For local testing use `http://localhost:5000/mcp` (or `http://localhost:4000/mcp
 * Providers (all call the **same tools** through `runTool()`, so every guardrail and the confirmation-id gate apply):
   | `.env` | Provider |
   |---|---|
-  | `GEMINI_API_KEY=…` (optional `GEMINI_MODEL`, default `gemini-2.5-flash`) | Google Gemini, function calling + streaming (`geminiProvider.ts`) |
+  | `GEMINI_API_KEY=…` (optional `GEMINI_MODEL`, default `gemini-3.5-flash-lite`) | Google Gemini, function calling + streaming (`geminiProvider.ts`) |
   | `GROQ_API_KEY=…` (optional `GROQ_MODEL`, default `openai/gpt-oss-120b`) | Groq, OpenAI-compatible tool calling (`openaiCompatProvider.ts`) |
   | `OPENROUTER_API_KEY=…` (optional `OPENROUTER_MODEL`, default `meta-llama/llama-3.3-70b-instruct`) | OpenRouter, OpenAI-compatible tool calling |
   | none | deterministic **rule-based** planner (`ruleBasedProvider.ts`) |

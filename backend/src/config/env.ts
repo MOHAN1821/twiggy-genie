@@ -31,7 +31,7 @@ const EnvSchema = z
     // If the LLM call fails (network, quota, bad key), answer that turn with the rule-based provider instead.
     LLM_FALLBACK_TO_RULES: bool.default(true),
     GEMINI_API_KEY: z.string().optional(),
-    GEMINI_MODEL: z.string().default('gemini-2.5-flash'),
+    GEMINI_MODEL: z.string().default('gemini-3.5-flash-lite'),
     GEMINI_PRICE_INPUT_PER_MTOK: z.coerce.number().nonnegative().default(0.3),
     GEMINI_PRICE_OUTPUT_PER_MTOK: z.coerce.number().nonnegative().default(2.5),
     AGENT_MAX_STEPS: z.coerce.number().int().positive().default(12),
