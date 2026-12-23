@@ -22,7 +22,7 @@ const EnvSchema = z
     // auto = the first configured of Gemini → Groq → OpenRouter, else the deterministic rule-based provider
     LLM_PROVIDER: z.enum(['auto', 'gemini', 'groq', 'openrouter', 'rule-based']).default('auto'),
     GROQ_API_KEY: z.string().optional(),
-    GROQ_MODEL: z.string().default('llama-3.3-70b-versatile'),
+    GROQ_MODEL: z.string().default('openai/gpt-oss-120b'),
     OPENROUTER_API_KEY: z.string().optional(),
     OPENROUTER_MODEL: z.string().default('meta-llama/llama-3.3-70b-instruct'),
     // USD per million tokens for Groq/OpenRouter cost reporting (check your provider's pricing page; 0 = not reported)
