@@ -104,22 +104,26 @@ async function* sseEvents(res: Response): AsyncGenerator<any> {
   const reader = res.body!.getReader();
   const dec = new TextDecoder();
   let buf = '';
+  const parse = (chunk: string) =>
+    chunk
+      .split('\n')
+      .filter((l) => l.startsWith('data:'))
+      .map((l) => l.slice(5).trim())
+      .join('');
   for (;;) {
     const { value, done } = await reader.read();
     if (done) break;
-    buf += dec.decode(value, { stream: true });
+    // Google's SSE separates events with CRLF ("\r\n\r\n"); normalise before splitting
+    buf += dec.decode(value, { stream: true }).replace(/\r\n?/g, '\n');
     let idx;
     while ((idx = buf.indexOf('\n\n')) >= 0) {
-      const chunk = buf.slice(0, idx);
+      const data = parse(buf.slice(0, idx));
       buf = buf.slice(idx + 2);
-      const data = chunk
-        .split('\n')
-        .filter((l) => l.startsWith('data:'))
-        .map((l) => l.slice(5).trim())
-        .join('');
       if (data) yield JSON.parse(data);
     }
   }
+  const rest = parse(buf + dec.decode().replace(/\r\n?/g, '\n'));
+  if (rest) yield JSON.parse(rest); // last event without a trailing blank line
 }
 
 export class GeminiProvider implements Provider {
@@ -160,7 +164,10 @@ export class GeminiProvider implements Provider {
       let stepText = '';
       let stepIn = 0;
       let stepOut = 0;
+      let lastEv: any = null;
       for await (const ev of sseEvents(res as any)) {
+        lastEv = ev;
+        if (ev.error) throw new Error(`Gemini API error in stream: ${JSON.stringify(ev.error).slice(0, 300)}`);
         // usageMetadata is cumulative per response; keep the last value
         if (ev.usageMetadata) {
           stepIn = ev.usageMetadata.promptTokenCount ?? stepIn;
@@ -173,6 +180,11 @@ export class GeminiProvider implements Provider {
           }
           modelParts.push(part);
         }
+      }
+      // an empty reply (no text, no tool call) is a failure, not an answer — the caller falls back to the rule-based agent
+      if (!modelParts.length && !stepText) {
+        const reason = lastEv?.candidates?.[0]?.finishReason ?? lastEv?.promptFeedback?.blockReason ?? (lastEv ? 'no content' : 'no events');
+        throw new Error(`Gemini returned an empty response (${reason})`);
       }
       usage.inputTokens += stepIn;
       usage.outputTokens += stepOut;

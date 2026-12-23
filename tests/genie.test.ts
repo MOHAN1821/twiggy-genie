@@ -267,6 +267,39 @@ describe('Gemini provider (mocked HTTP, no network)', () => {
     expect(bodies[1].contents.at(-1).parts[0].functionResponse.name).toBe('search_restaurants');
     expect(bodies[0].systemInstruction.parts[0].text).toMatch(/untrusted/i);
   });
+
+  it('parses Google\'s CRLF-separated SSE stream (the format the live API sends)', async () => {
+    const t = await evalToken({ diet: 'veg', city: 'Chennai', budget: 800 });
+    const uid = await uidOf(t);
+    const sse = (obj: unknown) => `data: ${JSON.stringify(obj)}\r\n\r\n`;
+    const responses = [
+      sse({ candidates: [{ content: { role: 'model', parts: [{ functionCall: { name: 'search_restaurants', args: { maxPrice: 300 } }, thoughtSignature: 'sig-1' }] } }], usageMetadata: { promptTokenCount: 900, candidatesTokenCount: 10 } }),
+      // last event without a trailing blank line
+      `data: ${JSON.stringify({ candidates: [{ content: { role: 'model', parts: [{ text: 'Here you go.' }] } }], usageMetadata: { promptTokenCount: 1800, candidatesTokenCount: 5 } })}`,
+    ];
+    const bodies: any[] = [];
+    const fakeFetch = (async (_url: any, init: any) => {
+      bodies.push(JSON.parse(init.body));
+      const text = responses.shift()!;
+      return new Response(new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode(text)); c.close(); } }), { status: 200 });
+    }) as unknown as typeof fetch;
+    const r = await runGenieTurn(uid, 'find me something veg', { provider: new GeminiProvider('test-key', 'gemini-test', fakeFetch) });
+    expect(r.toolCalls.map((c) => c.name)).toEqual(['search_restaurants']);
+    expect(r.text).toBe('Here you go.');
+    expect(r.provider).toBe('gemini');
+    // the model's thought signature is sent back with its function call (required by Gemini 3 models)
+    expect(bodies[1].contents.find((c: any) => c.role === 'model').parts[0].thoughtSignature).toBe('sig-1');
+  });
+
+  it('an empty Gemini reply is a failure: the turn falls back to the rule-based agent instead of answering "Done."', async () => {
+    const t = await evalToken({ diet: 'veg', city: 'Chennai', budget: 800 });
+    const uid = await uidOf(t);
+    const fakeFetch = (async () => new Response(new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode('data: {"candidates":[{"finishReason":"OTHER"}]}\r\n\r\n')); c.close(); } }), { status: 200 })) as unknown as typeof fetch;
+    const r = await runGenieTurn(uid, 'find me dosa', { provider: new GeminiProvider('test-key', 'gemini-test', fakeFetch) });
+    expect(r.provider).toBe('rule-based (fallback)');
+    expect(r.text).not.toBe('Done.');
+    expect(r.toolCalls.length).toBeGreaterThan(0);
+  });
 });
 
 describe('G2 preference memory ("your usual")', () => {
