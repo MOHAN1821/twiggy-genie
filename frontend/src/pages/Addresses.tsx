@@ -459,7 +459,7 @@ export default function Addresses() {
               <div className="relative">
                 <label className="label" htmlFor="a-search">Search area or street (in our six cities)</label>
                 <div className="relative"><Search className="absolute left-3 top-2.5 h-4 w-4 text-stone-400" />
-                  <input id="a-search" className="input pl-9" placeholder="e.g. Madhavadara, Visakhapatnam or Indiranagar, Bengaluru" value={q} onFocus={() => setShowSug(true)} onBlur={() => setTimeout(() => setShowSug(false), 150)} onChange={(e) => { setQ(e.target.value); setShowSug(true); }} />
+                  <input id="a-search" className="input pl-9" placeholder="e.g. Indiranagar, Bengaluru or Koregaon Park, Pune" value={q} onFocus={() => setShowSug(true)} onBlur={() => setTimeout(() => setShowSug(false), 150)} onChange={(e) => { setQ(e.target.value); setShowSug(true); }} />
                 </div>
                 {showSug && sugBusy && q.trim().length >= 3 && <div className="mt-1 text-xs text-stone-400">Searching places…</div>}
                 {showSug && suggestions.length > 0 && (

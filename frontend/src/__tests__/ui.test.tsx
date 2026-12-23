@@ -87,8 +87,9 @@ describe('address validation', () => {
     const ok = { house: '12', street: 'MG Road', city: 'Hyderabad', state: 'Telangana', pincode: '500032' };
     expect(validateAddress(ok)).toEqual({});
     expect(Object.keys(validateAddress({ house: '', street: '', city: '', state: '', pincode: '' })).sort()).toEqual(['city', 'house', 'pincode', 'street']);
-    expect(validateAddress({ ...ok, city: 'Kolkata', state: 'West Bengal', pincode: '700001' }).city).toMatch(/Visakhapatnam, Bengaluru, Chennai, New Delhi, Mumbai, Hyderabad/);
-    expect(validateAddress({ ...ok, city: 'vizag', state: '', pincode: '530018' })).toEqual({});
+    expect(validateAddress({ ...ok, city: 'Kolkata', state: 'West Bengal', pincode: '700001' }).city).toMatch(/Bengaluru, Chennai, New Delhi, Mumbai, Hyderabad, Pune/);
+    expect(validateAddress({ ...ok, city: 'vizag', state: '', pincode: '530018' }).city).toBeTruthy(); // not served
+    expect(validateAddress({ ...ok, city: 'Pune', state: '', pincode: '411005' })).toEqual({});
     expect(validateAddress({ ...ok, pincode: '560001' }).pincode).toMatch(/not a Hyderabad PIN code/);
     expect(validateAddress({ ...ok, state: 'Karnataka' }).state).toMatch(/Hyderabad is in Telangana/);
     expect(validateAddress({ ...ok, pincode: '012345' }).pincode).toMatch(/6-digit/);

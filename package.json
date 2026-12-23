@@ -33,7 +33,7 @@
     "maps:check": "tsx scripts/check-maps.ts",
     "test:e2e": "playwright test -c e2e/playwright.config.ts",
     "cities:verify": "tsx scripts/verify-cities.ts",
-    "seed": "tsx scripts/import-official.ts --in data/official && tsx scripts/import-partners.ts --in data/partners",
+    "seed": "tsx scripts/import-official.ts --in data/official",
     "seed:public": "tsx scripts/import-dataset.ts --dir data/challenge && tsx scripts/import-partners.ts --in data/partners",
     "dataset:export-challenge": "tsx scripts/export-challenge.ts",
     "partners:import": "tsx scripts/import-partners.ts"

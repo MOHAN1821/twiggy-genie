@@ -1,11 +1,10 @@
 /**
  * The cities Twiggy serves. Loaded from the server (GET /api/meta/cities, set by SUPPORTED_CITIES in .env) before the
- * app renders; the default seven below are only the fallback. The server re-validates everything.
+ * app renders; the default six below are only the fallback. The server re-validates everything.
  */
 export interface SupportedCity { city: string; state: string; pin: RegExp; pinHint: string }
 
 export const SUPPORTED_CITIES: SupportedCity[] = [
-  { city: 'Visakhapatnam', state: 'Andhra Pradesh', pin: /^53[01]\d{3}$/, pinHint: '530xxx–531xxx' },
   { city: 'Bengaluru', state: 'Karnataka', pin: /^56[0-2]\d{3}$/, pinHint: '560xxx–562xxx' },
   { city: 'Chennai', state: 'Tamil Nadu', pin: /^60[0-3]\d{3}$/, pinHint: '600xxx–603xxx' },
   { city: 'New Delhi', state: 'Delhi', pin: /^110\d{3}$/, pinHint: '110xxx' },

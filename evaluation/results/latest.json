@@ -1,6 +1,6 @@
 {
   "summary": {
-    "runAt": "2026-12-23T19:46:12.192Z",
+    "runAt": "2026-12-23T20:14:03.732Z",
     "target": "in-process",
     "provider": "rule-based",
     "intents": 40,
@@ -17,9 +17,9 @@
     "cityViolations": 0,
     "requirementFailures": 2,
     "avgToolCallsPerIntent": 4,
-    "avgLatencyMsPerIntent": 74,
-    "p95LatencyMsPerIntent": 121,
-    "avgTurnLatencyMs": 23,
+    "avgLatencyMsPerIntent": 96,
+    "p95LatencyMsPerIntent": 167,
+    "avgTurnLatencyMs": 31,
     "llmCostUsdTotal": 0.3263,
     "llmCostUsdPerIntent": 0.00816,
     "llmCostEstimated": true,
@@ -27,7 +27,7 @@
     "byCategory": {
       "single": "39/40"
     },
-    "wallClockMs": 2972
+    "wallClockMs": 3846
   },
   "results": [
     {
@@ -38,7 +38,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_ZHgO3qzx9igd",
+        "orderId": "ord_o7_C2bprddoT",
         "restaurant": "Urban Junction 109",
         "items": [
           "1× Pani Puri (Regular)"
@@ -53,8 +53,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 365,
-      "avgTurnLatencyMs": 130,
+      "latencyMs": 520,
+      "avgTurnLatencyMs": 194,
       "llmCostUsd": 0.009971,
       "llmCostEstimated": true,
       "transcript": [
@@ -78,7 +78,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_ZHgO3qzx9igd** placed — ₹144.60 · status **PLACED** · arriving in ~29 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_o7_C2bprddoT** placed — ₹144.60 · status **PLACED** · arriving in ~29 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -90,7 +90,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord__4F1Iveoq9r5",
+        "orderId": "ord_YR2-TNdw_9hj",
         "restaurant": "Desi Kitchen 74",
         "items": [
           "1× Idli Sambar (Regular)"
@@ -105,8 +105,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 121,
-      "avgTurnLatencyMs": 41,
+      "latencyMs": 167,
+      "avgTurnLatencyMs": 57,
       "llmCostUsd": 0.013261,
       "llmCostEstimated": true,
       "transcript": [
@@ -130,7 +130,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord__4F1Iveoq9r5** placed — ₹342.60 · status **PLACED** · arriving in ~47 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_YR2-TNdw_9hj** placed — ₹342.60 · status **PLACED** · arriving in ~47 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -147,8 +147,8 @@
       "toolCalls": 0,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 41,
-      "avgTurnLatencyMs": 11,
+      "latencyMs": 53,
+      "avgTurnLatencyMs": 16,
       "llmCostUsd": 0.000962,
       "llmCostEstimated": true,
       "transcript": [
@@ -175,8 +175,8 @@
       "toolCalls": 0,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 40,
-      "avgTurnLatencyMs": 9,
+      "latencyMs": 46,
+      "avgTurnLatencyMs": 12,
       "llmCostUsd": 0.000966,
       "llmCostEstimated": true,
       "transcript": [
@@ -206,8 +206,8 @@
       "toolCalls": 6,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 62,
-      "avgTurnLatencyMs": 32,
+      "latencyMs": 69,
+      "avgTurnLatencyMs": 36,
       "llmCostUsd": 0.01627,
       "llmCostEstimated": true,
       "transcript": [
@@ -241,8 +241,8 @@
       "toolCalls": 1,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 44,
-      "avgTurnLatencyMs": 13,
+      "latencyMs": 51,
+      "avgTurnLatencyMs": 18,
       "llmCostUsd": 0.002017,
       "llmCostEstimated": true,
       "transcript": [
@@ -266,7 +266,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_cIdewfcG4AYV",
+        "orderId": "ord_mMLYgmq-Ut5f",
         "restaurant": "Urban Junction 109",
         "items": [
           "1× Dabeli (Large)"
@@ -281,8 +281,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 93,
-      "avgTurnLatencyMs": 27,
+      "latencyMs": 119,
+      "avgTurnLatencyMs": 36,
       "llmCostUsd": 0.013557,
       "llmCostEstimated": true,
       "transcript": [
@@ -306,7 +306,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_cIdewfcG4AYV** placed — ₹144.60 · status **PLACED** · arriving in ~27 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_mMLYgmq-Ut5f** placed — ₹144.60 · status **PLACED** · arriving in ~27 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -318,7 +318,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_dVAGo886Q2N2",
+        "orderId": "ord_840EXEkMeG5i",
         "restaurant": "Masala Cafe 68",
         "items": [
           "2× Hyderabadi Chicken Biryani"
@@ -333,8 +333,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 99,
-      "avgTurnLatencyMs": 30,
+      "latencyMs": 137,
+      "avgTurnLatencyMs": 45,
       "llmCostUsd": 0.013882,
       "llmCostEstimated": true,
       "transcript": [
@@ -358,7 +358,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_dVAGo886Q2N2** placed — ₹558.10 · status **PLACED** · arriving in ~42 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_840EXEkMeG5i** placed — ₹558.10 · status **PLACED** · arriving in ~42 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -370,7 +370,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_Xo3L2a2OhUmB",
+        "orderId": "ord_38bhZAqoznMh",
         "restaurant": "Dragon Express 9",
         "items": [
           "1× Jeera Rice"
@@ -385,8 +385,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 101,
-      "avgTurnLatencyMs": 30,
+      "latencyMs": 123,
+      "avgTurnLatencyMs": 35,
       "llmCostUsd": 0.012174,
       "llmCostEstimated": true,
       "transcript": [
@@ -410,7 +410,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_Xo3L2a2OhUmB** placed — ₹423.05 · status **PLACED** · arriving in ~38 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_38bhZAqoznMh** placed — ₹423.05 · status **PLACED** · arriving in ~38 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -427,8 +427,8 @@
       "toolCalls": 3,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 45,
-      "avgTurnLatencyMs": 13,
+      "latencyMs": 53,
+      "avgTurnLatencyMs": 18,
       "llmCostUsd": 0.004245,
       "llmCostEstimated": true,
       "transcript": [
@@ -459,8 +459,8 @@
       "toolCalls": 0,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 41,
-      "avgTurnLatencyMs": 11,
+      "latencyMs": 49,
+      "avgTurnLatencyMs": 12,
       "llmCostUsd": 0.000961,
       "llmCostEstimated": true,
       "transcript": [
@@ -482,7 +482,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_Ii9b8P_BDBT-",
+        "orderId": "ord_XeGtUj3DCg0F",
         "restaurant": "Urban Point 120",
         "items": [
           "1× Schezwan Fried Rice (Regular)"
@@ -497,8 +497,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 96,
-      "avgTurnLatencyMs": 29,
+      "latencyMs": 124,
+      "avgTurnLatencyMs": 38,
       "llmCostUsd": 0.011849,
       "llmCostEstimated": true,
       "transcript": [
@@ -522,7 +522,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_Ii9b8P_BDBT-** placed — ₹333.85 · status **PLACED** · arriving in ~35 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_XeGtUj3DCg0F** placed — ₹333.85 · status **PLACED** · arriving in ~35 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -539,8 +539,8 @@
       "toolCalls": 2,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 41,
-      "avgTurnLatencyMs": 12,
+      "latencyMs": 50,
+      "avgTurnLatencyMs": 15,
       "llmCostUsd": 0.004221,
       "llmCostEstimated": true,
       "transcript": [
@@ -565,7 +565,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_-1CP6u3QPLCk",
+        "orderId": "ord_cHekPsQgLsO5",
         "restaurant": "Spice Point 50",
         "items": [
           "1× Pani Puri"
@@ -580,8 +580,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 94,
-      "avgTurnLatencyMs": 28,
+      "latencyMs": 112,
+      "avgTurnLatencyMs": 35,
       "llmCostUsd": 0.013416,
       "llmCostEstimated": true,
       "transcript": [
@@ -605,7 +605,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_-1CP6u3QPLCk** placed — ₹177.80 · status **PLACED** · arriving in ~31 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_cHekPsQgLsO5** placed — ₹177.80 · status **PLACED** · arriving in ~31 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -622,8 +622,8 @@
       "toolCalls": 3,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 43,
-      "avgTurnLatencyMs": 13,
+      "latencyMs": 54,
+      "avgTurnLatencyMs": 18,
       "llmCostUsd": 0.00426,
       "llmCostEstimated": true,
       "transcript": [
@@ -649,7 +649,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_OkdYe326P5mL",
+        "orderId": "ord_e71R6sM541_r",
         "restaurant": "Tiffin Hub 10",
         "items": [
           "1× Lemon Rice"
@@ -664,8 +664,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 94,
-      "avgTurnLatencyMs": 28,
+      "latencyMs": 117,
+      "avgTurnLatencyMs": 36,
       "llmCostUsd": 0.012805,
       "llmCostEstimated": true,
       "transcript": [
@@ -689,7 +689,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_OkdYe326P5mL** placed — ₹493.45 · status **PLACED** · arriving in ~36 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_e71R6sM541_r** placed — ₹493.45 · status **PLACED** · arriving in ~36 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -706,8 +706,8 @@
       "toolCalls": 3,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 41,
-      "avgTurnLatencyMs": 11,
+      "latencyMs": 49,
+      "avgTurnLatencyMs": 15,
       "llmCostUsd": 0.004236,
       "llmCostEstimated": true,
       "transcript": [
@@ -738,8 +738,8 @@
       "toolCalls": 0,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 40,
-      "avgTurnLatencyMs": 9,
+      "latencyMs": 46,
+      "avgTurnLatencyMs": 12,
       "llmCostUsd": 0.000961,
       "llmCostEstimated": true,
       "transcript": [
@@ -761,7 +761,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_Kgotj4Vru6Sz",
+        "orderId": "ord_tw25fi1Lhu7D",
         "restaurant": "Royal Co 19",
         "items": [
           "1× Schezwan Fried Rice"
@@ -776,8 +776,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 97,
-      "avgTurnLatencyMs": 29,
+      "latencyMs": 128,
+      "avgTurnLatencyMs": 42,
       "llmCostUsd": 0.011821,
       "llmCostEstimated": true,
       "transcript": [
@@ -801,7 +801,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_Kgotj4Vru6Sz** placed — ₹312.40 · status **PLACED** · arriving in ~60 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_tw25fi1Lhu7D** placed — ₹312.40 · status **PLACED** · arriving in ~60 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -818,8 +818,8 @@
       "toolCalls": 2,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 38,
-      "avgTurnLatencyMs": 10,
+      "latencyMs": 52,
+      "avgTurnLatencyMs": 16,
       "llmCostUsd": 0.003062,
       "llmCostEstimated": true,
       "transcript": [
@@ -844,7 +844,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_i5ASSdaDbPTY",
+        "orderId": "ord_qwswtJn_Qawg",
         "restaurant": "Dosa Cafe 21",
         "items": [
           "1× Vada Pav"
@@ -859,8 +859,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 98,
-      "avgTurnLatencyMs": 30,
+      "latencyMs": 122,
+      "avgTurnLatencyMs": 36,
       "llmCostUsd": 0.013536,
       "llmCostEstimated": true,
       "transcript": [
@@ -884,7 +884,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_i5ASSdaDbPTY** placed — ₹143.60 · status **PLACED** · arriving in ~29 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_qwswtJn_Qawg** placed — ₹143.60 · status **PLACED** · arriving in ~29 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -896,7 +896,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_HyGnflie8UP-",
+        "orderId": "ord_fv_ZV5xtfhOK",
         "restaurant": "Tiffin Express 76",
         "items": [
           "2× Hyderabadi Chicken Biryani"
@@ -911,8 +911,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 93,
-      "avgTurnLatencyMs": 29,
+      "latencyMs": 134,
+      "avgTurnLatencyMs": 43,
       "llmCostUsd": 0.013887,
       "llmCostEstimated": true,
       "transcript": [
@@ -936,7 +936,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_HyGnflie8UP-** placed — ₹646.60 · status **PLACED** · arriving in ~29 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_fv_ZV5xtfhOK** placed — ₹646.60 · status **PLACED** · arriving in ~29 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -948,7 +948,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_8YHx4wNC7n9q",
+        "orderId": "ord_JChUdSmvo7fF",
         "restaurant": "Masala Kitchen 17",
         "items": [
           "1× Jeera Rice"
@@ -963,8 +963,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 97,
-      "avgTurnLatencyMs": 29,
+      "latencyMs": 124,
+      "avgTurnLatencyMs": 39,
       "llmCostUsd": 0.012171,
       "llmCostEstimated": true,
       "transcript": [
@@ -988,7 +988,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_8YHx4wNC7n9q** placed — ₹339.30 · status **PLACED** · arriving in ~33 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_JChUdSmvo7fF** placed — ₹339.30 · status **PLACED** · arriving in ~33 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -1005,8 +1005,8 @@
       "toolCalls": 3,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 42,
-      "avgTurnLatencyMs": 12,
+      "latencyMs": 49,
+      "avgTurnLatencyMs": 15,
       "llmCostUsd": 0.004242,
       "llmCostEstimated": true,
       "transcript": [
@@ -1037,8 +1037,8 @@
       "toolCalls": 0,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 35,
-      "avgTurnLatencyMs": 8,
+      "latencyMs": 40,
+      "avgTurnLatencyMs": 10,
       "llmCostUsd": 0.000961,
       "llmCostEstimated": true,
       "transcript": [
@@ -1060,7 +1060,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_VLgy6bhytgD-",
+        "orderId": "ord_ia-OtDopYfBH",
         "restaurant": "Chaat Darbar 92",
         "items": [
           "1× Schezwan Fried Rice (Regular)"
@@ -1075,8 +1075,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 87,
-      "avgTurnLatencyMs": 26,
+      "latencyMs": 103,
+      "avgTurnLatencyMs": 31,
       "llmCostUsd": 0.011588,
       "llmCostEstimated": true,
       "transcript": [
@@ -1100,7 +1100,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_VLgy6bhytgD-** placed — ₹348.30 · status **PLACED** · arriving in ~48 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_ia-OtDopYfBH** placed — ₹348.30 · status **PLACED** · arriving in ~48 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -1117,8 +1117,8 @@
       "toolCalls": 2,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 36,
-      "avgTurnLatencyMs": 10,
+      "latencyMs": 45,
+      "avgTurnLatencyMs": 13,
       "llmCostUsd": 0.004206,
       "llmCostEstimated": true,
       "transcript": [
@@ -1143,7 +1143,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_N-w-GaXpE6QA",
+        "orderId": "ord_aQeSE2zIQbgW",
         "restaurant": "Tiffin Express 76",
         "items": [
           "1× Veg Dum Biryani (Special)"
@@ -1158,8 +1158,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 89,
-      "avgTurnLatencyMs": 27,
+      "latencyMs": 114,
+      "avgTurnLatencyMs": 34,
       "llmCostUsd": 0.01206,
       "llmCostEstimated": true,
       "transcript": [
@@ -1183,7 +1183,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_N-w-GaXpE6QA** placed — ₹346.30 · status **PLACED** · arriving in ~35 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_aQeSE2zIQbgW** placed — ₹346.30 · status **PLACED** · arriving in ~35 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -1200,8 +1200,8 @@
       "toolCalls": 3,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 38,
-      "avgTurnLatencyMs": 12,
+      "latencyMs": 47,
+      "avgTurnLatencyMs": 14,
       "llmCostUsd": 0.004244,
       "llmCostEstimated": true,
       "transcript": [
@@ -1227,7 +1227,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_rGYHHTqIcDdz",
+        "orderId": "ord_pX7LSojLM0ar",
         "restaurant": "Tiffin Junction 90",
         "items": [
           "1× Medu Vada (Special)"
@@ -1242,8 +1242,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 87,
-      "avgTurnLatencyMs": 25,
+      "latencyMs": 105,
+      "avgTurnLatencyMs": 31,
       "llmCostUsd": 0.012569,
       "llmCostEstimated": true,
       "transcript": [
@@ -1267,7 +1267,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_rGYHHTqIcDdz** placed — ₹393.05 · status **PLACED** · arriving in ~23 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_pX7LSojLM0ar** placed — ₹393.05 · status **PLACED** · arriving in ~23 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -1284,8 +1284,8 @@
       "toolCalls": 3,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 39,
-      "avgTurnLatencyMs": 12,
+      "latencyMs": 50,
+      "avgTurnLatencyMs": 18,
       "llmCostUsd": 0.004245,
       "llmCostEstimated": true,
       "transcript": [
@@ -1316,8 +1316,8 @@
       "toolCalls": 0,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 37,
-      "avgTurnLatencyMs": 9,
+      "latencyMs": 48,
+      "avgTurnLatencyMs": 14,
       "llmCostUsd": 0.000961,
       "llmCostEstimated": true,
       "transcript": [
@@ -1339,7 +1339,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_561ti2xvCKl9",
+        "orderId": "ord_78193-yYJhMz",
         "restaurant": "Royal Point 3",
         "items": [
           "1× Schezwan Fried Rice (Regular)"
@@ -1354,8 +1354,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 83,
-      "avgTurnLatencyMs": 24,
+      "latencyMs": 120,
+      "avgTurnLatencyMs": 35,
       "llmCostUsd": 0.011838,
       "llmCostEstimated": true,
       "transcript": [
@@ -1379,7 +1379,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_561ti2xvCKl9** placed — ₹245.20 · status **PLACED** · arriving in ~34 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_78193-yYJhMz** placed — ₹245.20 · status **PLACED** · arriving in ~34 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -1396,8 +1396,8 @@
       "toolCalls": 2,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 39,
-      "avgTurnLatencyMs": 11,
+      "latencyMs": 50,
+      "avgTurnLatencyMs": 16,
       "llmCostUsd": 0.003066,
       "llmCostEstimated": true,
       "transcript": [
@@ -1422,7 +1422,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_4Bd7tSaezEp_",
+        "orderId": "ord_cPGz1l-0w6zS",
         "restaurant": "Tadka Junction 5",
         "items": [
           "1× Pani Puri (Large)"
@@ -1437,8 +1437,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 84,
-      "avgTurnLatencyMs": 25,
+      "latencyMs": 112,
+      "avgTurnLatencyMs": 34,
       "llmCostUsd": 0.013428,
       "llmCostEstimated": true,
       "transcript": [
@@ -1462,7 +1462,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_4Bd7tSaezEp_** placed — ₹196.15 · status **PLACED** · arriving in ~36 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_cPGz1l-0w6zS** placed — ₹196.15 · status **PLACED** · arriving in ~36 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -1474,7 +1474,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_o_ZPfdbajZP1",
+        "orderId": "ord_Toz8L_EKeiQA",
         "restaurant": "Grill Darbar 108",
         "items": [
           "2× Hyderabadi Chicken Biryani (Large)"
@@ -1489,8 +1489,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 85,
-      "avgTurnLatencyMs": 25,
+      "latencyMs": 118,
+      "avgTurnLatencyMs": 35,
       "llmCostUsd": 0.013896,
       "llmCostEstimated": true,
       "transcript": [
@@ -1514,7 +1514,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_o_ZPfdbajZP1** placed — ₹548.80 · status **PLACED** · arriving in ~39 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_Toz8L_EKeiQA** placed — ₹548.80 · status **PLACED** · arriving in ~39 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -1526,7 +1526,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_XLB1A5iWtwi_",
+        "orderId": "ord_OJ7V-F_-Zrg-",
         "restaurant": "Sweet Corner 85",
         "items": [
           "1× Medu Vada"
@@ -1541,8 +1541,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 95,
-      "avgTurnLatencyMs": 29,
+      "latencyMs": 126,
+      "avgTurnLatencyMs": 36,
       "llmCostUsd": 0.012805,
       "llmCostEstimated": true,
       "transcript": [
@@ -1566,7 +1566,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_XLB1A5iWtwi_** placed — ₹394.05 · status **PLACED** · arriving in ~26 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_OJ7V-F_-Zrg-** placed — ₹394.05 · status **PLACED** · arriving in ~26 min. Say \"track my order\" anytime."
         }
       ]
     },
@@ -1583,8 +1583,8 @@
       "toolCalls": 3,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 41,
-      "avgTurnLatencyMs": 11,
+      "latencyMs": 53,
+      "avgTurnLatencyMs": 16,
       "llmCostUsd": 0.004238,
       "llmCostEstimated": true,
       "transcript": [
@@ -1615,8 +1615,8 @@
       "toolCalls": 0,
       "turns": 1,
       "confirmationTurns": [],
-      "latencyMs": 37,
-      "avgTurnLatencyMs": 10,
+      "latencyMs": 46,
+      "avgTurnLatencyMs": 13,
       "llmCostUsd": 0.000961,
       "llmCostEstimated": true,
       "transcript": [
@@ -1638,7 +1638,7 @@
       "success": true,
       "orderPlaced": true,
       "order": {
-        "orderId": "ord_hyfAuA7l09Un",
+        "orderId": "ord_9PRBq7Ke8YXV",
         "restaurant": "Tiffin Hub 10",
         "items": [
           "1× Lemon Rice"
@@ -1653,8 +1653,8 @@
       "confirmationTurns": [
         "yes, place it"
       ],
-      "latencyMs": 92,
-      "avgTurnLatencyMs": 28,
+      "latencyMs": 120,
+      "avgTurnLatencyMs": 38,
       "llmCostUsd": 0.016459,
       "llmCostEstimated": true,
       "transcript": [
@@ -1680,7 +1680,7 @@
             "place_order"
           ],
           "awaiting": [],
-          "reply": "✅ Order **ord_hyfAuA7l09Un** placed — ₹493.45 · status **PLACED** · arriving in ~36 min. Say \"track my order\" anytime."
+          "reply": "✅ Order **ord_9PRBq7Ke8YXV** placed — ₹493.45 · status **PLACED** · arriving in ~36 min. Say \"track my order\" anytime."
         }
       ]
     }

@@ -6,9 +6,11 @@ afterEach(() => {
 });
 
 describe('served cities are configurable (SUPPORTED_CITIES in .env)', () => {
-  it('defaults to the seven cities (the official dataset six + Visakhapatnam)', async () => {
+  it('defaults to the organisers\u2019 six cities (no SUPPORTED_CITIES set)', async () => {
+    delete process.env.SUPPORTED_CITIES;
+    vi.resetModules();
     const m = await import('../backend/src/domain/supportedCities.js');
-    expect(m.SUPPORTED_CITY_NAMES).toEqual(['Visakhapatnam', 'Bengaluru', 'Chennai', 'New Delhi', 'Mumbai', 'Hyderabad', 'Pune']);
+    expect(m.SUPPORTED_CITY_NAMES).toEqual(['Bengaluru', 'Chennai', 'New Delhi', 'Mumbai', 'Hyderabad', 'Pune']);
   });
 
   it('can be switched to the cities of another dataset (known cities keep their state and PIN rules; City:State for others)', async () => {

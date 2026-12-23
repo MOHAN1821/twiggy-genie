@@ -7,7 +7,6 @@ const errors: string[] = [];
 const phone = `9${String(Date.now()).slice(-9)}`;
 
 const CITIES = [
-  { city: 'Visakhapatnam', state: 'Andhra Pradesh', street: 'Beach Road', locality: 'MVP Colony', pin: '530017', menus: true },
   { city: 'Bengaluru', state: 'Karnataka', street: '100 Feet Road', locality: 'Indiranagar', pin: '560038', menus: true },
   { city: 'Chennai', state: 'Tamil Nadu', street: 'Anna Salai', locality: 'T Nagar', pin: '600017', menus: true },
   { city: 'New Delhi', state: 'Delhi', street: 'Janpath', locality: 'Connaught Place', pin: '110001', menus: true },
@@ -27,8 +26,8 @@ test.beforeAll(async ({ browser }) => {
   await page.waitForURL('**/addresses?setup=1');
 });
 
-test('address form: City is a dropdown of the seven served cities; state follows; wrong-city PIN is refused', async () => {
-  await expect(page.locator('#a-city option')).toHaveCount(8); // placeholder + 7 cities
+test('address form: City is a dropdown of the six served cities; state follows; wrong-city PIN is refused', async () => {
+  await expect(page.locator('#a-city option')).toHaveCount(7); // placeholder + 6 cities
   const opts = await page.locator('#a-city option').evaluateAll((els) => els.map((e) => (e.textContent ?? '').trim()));
   expect(opts.map((o) => o.replace(/\s*\(.*\)$/, '')).filter((o) => o !== 'Choose a city')).toEqual(CITIES.map((c) => c.city));
   expect(opts.join(' ')).not.toMatch(/Kolkata/);

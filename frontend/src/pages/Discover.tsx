@@ -151,7 +151,7 @@ export function DeliverTo({ compact = false }: { compact?: boolean }) {
           <option value="">City…</option>
           {SUPPORTED_CITIES.map((c) => <option key={c.city} value={c.city}>{c.city}</option>)}
         </select>
-        <input aria-label="Deliver to: city, area or PIN code" className="input min-w-0 flex-1 py-2 text-sm sm:w-56" placeholder="Area or PIN, e.g. Madhavadara or 530018" maxLength={160} value={q} onChange={(e) => setQ(e.target.value)} />
+        <input aria-label="Deliver to: city, area or PIN code" className="input min-w-0 flex-1 py-2 text-sm sm:w-56" placeholder="Area or PIN, e.g. Indiranagar or 560038" maxLength={160} value={q} onChange={(e) => setQ(e.target.value)} />
         <button className="btn-primary whitespace-nowrap py-2 text-sm" disabled={!!busy}>{busy === 'text' ? <Spinner /> : 'Set location'}</button>
         <button type="button" className="btn-ghost whitespace-nowrap py-2 text-sm" onClick={useGps} disabled={!!busy} title="Use your device location (asks for permission)">
           {busy === 'gps' ? <Spinner /> : <Crosshair className="h-4 w-4" />} Use current location

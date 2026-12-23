@@ -16,4 +16,7 @@ process.env.ADMIN_API_KEY = 'test-admin-key';
 process.env.ALLERGEN_UNKNOWN_POLICY = process.env.ALLERGEN_UNKNOWN_POLICY ?? 'acknowledge';
 // Location services: tests never call external geocoders / Google APIs
 process.env.NOMINATIM_ENABLED = 'false';
+// The app serves the organisers' six cities by default. The tests also enable Visakhapatnam through the
+// SUPPORTED_CITIES setting, to cover a configured extra city that has only Twiggy Mart / partner menus.
+process.env.SUPPORTED_CITIES = 'Visakhapatnam, Bengaluru, Chennai, New Delhi, Mumbai, Hyderabad, Pune';
 delete process.env.GOOGLE_MAPS_API_KEY;

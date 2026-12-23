@@ -13,12 +13,12 @@ const errors: string[] = [];
 const phone = `6${String(Date.now()).slice(-9)}`;
 
 test.beforeAll(async ({ browser }) => {
-  // browser permission granted and a device position near Madhavadara, Visakhapatnam
-  page = await (await browser.newContext({ permissions: ['geolocation'], geolocation: { latitude: 17.7525, longitude: 83.2453 } })).newPage();
+  // browser permission granted and a device position in Pune (Shivajinagar)
+  page = await (await browser.newContext({ permissions: ['geolocation'], geolocation: { latitude: 18.5308, longitude: 73.8475 } })).newPage();
   page.on('pageerror', (e) => errors.push(String(e)));
 });
 
-test('Sign up; address form offers current location AND manual entry; Deliver to accepts only the six cities', async () => {
+test('Sign up; address form offers current location AND manual entry; Deliver to accepts only the served cities', async () => {
   await page.goto('/register');
   await page.getByLabel('Mobile number').fill(phone);
   await page.getByRole('button', { name: 'Get OTP' }).click();
@@ -37,18 +37,16 @@ test('Sign up; address form offers current location AND manual entry; Deliver to
   await expect(page.getByTestId('deliver-to')).toContainText(/Couldn't find|not available/);
   await page.getByLabel('Deliver to: city, area or PIN code').fill('Bobbili, Andhra Pradesh');
   await page.getByRole('button', { name: 'Set location' }).click();
-  await expect(page.getByTestId('deliver-to')).toContainText(/delivers only in Visakhapatnam, Bengaluru, Chennai, New Delhi, Mumbai, Hyderabad/);
-  await page.getByLabel('Deliver to: city, area or PIN code').fill('Visakhapatnam, Andhra Pradesh');
+  await expect(page.getByTestId('deliver-to')).toContainText(/delivers only in Bengaluru, Chennai, New Delhi, Mumbai, Hyderabad, Pune/);
+  await page.getByLabel('Deliver to: city, area or PIN code').fill('Pune, Maharashtra');
   await page.getByRole('button', { name: 'Set location' }).click();
-  await expect(page.getByTestId('toasts')).toContainText('Delivering to Visakhapatnam');
-  // Visakhapatnam's real partner menus (data/partners/visakhapatnam.csv) — never restaurants from another city
-  await expect(page.getByRole('heading', { name: /restaurants? in Visakhapatnam/ })).toBeVisible();
-  // one of the two real Visakhapatnam partners (Suchi Ruchi closes at 22:00, so at night only Sri Sai Ram's is listed)
-  await expect(page.locator('main')).toContainText(/Suchi Ruchi Restaurant|Sri Sai Ram's Sun Rise Restaurant/);
+  await expect(page.getByTestId('toasts')).toContainText('Delivering to Pune');
+  // the organisers' Pune restaurants (R0xx) — never restaurants from another city
+  await expect(page.getByRole('heading', { name: /restaurants? in Pune/ })).toBeVisible();
   await expect(page.locator('main')).not.toContainText('Kolkata');
   const cards = page.getByTestId('restaurant-card');
   await expect(cards.first()).toBeVisible();
-  for (let i = 0; i < (await cards.count()); i++) await expect(cards.nth(i)).toContainText(/Visakhapatnam|TWIGGY MART/);
+  for (let i = 0; i < (await cards.count()); i++) await expect(cards.nth(i)).toContainText(/Pune|TWIGGY MART/);
   await expect(page.locator('body')).not.toContainText(/Prototype Kitchen|DEMO KITCHEN|demo price/i);
 });
 
