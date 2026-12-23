@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "sourceMap": true },
+  "include": ["backend/src", "mcp-server/src"]
+}

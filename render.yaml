@@ -1,0 +1,69 @@
+# Render Blueprint: one web service serves the API, the MCP server (/mcp) and the built Genie frontend.
+services:
+  - type: web
+    name: twiggy-genie
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm --prefix frontend ci --include=dev && npm --prefix frontend run build && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: LLM_PROVIDER
+        value: auto
+      # optional: the served cities (default Visakhapatnam,Bengaluru,Chennai,New Delhi,Mumbai,Hyderabad)
+      - key: SUPPORTED_CITIES
+        sync: false
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: ADMIN_API_KEY
+        sync: false
+      # Public demo without an SMS provider / payment gateway: these show clearly labelled
+      # "Development mode — no SMS was sent" codes and "DEMO PAYMENT" screens. Anyone can sign in to
+      # any number on a demo deployment — keep only demo data there. Set to false once Twilio / a real
+      # gateway is configured.
+      - key: OTP_DEV_MODE
+        value: "true"
+      - key: PAYMENT_DEMO_MODE
+        value: "true"
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_FROM
+        sync: false
+      - key: GOOGLE_MAPS_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      # Email accounts. Dev-mode email links stay OFF on the public site (they would let anyone reset any
+      # password). Without SMTP, email sign-up/login still work but verification and password reset return 503.
+      - key: APP_BASE_URL
+        sync: false
+      - key: KITCHEN_QUEUE_MODE
+        value: "auto"
+      - key: EMAIL_DEV_MODE
+        value: "false"
+      - key: REQUIRE_EMAIL_VERIFICATION
+        value: "false"
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: EMAIL_FROM
+        sync: false

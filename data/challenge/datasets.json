@@ -1,0 +1,22 @@
+[
+  {
+    "datasetId": "swiggy-github-bhartikoli0105-9f82d5c",
+    "sourceName": "Swiggy Food Data (public GitHub workbook)",
+    "sourceUrl": "https://github.com/bhartikoli0105/Sales-performance-analysis",
+    "sourceFile": "Swiggy excel dashboard.xlsx",
+    "sourceCommit": "9f82d5c31a7a9bab84662a3410d1682109c9fe36",
+    "retrievedAt": "2026-12-21T06:26:11.876Z",
+    "license": "No license file published in the source repository. Underlying records are public Swiggy restaurant/menu listings collected by third parties. Used here for a non-commercial challenge submission; verify terms before any commercial redistribution.",
+    "official": false,
+    "restaurants": 2198,
+    "dishes": 175718,
+    "inferredDishFields": [
+      "diet",
+      "jain",
+      "allergens",
+      "spiceLevel",
+      "cuisines",
+      "prepTimeMinutes"
+    ]
+  }
+]

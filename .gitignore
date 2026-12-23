@@ -1,0 +1,30 @@
+# dependencies & builds
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+*.tsbuildinfo
+
+# secrets — never commit (use .env.example for names)
+.env
+.env.*
+!.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+*.pem
+*.key
+credentials*.json
+
+# local data, logs, test output
+data/raw/
+# full processed dataset (114 MB > GitHub's 100 MB limit); the served subset is committed in data/challenge/
+data/processed/
+*.log
+evaluation/results/*.tmp.json
+test-results/
+playwright-report/
+e2e/results.json
+.twiggy-backup/
+.chk.cjs
+.DS_Store

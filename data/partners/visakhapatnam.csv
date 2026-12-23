@@ -1,0 +1,11 @@
+restaurant_name,city,locality,restaurant_rating,opening_hours,dish_name,category,price,veg_nonveg,spice_level,allergens,prep_time_minutes,is_jain,in_stock
+Suchi Ruchi Restaurant,Visakhapatnam,Kancharapalem,,11:00-22:00,Chicken Fry Biryani,Biryani,169,nonveg,,,25,no,yes
+Suchi Ruchi Restaurant,Visakhapatnam,Kancharapalem,,11:00-22:00,Chicken Dum Biryani,Biryani,189,nonveg,,,25,no,yes
+Suchi Ruchi Restaurant,Visakhapatnam,Kancharapalem,,11:00-22:00,Chicken Lollipop Biryani,Biryani,299,nonveg,,,25,no,yes
+Suchi Ruchi Restaurant,Visakhapatnam,Kancharapalem,,11:00-22:00,Gongura Prawn Biryani,Biryani,299,nonveg,,,25,no,yes
+Suchi Ruchi Restaurant,Visakhapatnam,Kancharapalem,,11:00-22:00,Mutton Fry Biryani,Biryani,299,nonveg,,,30,no,yes
+Sri Sai Ram's Sun Rise Restaurant,Visakhapatnam,Rushikonda,,,Onion Raita,Accompaniments,30,veg,,,5,no,yes
+Sri Sai Ram's Sun Rise Restaurant,Visakhapatnam,Rushikonda,,,Butter Naan,Breads,45,veg,,,10,no,yes
+Sri Sai Ram's Sun Rise Restaurant,Visakhapatnam,Rushikonda,,,Onion Salad,Accompaniments,50,veg,,,5,no,yes
+Sri Sai Ram's Sun Rise Restaurant,Visakhapatnam,Rushikonda,,,Paneer Chilli,Chinese,220,veg,,,20,no,yes
+Sri Sai Ram's Sun Rise Restaurant,Visakhapatnam,Rushikonda,,,Hyderabadi Chicken Fry Biryani,Biryani,240,nonveg,,,25,no,yes

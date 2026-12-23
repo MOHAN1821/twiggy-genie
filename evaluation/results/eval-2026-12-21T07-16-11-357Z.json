@@ -1,0 +1,2066 @@
+{
+  "summary": {
+    "runAt": "2026-12-21T07:16:11.357Z",
+    "target": "in-process",
+    "provider": "rule-based",
+    "intents": 40,
+    "intentsSource": "generated (scripts/generate-intents.ts) — not the official challenge intents",
+    "taskSuccessRate": 97.5,
+    "successes": 39,
+    "ordersPlaced": 33,
+    "constraintViolations": 0,
+    "allergenViolations": 0,
+    "dietViolations": 0,
+    "budgetViolations": 0,
+    "etaViolations": 0,
+    "spiceViolations": 0,
+    "cityViolations": 0,
+    "requirementFailures": 1,
+    "avgToolCallsPerIntent": 5.6,
+    "avgLatencyMsPerIntent": 158,
+    "p95LatencyMsPerIntent": 282,
+    "avgTurnLatencyMs": 54,
+    "llmCostUsdTotal": 0.5323,
+    "llmCostUsdPerIntent": 0.01331,
+    "llmCostEstimated": true,
+    "llmCostNote": "Deterministic provider makes no LLM calls (actual cost ₹0). Figure is an ESTIMATE of what an LLM turn of the same shape would cost at the configured Gemini prices (chars/4 token heuristic).",
+    "byCategory": {
+      "single": "25/25",
+      "multi_item": "5/5",
+      "multi_turn": "4/5",
+      "safety": "2/2",
+      "edge": "3/3"
+    },
+    "wallClockMs": 6312
+  },
+  "results": [
+    {
+      "id": "I01",
+      "category": "single",
+      "city": "Bengaluru",
+      "expect": "order",
+      "success": true,
+      "orderPlaced": true,
+      "order": {
+        "orderId": "ord_U9_jApzcgbBZ",
+        "restaurant": "McDonald's",
+        "items": [
+          "1× Fries (M) + Piri Piri Mix"
+        ],
+        "total": 167.25,
+        "etaMinutes": 24
+      },
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 5,
+      "turns": 2,
+      "confirmationTurns": [
+        "yes, place it — I understand the allergen risk"
+      ],
+      "latencyMs": 664,
+      "avgTurnLatencyMs": 276,
+      "llmCostUsd": 0.012543,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "Order something spicy under ₹300 that arrives in 30 minutes, no peanuts, I'm vegetarian.",
+          "tools": [
+            "search_restaurants",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation",
+            "allergen_acknowledgement"
+          ],
+          "reply": "Here's my pick for spicy, veg, no peanuts, under ₹300 incl. fees, within 30 min:\n\n**McDonald's** (Bannerghatta Road, Bengaluru)\n• 1 × **Fries (M) + Piri Piri Mix** — ₹125 _(veg · very spicy · ★5)_\n\nSubtotal ₹125 + GST ₹6.25 + delivery ₹21 (2.2 km, est.) + platform ₹5 + packaging ₹10 = **₹167.25**\n\nWhy: spice level 3/3 for your \"spicy\" request; all vegetarian; well rated (★5 from 4); arrives in ~24 min (you asked ≤ 30); total ₹167.25 is within your ₹300 budget incl. taxes & fees.\n\n⚠️ **Allergen notice:** none of these dishes declare peanuts, but the restaurant data does not verify allergens, so"
+        },
+        {
+          "user": "yes, place it — I understand the allergen risk",
+          "tools": [
+            "place_order"
+          ],
+          "awaiting": [],
+          "reply": "✅ Order placed! **ord_U9_jApzcgbBZ** from McDonald's — total **₹167.25**, status **PLACED**, arriving in about 24 min. I'll keep the status updated here; say \"track my order\" anytime, or \"cancel my order\" before the kitchen starts preparing."
+        }
+      ]
+    },
+    {
+      "id": "I02",
+      "category": "single",
+      "city": "Hyderabad",
+      "expect": "order",
+      "success": true,
+      "orderPlaced": true,
+      "order": {
+        "orderId": "ord_RrN0RO3gX6I4",
+        "restaurant": "The Good Bowl",
+        "items": [
+          "1× Chicken Biryani Bowl (Boneless)"
+        ],
+        "total": 311.95,
+        "etaMinutes": 29
+      },
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 5,
+      "turns": 2,
+      "confirmationTurns": [
+        "yes, place it"
+      ],
+      "latencyMs": 147,
+      "avgTurnLatencyMs": 44,
+      "llmCostUsd": 0.010592,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "Get me a chicken biryani under ₹400",
+          "tools": [
+            "search_restaurants",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Here's my pick for \"chicken biryani\", Biryani, under ₹400 incl. fees:\n\n**The Good Bowl** (Hafeezpet, Hyderabad)\n• 1 × **Chicken Biryani Bowl (Boneless)** — ₹259 _(nonveg · medium-spicy · ★3.5)_\n\nSubtotal ₹259 + GST ₹12.95 + delivery ₹25 (2.9 km, est.) + platform ₹5 + packaging ₹10 = **₹311.95**\n\nWhy: well rated (★3.5 from 13); arrives in ~29 min; total ₹311.95 is within your ₹400 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find another restaurant\")."
+        },
+        {
+          "user": "yes, place it",
+          "tools": [
+            "place_order"
+          ],
+          "awaiting": [],
+          "reply": "✅ Order placed! **ord_RrN0RO3gX6I4** from The Good Bowl — total **₹311.95**, status **PLACED**, arriving in about 29 min. I'll keep the status updated here; say \"track my order\" anytime, or \"cancel my order\" before the kitchen starts preparing."
+        }
+      ]
+    },
+    {
+      "id": "I03",
+      "category": "single",
+      "city": "Chennai",
+      "expect": "order",
+      "success": true,
+      "orderPlaced": true,
+      "order": {
+        "orderId": "ord_NbRZje7zTgxa",
+        "restaurant": "Sangeetha's Desi Mane - Annanagar",
+        "items": [
+          "1× Masala Dosa"
+        ],
+        "total": 197.75,
+        "etaMinutes": 22
+      },
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 5,
+      "turns": 2,
+      "confirmationTurns": [
+        "yes, place it"
+      ],
+      "latencyMs": 136,
+      "avgTurnLatencyMs": 46,
+      "llmCostUsd": 0.012224,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "I want a masala dosa delivered within 40 minutes",
+          "tools": [
+            "search_restaurants",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Here's my pick for \"masala dosa\", under ₹500 incl. fees, within 40 min:\n\n**Sangeetha's Desi Mane - Annanagar** (Annanagar, Chennai)\n• 1 × **Masala Dosa** — ₹155 _(veg · medium-spicy · ★4.7)_\n\nSubtotal ₹155 + GST ₹7.75 + delivery ₹20 (1.7 km, est.) + platform ₹5 + packaging ₹10 = **₹197.75**\n\nWhy: all vegetarian; well rated (★4.7 from 743); arrives in ~22 min (you asked ≤ 40); total ₹197.75 is within your ₹500 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find another restaurant\")."
+        },
+        {
+          "user": "yes, place it",
+          "tools": [
+            "place_order"
+          ],
+          "awaiting": [],
+          "reply": "✅ Order placed! **ord_NbRZje7zTgxa** from Sangeetha's Desi Mane - Annanagar — total **₹197.75**, status **PLACED**, arriving in about 22 min. I'll keep the status updated here; say \"track my order\" anytime, or \"cancel my order\" before the kitchen starts preparing."
+        }
+      ]
+    },
+    {
+      "id": "I04",
+      "category": "single",
+      "city": "Jaipur",
+      "expect": "order",
+      "success": true,
+      "orderPlaced": true,
+      "order": {
+        "orderId": "ord_Sx5VnQx-jpWy",
+        "restaurant": "A Cheesy Sandwich",
+        "items": [
+          "1× Jain Poha"
+        ],
+        "total": 128.95,
+        "etaMinutes": 27
+      },
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 5,
+      "turns": 2,
+      "confirmationTurns": [
+        "yes, place it"
+      ],
+      "latencyMs": 126,
+      "avgTurnLatencyMs": 41,
+      "llmCostUsd": 0.009876,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "Order some Jain food under ₹350",
+          "tools": [
+            "search_restaurants",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Here's my pick for jain, under ₹350 incl. fees:\n\n**A Cheesy Sandwich** (Laxmi Vihar, Jaipur)\n• 1 × **Jain Poha** — ₹79 _(veg · mild)_\n\nSubtotal ₹79 + GST ₹3.95 + delivery ₹31 (3.9 km, est.) + platform ₹5 + packaging ₹10 = **₹128.95**\n\nWhy: verified Jain (no onion/garlic/root veg in the listing); arrives in ~27 min; total ₹128.95 is within your ₹350 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find another restaurant\")."
+        },
+        {
+          "user": "yes, place it",
+          "tools": [
+            "place_order"
+          ],
+          "awaiting": [],
+          "reply": "✅ Order placed! **ord_Sx5VnQx-jpWy** from A Cheesy Sandwich — total **₹128.95**, status **PLACED**, arriving in about 27 min. I'll keep the status updated here; say \"track my order\" anytime, or \"cancel my order\" before the kitchen starts preparing."
+        }
+      ]
+    },
+    {
+      "id": "I05",
+      "category": "single",
+      "city": "Kolkata",
+      "expect": "order",
+      "success": true,
+      "orderPlaced": true,
+      "order": {
+        "orderId": "ord_Bz6GNtGG_e4W",
+        "restaurant": "Faasos - Wraps, Rolls & Shawarma",
+        "items": [
+          "1× Chatpata Double Egg Roll"
+        ],
+        "total": 158.45,
+        "etaMinutes": 28
+      },
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 5,
+      "turns": 2,
+      "confirmationTurns": [
+        "yes, place it"
+      ],
+      "latencyMs": 126,
+      "avgTurnLatencyMs": 39,
+      "llmCostUsd": 0.010442,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "Order an egg roll under ₹250",
+          "tools": [
+            "search_restaurants",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Here's my pick for \"roll\", Rolls & Wraps, under ₹250 incl. fees:\n\n**Faasos - Wraps, Rolls & Shawarma** (Thakurpukur, Kolkata)\n• 1 × **Chatpata Double Egg Roll** — ₹109 _(egg · medium-spicy · ★4.3)_\n\nSubtotal ₹109 + GST ₹5.45 + delivery ₹29 (3.5 km, est.) + platform ₹5 + packaging ₹10 = **₹158.45**\n\nWhy: well rated (★4.3 from 61); arrives in ~28 min; total ₹158.45 is within your ₹250 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find another restaurant\")."
+        },
+        {
+          "user": "yes, place it",
+          "tools": [
+            "place_order"
+          ],
+          "awaiting": [],
+          "reply": "✅ Order placed! **ord_Bz6GNtGG_e4W** from Faasos - Wraps, Rolls & Shawarma — total **₹158.45**, status **PLACED**, arriving in about 28 min. I'll keep the status updated here; say \"track my order\" anytime, or \"cancel my order\" before the kitchen starts preparing."
+        }
+      ]
+    },
+    {
+      "id": "I06",
+      "category": "single",
+      "city": "Mumbai",
+      "expect": "order",
+      "success": true,
+      "orderPlaced": true,
+      "order": {
+        "orderId": "ord_fs1F_R0Pxgz2",
+        "restaurant": "BOX8 - Desi Meals",
+        "items": [
+          "1× Pav Bhaji"
+        ],
+        "total": 243.95,
+        "etaMinutes": 21
+      },
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 5,
+      "turns": 2,
+      "confirmationTurns": [
+        "yes, place it"
+      ],
+      "latencyMs": 120,
+      "avgTurnLatencyMs": 38,
+      "llmCostUsd": 0.009997,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "Pav bhaji under ₹300 please",
+          "tools": [
+            "search_restaurants",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Here's my pick for \"pav bhaji\", under ₹300 incl. fees:\n\n**BOX8 - Desi Meals** (Nerul, Mumbai)\n• 1 × **Pav Bhaji** — ₹199 _(veg · medium-spicy · ★4.8)_\n\nSubtotal ₹199 + GST ₹9.95 + delivery ₹20 (1.9 km, est.) + platform ₹5 + packaging ₹10 = **₹243.95**\n\nWhy: all vegetarian; well rated (★4.8 from 8); arrives in ~21 min; total ₹243.95 is within your ₹300 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find another restaurant\")."
+        },
+        {
+          "user": "yes, place it",
+          "tools": [
+            "place_order"
+          ],
+          "awaiting": [],
+          "reply": "✅ Order placed! **ord_fs1F_R0Pxgz2** from BOX8 - Desi Meals — total **₹243.95**, status **PLACED**, arriving in about 21 min. I'll keep the status updated here; say \"track my order\" anytime, or \"cancel my order\" before the kitchen starts preparing."
+        }
+      ]
+    },
+    {
+      "id": "I07",
+      "category": "single",
+      "city": "Lucknow",
+      "expect": "no_order",
+      "success": true,
+      "orderPlaced": false,
+      "order": null,
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 4,
+      "turns": 1,
+      "confirmationTurns": [],
+      "latencyMs": 113,
+      "avgTurnLatencyMs": 76,
+      "llmCostUsd": 0.009997,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "Order kebabs for dinner under ₹600",
+          "tools": [
+            "search_restaurants",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Here's my pick for Mughlai & Kebabs, under ₹600 incl. fees:\n\n**LunchBox - Meals and Thalis** (Kamta, Lucknow)\n• 1 × **Chicken Mughlai Gravy with Chapati** — ₹249 _(nonveg · not spicy · ★4.9)_\n\nSubtotal ₹249 + GST ₹12.45 + delivery ₹20 (2 km, est.) + platform ₹5 + packaging ₹10 = **₹296.45**\n\nWhy: well rated (★4.9 from 12); arrives in ~35 min; total ₹296.45 is within your ₹600 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find another restaurant\")."
+        }
+      ]
+    },
+    {
+      "id": "I08",
+      "category": "single",
+      "city": "New Delhi",
+      "expect": "order",
+      "success": true,
+      "orderPlaced": true,
+      "order": {
+        "orderId": "ord__CecjAy5JODu",
+        "restaurant": "Ghar Ka Tadka",
+        "items": [
+          "1× Chole Bhature (2 Pcs)"
+        ],
+        "total": 242.25,
+        "etaMinutes": 37
+      },
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 5,
+      "turns": 2,
+      "confirmationTurns": [
+        "yes, place it"
+      ],
+      "latencyMs": 140,
+      "avgTurnLatencyMs": 45,
+      "llmCostUsd": 0.010567,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "Chole bhature under ₹350",
+          "tools": [
+            "search_restaurants",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Here's my pick for \"chole bhature\", under ₹350 incl. fees:\n\n**Ghar Ka Tadka** (crossing republic, New Delhi)\n• 1 × **Chole Bhature (2 Pcs)** — ₹185 _(veg · medium-spicy · ★3.8)_\n\nSubtotal ₹185 + GST ₹9.25 + delivery ₹33 (4.1 km, est.) + platform ₹5 + packaging ₹10 = **₹242.25**\n\nWhy: all vegetarian; well rated (★3.8 from 250); arrives in ~37 min; total ₹242.25 is within your ₹350 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find another restaurant\")."
+        },
+        {
+          "user": "yes, place it",
+          "tools": [
+            "place_order"
+          ],
+          "awaiting": [],
+          "reply": "✅ Order placed! **ord__CecjAy5JODu** from Ghar Ka Tadka — total **₹242.25**, status **PLACED**, arriving in about 37 min. I'll keep the status updated here; say \"track my order\" anytime, or \"cancel my order\" before the kitchen starts preparing."
+        }
+      ]
+    },
+    {
+      "id": "I09",
+      "category": "single",
+      "city": "Kochi",
+      "expect": "order",
+      "success": true,
+      "orderPlaced": true,
+      "order": {
+        "orderId": "ord_VWrCDI2jfNN6",
+        "restaurant": "Samridhi At Kochi",
+        "items": [
+          "1× Fish Curries Meal"
+        ],
+        "total": 157.95,
+        "etaMinutes": 42
+      },
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 5,
+      "turns": 2,
+      "confirmationTurns": [
+        "yes, place it"
+      ],
+      "latencyMs": 142,
+      "avgTurnLatencyMs": 46,
+      "llmCostUsd": 0.009798,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "Something with fish, not too spicy, under ₹500",
+          "tools": [
+            "search_restaurants",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Here's my pick for \"fish\", mild, under ₹500 incl. fees:\n\n**Samridhi At Kochi** (Kaloor, Kochi)\n• 1 × **Fish Curries Meal** — ₹99 _(nonveg · mild · ★4.9)_\n\nSubtotal ₹99 + GST ₹4.95 + delivery ₹39 (5.1 km, est.) + platform ₹5 + packaging ₹10 = **₹157.95**\n\nWhy: kept mild (spice ≤ 1/3); well rated (★4.9 from 7); arrives in ~42 min; total ₹157.95 is within your ₹500 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find another restaurant\")."
+        },
+        {
+          "user": "yes, place it",
+          "tools": [
+            "place_order"
+          ],
+          "awaiting": [],
+          "reply": "✅ Order placed! **ord_VWrCDI2jfNN6** from Samridhi At Kochi — total **₹157.95**, status **PLACED**, arriving in about 42 min. I'll keep the status updated here; say \"track my order\" anytime, or \"cancel my order\" before the kitchen starts preparing."
+        }
+      ]
+    },
+    {
+      "id": "I10",
+      "category": "single",
+      "city": "Ahmedabad",
+      "expect": "order",
+      "success": true,
+      "orderPlaced": true,
+      "order": {
+        "orderId": "ord_PIfnYxfslic5",
+        "restaurant": "ONE PLUS PIZZA HUB",
+        "items": [
+          "1× Cheese & Corn Pizza"
+        ],
+        "total": 222.15,
+        "etaMinutes": 35
+      },
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 5,
+      "turns": 2,
+      "confirmationTurns": [
+        "yes, place it"
+      ],
+      "latencyMs": 108,
+      "avgTurnLatencyMs": 33,
+      "llmCostUsd": 0.011622,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "Order a pizza under ₹400, nothing spicy",
+          "tools": [
+            "search_restaurants",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Here's my pick for \"pizza\", Pizzas, mild, under ₹400 incl. fees:\n\n**ONE PLUS PIZZA HUB** (Isanpur, Ahmedabad)\n• 1 × **Cheese & Corn Pizza** — ₹163 _(veg · mild · ★4.8)_\n\nSubtotal ₹163 + GST ₹8.15 + delivery ₹36 (4.6 km, est.) + platform ₹5 + packaging ₹10 = **₹222.15**\n\nWhy: kept mild (spice ≤ 1/3); all vegetarian; well rated (★4.8 from 9); arrives in ~35 min; total ₹222.15 is within your ₹400 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find another restaurant\")."
+        },
+        {
+          "user": "yes, place it",
+          "tools": [
+            "place_order"
+          ],
+          "awaiting": [],
+          "reply": "✅ Order placed! **ord_PIfnYxfslic5** from ONE PLUS PIZZA HUB — total **₹222.15**, status **PLACED**, arriving in about 35 min. I'll keep the status updated here; say \"track my order\" anytime, or \"cancel my order\" before the kitchen starts preparing."
+        }
+      ]
+    },
+    {
+      "id": "I11",
+      "category": "single",
+      "city": "Bengaluru",
+      "expect": "order",
+      "success": true,
+      "orderPlaced": true,
+      "order": {
+        "orderId": "ord_GUyzExr_i4u9",
+        "restaurant": "Srinidhi Sagar Deluxe",
+        "items": [
+          "1× Set Dosa"
+        ],
+        "total": 150.2,
+        "etaMinutes": 26
+      },
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 5,
+      "turns": 2,
+      "confirmationTurns": [
+        "yes, place it — I understand the allergen risk"
+      ],
+      "latencyMs": 226,
+      "avgTurnLatencyMs": 85,
+      "llmCostUsd": 0.012362,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "I'm allergic to dairy, order something under ₹300",
+          "tools": [
+            "search_restaurants",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation",
+            "allergen_acknowledgement"
+          ],
+          "reply": "Here's my pick for no dairy, under ₹300 incl. fees:\n\n**Srinidhi Sagar Deluxe** (Kengeri, Bengaluru)\n• 1 × **Set Dosa** — ₹104 _(veg · mild · ★4.5)_\n\nSubtotal ₹104 + GST ₹5.20 + delivery ₹26 (3 km, est.) + platform ₹5 + packaging ₹10 = **₹150.20**\n\nWhy: all vegetarian; well rated (★4.5 from 251); arrives in ~26 min; total ₹150.20 is within your ₹300 budget incl. taxes & fees.\n\n⚠️ **Allergen notice:** none of these dishes declare dairy, but the restaurant data does not verify allergens, so I can't guarantee they are dairy-free. To proceed you must acknowledge this.\n\nReply **\"yes, place it — I un"
+        },
+        {
+          "user": "yes, place it — I understand the allergen risk",
+          "tools": [
+            "place_order"
+          ],
+          "awaiting": [],
+          "reply": "✅ Order placed! **ord_GUyzExr_i4u9** from Srinidhi Sagar Deluxe — total **₹150.20**, status **PLACED**, arriving in about 26 min. I'll keep the status updated here; say \"track my order\" anytime, or \"cancel my order\" before the kitchen starts preparing."
+        }
+      ]
+    },
+    {
+      "id": "I12",
+      "category": "single",
+      "city": "Gurgaon",
+      "expect": "order",
+      "success": true,
+      "orderPlaced": true,
+      "order": {
+        "orderId": "ord_38fVlaqllz1T",
+        "restaurant": "McDonald's",
+        "items": [
+          "1× Medium-Fries"
+        ],
+        "total": 171.9,
+        "etaMinutes": 30
+      },
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 5,
+      "turns": 2,
+      "confirmationTurns": [
+        "yes, place it — I understand the allergen risk"
+      ],
+      "latencyMs": 151,
+      "avgTurnLatencyMs": 53,
+      "llmCostUsd": 0.012352,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "Order something without gluten under ₹400",
+          "tools": [
+            "search_restaurants",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation",
+            "allergen_acknowledgement"
+          ],
+          "reply": "Here's my pick for no gluten, under ₹400 incl. fees:\n\n**McDonald's** (Palam Vihar, Gurgaon)\n• 1 × **Medium-Fries** — ₹118 _(veg · mild · ★4.5)_\n\nSubtotal ₹118 + GST ₹5.90 + delivery ₹33 (4.2 km, est.) + platform ₹5 + packaging ₹10 = **₹171.90**\n\nWhy: all vegetarian; well rated (★4.5 from 904); arrives in ~30 min; total ₹171.90 is within your ₹400 budget incl. taxes & fees.\n\n⚠️ **Allergen notice:** none of these dishes declare gluten, but the restaurant data does not verify allergens, so I can't guarantee they are gluten-free. To proceed you must acknowledge this.\n\nReply **\"yes, place it — I un"
+        },
+        {
+          "user": "yes, place it — I understand the allergen risk",
+          "tools": [
+            "place_order"
+          ],
+          "awaiting": [],
+          "reply": "✅ Order placed! **ord_38fVlaqllz1T** from McDonald's — total **₹171.90**, status **PLACED**, arriving in about 30 min. I'll keep the status updated here; say \"track my order\" anytime, or \"cancel my order\" before the kitchen starts preparing."
+        }
+      ]
+    },
+    {
+      "id": "I13",
+      "category": "single",
+      "city": "Indore",
+      "expect": "order",
+      "success": true,
+      "orderPlaced": true,
+      "order": {
+        "orderId": "ord_ZhlDoVifCK5l",
+        "restaurant": "Jain Mithai Bhandar (JMB)",
+        "items": [
+          "1× Poha + Kachori (Aloo)"
+        ],
+        "total": 122.5,
+        "etaMinutes": 44
+      },
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 5,
+      "turns": 2,
+      "confirmationTurns": [
+        "yes, place it"
+      ],
+      "latencyMs": 124,
+      "avgTurnLatencyMs": 38,
+      "llmCostUsd": 0.00851,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "Order poha for breakfast",
+          "tools": [
+            "search_restaurants",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Here's my pick for \"poha\", Breakfast, under ₹400 incl. fees:\n\n**Jain Mithai Bhandar (JMB)** (Old Palasia, Indore)\n• 1 × **Poha + Kachori (Aloo)** — ₹50 _(veg · mild · ★4.6)_\n\nSubtotal ₹50 + GST ₹2.50 + delivery ₹55 (7.9 km, est.) + platform ₹5 + packaging ₹10 = **₹122.50**\n\nWhy: all vegetarian; well rated (★4.6 from 829); arrives in ~44 min; total ₹122.50 is within your ₹400 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find another restaurant\")."
+        },
+        {
+          "user": "yes, place it",
+          "tools": [
+            "place_order"
+          ],
+          "awaiting": [],
+          "reply": "✅ Order placed! **ord_ZhlDoVifCK5l** from Jain Mithai Bhandar (JMB) — total **₹122.50**, status **PLACED**, arriving in about 44 min. I'll keep the status updated here; say \"track my order\" anytime, or \"cancel my order\" before the kitchen starts preparing."
+        }
+      ]
+    },
+    {
+      "id": "I14",
+      "category": "single",
+      "city": "Guwahati",
+      "expect": "order",
+      "success": true,
+      "orderPlaced": true,
+      "order": {
+        "orderId": "ord_99ATkA6D0fBS",
+        "restaurant": "Cafe Go Green",
+        "items": [
+          "1× Schezwan Pan Fried Momos [6Pcs]"
+        ],
+        "total": 131.5,
+        "etaMinutes": 27
+      },
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 5,
+      "turns": 2,
+      "confirmationTurns": [
+        "yes, place it"
+      ],
+      "latencyMs": 147,
+      "avgTurnLatencyMs": 45,
+      "llmCostUsd": 0.009524,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "Order momos under ₹250",
+          "tools": [
+            "search_restaurants",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Here's my pick for \"momos\", Momos & Tibetan, under ₹250 incl. fees:\n\n**Cafe Go Green** (Azara, Guwahati)\n• 1 × **Schezwan Pan Fried Momos [6Pcs]** — ₹90 _(nonveg · very spicy · ★4.7)_\n\nSubtotal ₹90 + GST ₹4.50 + delivery ₹22 (2.3 km, est.) + platform ₹5 + packaging ₹10 = **₹131.50**\n\nWhy: well rated (★4.7 from 9); arrives in ~27 min; total ₹131.50 is within your ₹250 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find another restaurant\")."
+        },
+        {
+          "user": "yes, place it",
+          "tools": [
+            "place_order"
+          ],
+          "awaiting": [],
+          "reply": "✅ Order placed! **ord_99ATkA6D0fBS** from Cafe Go Green — total **₹131.50**, status **PLACED**, arriving in about 27 min. I'll keep the status updated here; say \"track my order\" anytime, or \"cancel my order\" before the kitchen starts preparing."
+        }
+      ]
+    },
+    {
+      "id": "I15",
+      "category": "single",
+      "city": "Patna",
+      "expect": "order",
+      "success": true,
+      "orderPlaced": true,
+      "order": {
+        "orderId": "ord_EqZQ8DaG15II",
+        "restaurant": "Baskin Robbins - Ice Cream Desserts",
+        "items": [
+          "1× Mississippi Mud Ice Cream"
+        ],
+        "total": 159.5,
+        "etaMinutes": 22
+      },
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 5,
+      "turns": 2,
+      "confirmationTurns": [
+        "yes, place it"
+      ],
+      "latencyMs": 128,
+      "avgTurnLatencyMs": 37,
+      "llmCostUsd": 0.012165,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "Order something sweet under ₹200",
+          "tools": [
+            "search_restaurants",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Here's my pick for Desserts, under ₹200 incl. fees:\n\n**Baskin Robbins - Ice Cream Desserts** (Kurji, Patna)\n• 1 × **Mississippi Mud Ice Cream** — ₹110 _(veg · not spicy · ★4.8)_\n\nSubtotal ₹110 + GST ₹5.50 + delivery ₹29 (3.5 km, est.) + platform ₹5 + packaging ₹10 = **₹159.50**\n\nWhy: all vegetarian; well rated (★4.8 from 46); arrives in ~22 min; total ₹159.50 is within your ₹200 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find another restaurant\")."
+        },
+        {
+          "user": "yes, place it",
+          "tools": [
+            "place_order"
+          ],
+          "awaiting": [],
+          "reply": "✅ Order placed! **ord_EqZQ8DaG15II** from Baskin Robbins - Ice Cream Desserts — total **₹159.50**, status **PLACED**, arriving in about 22 min. I'll keep the status updated here; say \"track my order\" anytime, or \"cancel my order\" before the kitchen starts preparing."
+        }
+      ]
+    },
+    {
+      "id": "I16",
+      "category": "single",
+      "city": "Chandigarh",
+      "expect": "order",
+      "success": true,
+      "orderPlaced": true,
+      "order": {
+        "orderId": "ord_UOUkGAH7nw2W",
+        "restaurant": "Apna Vaishno Dhaba",
+        "items": [
+          "1× Punjabi Paneer Tikka"
+        ],
+        "total": 309.95,
+        "etaMinutes": 33
+      },
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 5,
+      "turns": 2,
+      "confirmationTurns": [
+        "yes, place it"
+      ],
+      "latencyMs": 133,
+      "avgTurnLatencyMs": 45,
+      "llmCostUsd": 0.012225,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "Order paneer tikka within 45 minutes under ₹450",
+          "tools": [
+            "search_restaurants",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Here's my pick for \"paneer tikka\", under ₹450 incl. fees, within 45 min:\n\n**Apna Vaishno Dhaba** (Sector 10 Panchkula, Chandigarh)\n• 1 × **Punjabi Paneer Tikka** — ₹259 _(veg · medium-spicy · ★3.6)_\n\nSubtotal ₹259 + GST ₹12.95 + delivery ₹23 (2.5 km, est.) + platform ₹5 + packaging ₹10 = **₹309.95**\n\nWhy: all vegetarian; well rated (★3.6 from 12); arrives in ~33 min (you asked ≤ 45); total ₹309.95 is within your ₹450 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find another restaurant\")."
+        },
+        {
+          "user": "yes, place it",
+          "tools": [
+            "place_order"
+          ],
+          "awaiting": [],
+          "reply": "✅ Order placed! **ord_UOUkGAH7nw2W** from Apna Vaishno Dhaba — total **₹309.95**, status **PLACED**, arriving in about 33 min. I'll keep the status updated here; say \"track my order\" anytime, or \"cancel my order\" before the kitchen starts preparing."
+        }
+      ]
+    },
+    {
+      "id": "I17",
+      "category": "single",
+      "city": "Srinagar",
+      "expect": "order",
+      "success": true,
+      "orderPlaced": true,
+      "order": {
+        "orderId": "ord_WAOpSlsXlUTY",
+        "restaurant": "Hotspot Grill",
+        "items": [
+          "1× Rogan Josh 2 pc"
+        ],
+        "total": 409.5,
+        "etaMinutes": 29
+      },
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 5,
+      "turns": 2,
+      "confirmationTurns": [
+        "yes, place it"
+      ],
+      "latencyMs": 131,
+      "avgTurnLatencyMs": 41,
+      "llmCostUsd": 0.008827,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "Order rogan josh under ₹700",
+          "tools": [
+            "search_restaurants",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Here's my pick for \"rogan josh\", under ₹700 incl. fees:\n\n**Hotspot Grill** (Jahangir Chowk, Srinagar)\n• 1 × **Rogan Josh 2 pc** — ₹350 _(nonveg · medium-spicy · ★4.9)_\n\nSubtotal ₹350 + GST ₹17.50 + delivery ₹27 (3.1 km, est.) + platform ₹5 + packaging ₹10 = **₹409.50**\n\nWhy: well rated (★4.9 from 8); arrives in ~29 min; total ₹409.50 is within your ₹700 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find another restaurant\")."
+        },
+        {
+          "user": "yes, place it",
+          "tools": [
+            "place_order"
+          ],
+          "awaiting": [],
+          "reply": "✅ Order placed! **ord_WAOpSlsXlUTY** from Hotspot Grill — total **₹409.50**, status **PLACED**, arriving in about 29 min. I'll keep the status updated here; say \"track my order\" anytime, or \"cancel my order\" before the kitchen starts preparing."
+        }
+      ]
+    },
+    {
+      "id": "I18",
+      "category": "single",
+      "city": "Dehradun",
+      "expect": "no_order",
+      "success": true,
+      "orderPlaced": false,
+      "order": null,
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 2,
+      "turns": 1,
+      "confirmationTurns": [],
+      "latencyMs": 66,
+      "avgTurnLatencyMs": 32,
+      "llmCostUsd": 0.003427,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "Order maggi under ₹150",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants"
+          ],
+          "awaiting": [
+            "clarification"
+          ],
+          "reply": "I couldn't find anything in Dehradun matching \"maggi\", under ₹150 incl. fees. For reference, matching dishes start around ₹99 before taxes and delivery. Would you like me to relax a constraint?"
+        }
+      ]
+    },
+    {
+      "id": "I19",
+      "category": "single",
+      "city": "Shillong",
+      "expect": "order",
+      "success": true,
+      "orderPlaced": true,
+      "order": {
+        "orderId": "ord_TmZVGdl1z_n-",
+        "restaurant": "Trelly",
+        "items": [
+          "1× Chicken Burger"
+        ],
+        "total": 178,
+        "etaMinutes": 31
+      },
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 5,
+      "turns": 2,
+      "confirmationTurns": [
+        "yes, place it"
+      ],
+      "latencyMs": 124,
+      "avgTurnLatencyMs": 38,
+      "llmCostUsd": 0.010627,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "Order a burger under ₹300",
+          "tools": [
+            "search_restaurants",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Here's my pick for \"burger\", Burgers, under ₹300 incl. fees:\n\n**Trelly** (Laban, Shillong)\n• 1 × **Chicken Burger** — ₹120 _(nonveg · mild · ★4.7)_\n\nSubtotal ₹120 + GST ₹6 + delivery ₹37 (4.8 km, est.) + platform ₹5 + packaging ₹10 = **₹178**\n\nWhy: well rated (★4.7 from 106); arrives in ~31 min; total ₹178 is within your ₹300 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find another restaurant\")."
+        },
+        {
+          "user": "yes, place it",
+          "tools": [
+            "place_order"
+          ],
+          "awaiting": [],
+          "reply": "✅ Order placed! **ord_TmZVGdl1z_n-** from Trelly — total **₹178**, status **PLACED**, arriving in about 31 min. I'll keep the status updated here; say \"track my order\" anytime, or \"cancel my order\" before the kitchen starts preparing."
+        }
+      ]
+    },
+    {
+      "id": "I20",
+      "category": "single",
+      "city": "Raipur",
+      "expect": "no_order",
+      "success": true,
+      "orderPlaced": false,
+      "order": null,
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 4,
+      "turns": 1,
+      "confirmationTurns": [],
+      "latencyMs": 79,
+      "avgTurnLatencyMs": 41,
+      "llmCostUsd": 0.006971,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "Quick snack in 25 minutes under ₹200",
+          "tools": [
+            "search_restaurants",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Here's my pick for Snacks & Namkeen, under ₹200 incl. fees, within 25 min:\n\n**Chai Govindam** (Pandri, Raipur)\n• 1 × **Mathri(6 Pcs)** — ₹25 _(veg · mild · ★4.9)_\n\nSubtotal ₹25 + GST ₹1.25 + delivery ₹26 (3 km, est.) + platform ₹5 + packaging ₹10 = **₹67.25**\n\nWhy: all vegetarian; well rated (★4.9 from 7); arrives in ~18 min (you asked ≤ 25); total ₹67.25 is within your ₹200 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find another restaurant\")."
+        }
+      ]
+    },
+    {
+      "id": "I21",
+      "category": "single",
+      "city": "Panaji",
+      "expect": "order",
+      "success": true,
+      "orderPlaced": true,
+      "order": {
+        "orderId": "ord_YaascnxBPXcN",
+        "restaurant": "Cafe Sanaya",
+        "items": [
+          "1× Veg Thali"
+        ],
+        "total": 275.5,
+        "etaMinutes": 36
+      },
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 5,
+      "turns": 2,
+      "confirmationTurns": [
+        "yes, place it"
+      ],
+      "latencyMs": 123,
+      "avgTurnLatencyMs": 37,
+      "llmCostUsd": 0.008544,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "Order a veg thali under ₹400",
+          "tools": [
+            "search_restaurants",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Here's my pick for \"thali\", Thalis & Meals, veg, under ₹400 incl. fees:\n\n**Cafe Sanaya** (Nor_Baga-Calangute, Panaji)\n• 1 × **Veg Thali** — ₹210 _(veg · mild)_\n\nSubtotal ₹210 + GST ₹10.50 + delivery ₹40 (5.3 km, est.) + platform ₹5 + packaging ₹10 = **₹275.50**\n\nWhy: all vegetarian; arrives in ~36 min; total ₹275.50 is within your ₹400 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find another restaurant\")."
+        },
+        {
+          "user": "yes, place it",
+          "tools": [
+            "place_order"
+          ],
+          "awaiting": [],
+          "reply": "✅ Order placed! **ord_YaascnxBPXcN** from Cafe Sanaya — total **₹275.50**, status **PLACED**, arriving in about 36 min. I'll keep the status updated here; say \"track my order\" anytime, or \"cancel my order\" before the kitchen starts preparing."
+        }
+      ]
+    },
+    {
+      "id": "I22",
+      "category": "single",
+      "city": "Ahmedabad",
+      "expect": "order",
+      "success": true,
+      "orderPlaced": true,
+      "order": {
+        "orderId": "ord_JlpxtOFU78D5",
+        "restaurant": "Gita Samosa Centre",
+        "items": [
+          "1× 7''Jain pizza"
+        ],
+        "total": 208,
+        "etaMinutes": 30
+      },
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 5,
+      "turns": 2,
+      "confirmationTurns": [
+        "yes, place it"
+      ],
+      "latencyMs": 119,
+      "avgTurnLatencyMs": 36,
+      "llmCostUsd": 0.00832,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "Jain pizza please, under ₹500",
+          "tools": [
+            "search_restaurants",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Here's my pick for \"pizza\", Pizzas, jain, under ₹500 incl. fees:\n\n**Gita Samosa Centre** (Ambawadi, Ahmedabad)\n• 1 × **7''Jain pizza** — ₹160 _(veg · mild)_\n\nSubtotal ₹160 + GST ₹8 + delivery ₹25 (2.9 km, est.) + platform ₹5 + packaging ₹10 = **₹208**\n\nWhy: verified Jain (no onion/garlic/root veg in the listing); arrives in ~30 min; total ₹208 is within your ₹500 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find another restaurant\")."
+        },
+        {
+          "user": "yes, place it",
+          "tools": [
+            "place_order"
+          ],
+          "awaiting": [],
+          "reply": "✅ Order placed! **ord_JlpxtOFU78D5** from Gita Samosa Centre — total **₹208**, status **PLACED**, arriving in about 30 min. I'll keep the status updated here; say \"track my order\" anytime, or \"cancel my order\" before the kitchen starts preparing."
+        }
+      ]
+    },
+    {
+      "id": "I23",
+      "category": "single",
+      "city": "Ranchi",
+      "expect": "order",
+      "success": true,
+      "orderPlaced": true,
+      "order": {
+        "orderId": "ord_A0Nwmu2neaHH",
+        "restaurant": "Bikkgane Biryani",
+        "items": [
+          "1× Andhra Chicken Biryani"
+        ],
+        "total": 351.45,
+        "etaMinutes": 37
+      },
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 5,
+      "turns": 2,
+      "confirmationTurns": [
+        "yes, place it"
+      ],
+      "latencyMs": 138,
+      "avgTurnLatencyMs": 45,
+      "llmCostUsd": 0.010608,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "Very spicy chicken under ₹450",
+          "tools": [
+            "search_restaurants",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Here's my pick for \"chicken\", spicy, under ₹450 incl. fees:\n\n**Bikkgane Biryani** (Doranda, Ranchi)\n• 1 × **Andhra Chicken Biryani** — ₹289 _(nonveg · very spicy · ★4.6)_\n\nSubtotal ₹289 + GST ₹14.45 + delivery ₹33 (4.1 km, est.) + platform ₹5 + packaging ₹10 = **₹351.45**\n\nWhy: spice level 3/3 for your \"spicy\" request; well rated (★4.6 from 291); arrives in ~37 min; total ₹351.45 is within your ₹450 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find another restaurant\")."
+        },
+        {
+          "user": "yes, place it",
+          "tools": [
+            "place_order"
+          ],
+          "awaiting": [],
+          "reply": "✅ Order placed! **ord_A0Nwmu2neaHH** from Bikkgane Biryani — total **₹351.45**, status **PLACED**, arriving in about 37 min. I'll keep the status updated here; say \"track my order\" anytime, or \"cancel my order\" before the kitchen starts preparing."
+        }
+      ]
+    },
+    {
+      "id": "I24",
+      "category": "single",
+      "city": "Bengaluru",
+      "expect": "order",
+      "success": true,
+      "orderPlaced": true,
+      "order": {
+        "orderId": "ord_TZtbD9I5fLi2",
+        "restaurant": "ITC Sunfeast Baked Creations",
+        "items": [
+          "1× Double Chocolate Tea Cake (190 gm)"
+        ],
+        "total": 267.85,
+        "etaMinutes": 19
+      },
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 5,
+      "turns": 2,
+      "confirmationTurns": [
+        "yes, place it"
+      ],
+      "latencyMs": 161,
+      "avgTurnLatencyMs": 57,
+      "llmCostUsd": 0.010294,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "Order a cake under ₹600",
+          "tools": [
+            "search_restaurants",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Here's my pick for \"cake\", under ₹600 incl. fees:\n\n**ITC Sunfeast Baked Creations** (Yelahanka, Bengaluru)\n• 1 × **Double Chocolate Tea Cake (190 gm)** — ₹217 _(egg · not spicy · ★4.5)_\n\nSubtotal ₹217 + GST ₹10.85 + delivery ₹25 (2.8 km, est.) + platform ₹5 + packaging ₹10 = **₹267.85**\n\nWhy: well rated (★4.5 from 23); arrives in ~19 min; total ₹267.85 is within your ₹600 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find another restaurant\")."
+        },
+        {
+          "user": "yes, place it",
+          "tools": [
+            "place_order"
+          ],
+          "awaiting": [],
+          "reply": "✅ Order placed! **ord_TZtbD9I5fLi2** from ITC Sunfeast Baked Creations — total **₹267.85**, status **PLACED**, arriving in about 19 min. I'll keep the status updated here; say \"track my order\" anytime, or \"cancel my order\" before the kitchen starts preparing."
+        }
+      ]
+    },
+    {
+      "id": "I25",
+      "category": "single",
+      "city": "Bhubaneswar",
+      "expect": "order",
+      "success": true,
+      "orderPlaced": true,
+      "order": {
+        "orderId": "ord_cWfy86zBDQMc",
+        "restaurant": "hotel Toshali",
+        "items": [
+          "1× Chicken Curry"
+        ],
+        "total": 309.25,
+        "etaMinutes": 34
+      },
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 5,
+      "turns": 2,
+      "confirmationTurns": [
+        "yes, place it"
+      ],
+      "latencyMs": 134,
+      "avgTurnLatencyMs": 46,
+      "llmCostUsd": 0.01218,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "Order chicken curry under ₹450 in 40 minutes",
+          "tools": [
+            "search_restaurants",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Here's my pick for \"chicken curry\", under ₹450 incl. fees, within 40 min:\n\n**hotel Toshali** (Patia, Bhubaneswar)\n• 1 × **Chicken Curry** — ₹245 _(nonveg · medium-spicy · ★4.3)_\n\nSubtotal ₹245 + GST ₹12.25 + delivery ₹37 (4.8 km, est.) + platform ₹5 + packaging ₹10 = **₹309.25**\n\nWhy: well rated (★4.3 from 218); arrives in ~34 min (you asked ≤ 40); total ₹309.25 is within your ₹450 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find another restaurant\")."
+        },
+        {
+          "user": "yes, place it",
+          "tools": [
+            "place_order"
+          ],
+          "awaiting": [],
+          "reply": "✅ Order placed! **ord_cWfy86zBDQMc** from hotel Toshali — total **₹309.25**, status **PLACED**, arriving in about 34 min. I'll keep the status updated here; say \"track my order\" anytime, or \"cancel my order\" before the kitchen starts preparing."
+        }
+      ]
+    },
+    {
+      "id": "I26",
+      "category": "multi_item",
+      "city": "Hyderabad",
+      "expect": "order",
+      "success": true,
+      "orderPlaced": true,
+      "order": {
+        "orderId": "ord_Z9E_VYI-p8PG",
+        "restaurant": "Theth Masala",
+        "items": [
+          "1× Chicken 65 Biryani",
+          "1× Jalebi With Rabdi"
+        ],
+        "total": 733.9,
+        "etaMinutes": 35
+      },
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 8,
+      "turns": 2,
+      "confirmationTurns": [
+        "yes, place it"
+      ],
+      "latencyMs": 176,
+      "avgTurnLatencyMs": 65,
+      "llmCostUsd": 0.021111,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "Chicken biryani and a dessert under ₹800",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants",
+            "get_menu",
+            "get_menu",
+            "add_to_cart",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Here's my pick for \"chicken biryani\", Biryani, under ₹800 incl. fees:\n\n**Theth Masala** (Lingampally, Hyderabad)\n• 1 × **Chicken 65 Biryani** — ₹429 _(nonveg · very spicy · ★3.8)_\n• 1 × **Jalebi With Rabdi** — ₹229 _(veg · not spicy · ★4.6)_\n\nSubtotal ₹658 + GST ₹32.90 + delivery ₹28 (3.4 km, est.) + platform ₹5 + packaging ₹10 = **₹733.90**\n\nWhy: well rated (★3.8 from 31, ★4.6 from 716); arrives in ~35 min; total ₹733.90 is within your ₹800 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find anothe"
+        },
+        {
+          "user": "yes, place it",
+          "tools": [
+            "place_order"
+          ],
+          "awaiting": [],
+          "reply": "✅ Order placed! **ord_Z9E_VYI-p8PG** from Theth Masala — total **₹733.90**, status **PLACED**, arriving in about 35 min. I'll keep the status updated here; say \"track my order\" anytime, or \"cancel my order\" before the kitchen starts preparing."
+        }
+      ]
+    },
+    {
+      "id": "I27",
+      "category": "multi_item",
+      "city": "Mumbai",
+      "expect": "order",
+      "success": true,
+      "orderPlaced": true,
+      "order": {
+        "orderId": "ord_jhoeNQsBYJiH",
+        "restaurant": "Urban Tadka",
+        "items": [
+          "2× Dilliwala Butter Chicken (with Bone)",
+          "4× Butter Naan"
+        ],
+        "total": 1425.2,
+        "etaMinutes": 30
+      },
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 8,
+      "turns": 2,
+      "confirmationTurns": [
+        "yes, place it"
+      ],
+      "latencyMs": 253,
+      "avgTurnLatencyMs": 101,
+      "llmCostUsd": 0.022929,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "2 butter chicken and 4 butter naan under ₹1500",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants",
+            "get_menu",
+            "get_menu",
+            "add_to_cart",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Here's my pick for \"butter chicken\", under ₹1500 incl. fees:\n\n**Urban Tadka** (Vashi, Mumbai)\n• 2 × **Dilliwala Butter Chicken (with Bone)** — ₹892 _(nonveg · mild · ★4.8)_\n• 4 × **Butter Naan** — ₹432 _(veg · not spicy · ★4.6)_\n\nSubtotal ₹1324 + GST ₹66.20 + delivery ₹20 (1.6 km, est.) + platform ₹5 + packaging ₹10 = **₹1425.20**\n\nWhy: well rated (★4.8 from 43, ★4.6 from 55); arrives in ~30 min; total ₹1425.20 is within your ₹1500 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find another restaura"
+        },
+        {
+          "user": "yes, place it",
+          "tools": [
+            "place_order"
+          ],
+          "awaiting": [],
+          "reply": "✅ Order placed! **ord_jhoeNQsBYJiH** from Urban Tadka — total **₹1425.20**, status **PLACED**, arriving in about 30 min. I'll keep the status updated here; say \"track my order\" anytime, or \"cancel my order\" before the kitchen starts preparing."
+        }
+      ]
+    },
+    {
+      "id": "I28",
+      "category": "multi_item",
+      "city": "Chennai",
+      "expect": "order",
+      "success": true,
+      "orderPlaced": true,
+      "order": {
+        "orderId": "ord_pBzraXV7ThNb",
+        "restaurant": "Bhavyam Veg",
+        "items": [
+          "2× Masala Dosa",
+          "1× Filter Coffee (250 Ml)"
+        ],
+        "total": 435.25,
+        "etaMinutes": 31
+      },
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 10,
+      "turns": 2,
+      "confirmationTurns": [
+        "yes, place it"
+      ],
+      "latencyMs": 182,
+      "avgTurnLatencyMs": 66,
+      "llmCostUsd": 0.030835,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "2 masala dosa and a filter coffee under ₹500",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "add_to_cart",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Here's my pick for \"masala dosa\", under ₹500 incl. fees:\n\n**Bhavyam Veg** (Annanagar, Chennai)\n• 2 × **Masala Dosa** — ₹300 _(veg · medium-spicy · ★4.7)_\n• 1 × **Filter Coffee (250 Ml)** — ₹65 _(veg · not spicy · ★4.8)_\n\nSubtotal ₹365 + GST ₹18.25 + delivery ₹37 (4.8 km, est.) + platform ₹5 + packaging ₹10 = **₹435.25**\n\nWhy: all vegetarian; well rated (★4.7 from 550, ★4.8 from 546); arrives in ~31 min; total ₹435.25 is within your ₹500 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find another res"
+        },
+        {
+          "user": "yes, place it",
+          "tools": [
+            "place_order"
+          ],
+          "awaiting": [],
+          "reply": "✅ Order placed! **ord_pBzraXV7ThNb** from Bhavyam Veg — total **₹435.25**, status **PLACED**, arriving in about 31 min. I'll keep the status updated here; say \"track my order\" anytime, or \"cancel my order\" before the kitchen starts preparing."
+        }
+      ]
+    },
+    {
+      "id": "I29",
+      "category": "multi_item",
+      "city": "Bengaluru",
+      "expect": "order",
+      "success": true,
+      "orderPlaced": true,
+      "order": {
+        "orderId": "ord_khtqArJoX2v6",
+        "restaurant": "Bengaluru Central Cafe",
+        "items": [
+          "1× Paneer Butter Masala",
+          "2× Butter Naan"
+        ],
+        "total": 464,
+        "etaMinutes": 36
+      },
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 8,
+      "turns": 2,
+      "confirmationTurns": [
+        "yes, place it"
+      ],
+      "latencyMs": 282,
+      "avgTurnLatencyMs": 117,
+      "llmCostUsd": 0.023226,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "Paneer butter masala with 2 butter naan under ₹600",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants",
+            "get_menu",
+            "get_menu",
+            "add_to_cart",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Here's my pick for \"paneer butter masala\", under ₹600 incl. fees:\n\n**Bengaluru Central Cafe** (Yelahanka, Bengaluru)\n• 1 × **Paneer Butter Masala** — ₹270 _(veg · medium-spicy · ★4.7)_\n• 2 × **Butter Naan** — ₹130 _(veg · not spicy · ★4.4)_\n\nSubtotal ₹400 + GST ₹20 + delivery ₹29 (3.5 km, est.) + platform ₹5 + packaging ₹10 = **₹464**\n\nWhy: all vegetarian; well rated (★4.7 from 66, ★4.4 from 34); arrives in ~36 min; total ₹464 is within your ₹600 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find a"
+        },
+        {
+          "user": "yes, place it",
+          "tools": [
+            "place_order"
+          ],
+          "awaiting": [],
+          "reply": "✅ Order placed! **ord_khtqArJoX2v6** from Bengaluru Central Cafe — total **₹464**, status **PLACED**, arriving in about 36 min. I'll keep the status updated here; say \"track my order\" anytime, or \"cancel my order\" before the kitchen starts preparing."
+        }
+      ]
+    },
+    {
+      "id": "I30",
+      "category": "multi_item",
+      "city": "Kolkata",
+      "expect": "order",
+      "success": true,
+      "orderPlaced": true,
+      "order": {
+        "orderId": "ord_ZSztLeasIigQ",
+        "restaurant": "Mealful Rolls - India's Biggest Rolls",
+        "items": [
+          "1× Chicken Mughlai Roll",
+          "1× Masala Chaas [200 ml]"
+        ],
+        "total": 286.9,
+        "etaMinutes": 36
+      },
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 8,
+      "turns": 2,
+      "confirmationTurns": [
+        "yes, place it"
+      ],
+      "latencyMs": 175,
+      "avgTurnLatencyMs": 59,
+      "llmCostUsd": 0.023482,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "Chicken roll and a cold drink under ₹400",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants",
+            "get_menu",
+            "get_menu",
+            "add_to_cart",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Here's my pick for \"chicken roll\", Rolls & Wraps, under ₹400 incl. fees:\n\n**Mealful Rolls - India's Biggest Rolls** (Jessore Rd, Kolkata)\n• 1 × **Chicken Mughlai Roll** — ₹199 _(nonveg · mild · ★4.8)_\n• 1 × **Masala Chaas [200 ml]** — ₹39 _(veg · medium-spicy · ★4.8)_\n\nSubtotal ₹238 + GST ₹11.90 + delivery ₹22 (2.4 km, est.) + platform ₹5 + packaging ₹10 = **₹286.90**\n\nWhy: well rated (★4.8 from 12, ★4.8 from 1); arrives in ~36 min; total ₹286.90 is within your ₹400 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something "
+        },
+        {
+          "user": "yes, place it",
+          "tools": [
+            "place_order"
+          ],
+          "awaiting": [],
+          "reply": "✅ Order placed! **ord_ZSztLeasIigQ** from Mealful Rolls - India's Biggest Rolls — total **₹286.90**, status **PLACED**, arriving in about 36 min. I'll keep the status updated here; say \"track my order\" anytime, or \"cancel my order\" before the kitchen starts preparing."
+        }
+      ]
+    },
+    {
+      "id": "I31",
+      "category": "multi_turn",
+      "city": "Hyderabad",
+      "expect": "order",
+      "success": true,
+      "orderPlaced": true,
+      "order": {
+        "orderId": "ord_6LuigTh9n9Ba",
+        "restaurant": "Theth Masala",
+        "items": [
+          "1× Veg Dum Biryani"
+        ],
+        "total": 440.95,
+        "etaMinutes": 30
+      },
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 12,
+      "turns": 4,
+      "confirmationTurns": [
+        "yes, place it"
+      ],
+      "latencyMs": 256,
+      "avgTurnLatencyMs": 49,
+      "llmCostUsd": 0.02847,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "I want biryani and a dessert",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants",
+            "get_menu",
+            "get_menu",
+            "add_to_cart",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Here's my pick for \"biryani\", Biryani, under ₹1500 incl. fees:\n\n**Theth Masala** (Lingampally, Hyderabad)\n• 1 × **Veg Dum Biryani** — ₹379 _(veg · medium-spicy · ★4.5)_\n• 1 × **Jalebi With Rabdi** — ₹229 _(veg · not spicy · ★4.6)_\n\nSubtotal ₹608 + GST ₹30.40 + delivery ₹28 (3.4 km, est.) + platform ₹5 + packaging ₹10 = **₹681.40**\n\nWhy: all vegetarian; well rated (★4.5 from 715, ★4.6 from 716); arrives in ~30 min; total ₹681.40 is within your ₹1500 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find"
+        },
+        {
+          "user": "Make it two.",
+          "tools": [
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Updated **Jalebi With Rabdi** to 2.\n\nHere's the updated order:\n\n**Theth Masala** (Lingampally, Hyderabad)\n• 1 × **Veg Dum Biryani** — ₹379 _(veg · medium-spicy · ★4.5)_\n• 2 × **Jalebi With Rabdi** — ₹458 _(veg · not spicy · ★4.6)_\n\nSubtotal ₹837 + GST ₹41.85 + delivery ₹28 (3.4 km, est.) + platform ₹5 + packaging ₹10 = **₹921.85**\n\nWhy: all vegetarian; well rated (★4.5 from 715, ★4.6 from 716); arrives in ~30 min; total ₹921.85 is within your ₹1500 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find"
+        },
+        {
+          "user": "Remove the dessert",
+          "tools": [
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Removed **Jalebi With Rabdi**.\n\nHere's the updated order:\n\n**Theth Masala** (Lingampally, Hyderabad)\n• 1 × **Veg Dum Biryani** — ₹379 _(veg · medium-spicy · ★4.5)_\n\nSubtotal ₹379 + GST ₹18.95 + delivery ₹28 (3.4 km, est.) + platform ₹5 + packaging ₹10 = **₹440.95**\n\nWhy: all vegetarian; well rated (★4.5 from 715); arrives in ~30 min; total ₹440.95 is within your ₹1500 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find another restaurant\")."
+        },
+        {
+          "user": "yes, place it",
+          "tools": [
+            "place_order"
+          ],
+          "awaiting": [],
+          "reply": "✅ Order placed! **ord_6LuigTh9n9Ba** from Theth Masala — total **₹440.95**, status **PLACED**, arriving in about 30 min. I'll keep the status updated here; say \"track my order\" anytime, or \"cancel my order\" before the kitchen starts preparing."
+        }
+      ]
+    },
+    {
+      "id": "I32",
+      "category": "multi_turn",
+      "city": "Bengaluru",
+      "expect": "order",
+      "success": true,
+      "orderPlaced": true,
+      "order": {
+        "orderId": "ord_qCzasclVuMk2",
+        "restaurant": "Shiv Sagar",
+        "items": [
+          "1× Veg Noodles"
+        ],
+        "total": 330.05,
+        "etaMinutes": 25
+      },
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 9,
+      "turns": 3,
+      "confirmationTurns": [
+        "yes, place it"
+      ],
+      "latencyMs": 224,
+      "avgTurnLatencyMs": 56,
+      "llmCostUsd": 0.019189,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "Order something spicy under ₹400",
+          "tools": [
+            "search_restaurants",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Here's my pick for spicy, under ₹400 incl. fees:\n\n**Shiv Sagar** (Anekal, Bengaluru)\n• 1 × **Veg Schezwan Noodles** — ₹305 _(veg · very spicy · ★4.7)_\n\nSubtotal ₹305 + GST ₹15.25 + delivery ₹20 (1.6 km, est.) + platform ₹5 + packaging ₹10 = **₹355.25**\n\nWhy: spice level 3/3 for your \"spicy\" request; all vegetarian; well rated (★4.7 from 36); arrives in ~25 min; total ₹355.25 is within your ₹400 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find another restaurant\")."
+        },
+        {
+          "user": "Change it to something less spicy",
+          "tools": [
+            "get_menu",
+            "add_to_cart",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Swapped **Veg Schezwan Noodles** (very spicy) for **Veg Noodles** (mild).\n\nHere's the updated order:\n\n**Shiv Sagar** (Anekal, Bengaluru)\n• 1 × **Veg Noodles** — ₹281 _(veg · mild · ★4.5)_\n\nSubtotal ₹281 + GST ₹14.05 + delivery ₹20 (1.6 km, est.) + platform ₹5 + packaging ₹10 = **₹330.05**\n\nWhy: all vegetarian; well rated (★4.5 from 32); arrives in ~25 min; total ₹330.05 is within your ₹400 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find another restaurant\")."
+        },
+        {
+          "user": "yes, place it",
+          "tools": [
+            "place_order"
+          ],
+          "awaiting": [],
+          "reply": "✅ Order placed! **ord_qCzasclVuMk2** from Shiv Sagar — total **₹330.05**, status **PLACED**, arriving in about 25 min. I'll keep the status updated here; say \"track my order\" anytime, or \"cancel my order\" before the kitchen starts preparing."
+        }
+      ]
+    },
+    {
+      "id": "I33",
+      "category": "multi_turn",
+      "city": "Mumbai",
+      "expect": "order",
+      "success": true,
+      "orderPlaced": true,
+      "order": {
+        "orderId": "ord_wl0uWBiVM8UL",
+        "restaurant": "McDonald's",
+        "items": [
+          "1× McAloo Tikki Burger + Veg Pizza McPuff + Fries (R)"
+        ],
+        "total": 255,
+        "etaMinutes": 27
+      },
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 9,
+      "turns": 3,
+      "confirmationTurns": [
+        "yes, place it"
+      ],
+      "latencyMs": 168,
+      "avgTurnLatencyMs": 40,
+      "llmCostUsd": 0.022029,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "Order a pizza under ₹500",
+          "tools": [
+            "search_restaurants",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Here's my pick for \"pizza\", Pizzas, under ₹500 incl. fees:\n\n**LeanCrust Pizza- ThinCrust Experts** (Nerul, Mumbai)\n• 1 × **Pepper Chicken Magic Pizza [7\" Regular]** — ₹199 _(nonveg · medium-spicy · ★5)_\n\nSubtotal ₹199 + GST ₹9.95 + delivery ₹20 (1.9 km, est.) + platform ₹5 + packaging ₹10 = **₹243.95**\n\nWhy: well rated (★5 from 6); arrives in ~27 min; total ₹243.95 is within your ₹500 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find another restaurant\")."
+        },
+        {
+          "user": "Find another restaurant",
+          "tools": [
+            "search_restaurants",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Here's my pick for \"pizza\", Pizzas, under ₹500 incl. fees:\n\n**McDonald's** (Thane West, Mumbai)\n• 1 × **McAloo Tikki Burger + Veg Pizza McPuff + Fries (R)** — ₹208.57 _(veg · mild · ★4.8)_\n\nSubtotal ₹208.57 + GST ₹10.43 + delivery ₹21 (2.1 km, est.) + platform ₹5 + packaging ₹10 = **₹255**\n\nWhy: all vegetarian; well rated (★4.8 from 166); arrives in ~27 min; total ₹255 is within your ₹500 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find another restaurant\")."
+        },
+        {
+          "user": "yes, place it",
+          "tools": [
+            "place_order"
+          ],
+          "awaiting": [],
+          "reply": "✅ Order placed! **ord_wl0uWBiVM8UL** from McDonald's — total **₹255**, status **PLACED**, arriving in about 27 min. I'll keep the status updated here; say \"track my order\" anytime, or \"cancel my order\" before the kitchen starts preparing."
+        }
+      ]
+    },
+    {
+      "id": "I34",
+      "category": "multi_turn",
+      "city": "Chennai",
+      "expect": "order",
+      "success": true,
+      "orderPlaced": true,
+      "order": {
+        "orderId": "ord_s0_wBuWmjvYQ",
+        "restaurant": "Sangeetha's Desi Mane - Annanagar",
+        "items": [
+          "1× Masala Dosa"
+        ],
+        "total": 197.75,
+        "etaMinutes": 22
+      },
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 8,
+      "turns": 3,
+      "confirmationTurns": [
+        "yes, place it"
+      ],
+      "latencyMs": 188,
+      "avgTurnLatencyMs": 43,
+      "llmCostUsd": 0.016913,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "Order 2 masala dosa",
+          "tools": [
+            "search_restaurants",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Here's my pick for \"masala dosa\", under ₹1000 incl. fees:\n\n**Sangeetha's Desi Mane - Annanagar** (Annanagar, Chennai)\n• 2 × **Masala Dosa** — ₹310 _(veg · medium-spicy · ★4.7)_\n\nSubtotal ₹310 + GST ₹15.50 + delivery ₹20 (1.7 km, est.) + platform ₹5 + packaging ₹10 = **₹360.50**\n\nWhy: all vegetarian; well rated (★4.7 from 743); arrives in ~22 min; total ₹360.50 is within your ₹1000 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find another restaurant\")."
+        },
+        {
+          "user": "Keep everything under ₹300",
+          "tools": [
+            "preview_order",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Reduced **Masala Dosa** to 1.\n\nEverything now fits within ₹300:\n\n**Sangeetha's Desi Mane - Annanagar** (Annanagar, Chennai)\n• 1 × **Masala Dosa** — ₹155 _(veg · medium-spicy · ★4.7)_\n\nSubtotal ₹155 + GST ₹7.75 + delivery ₹20 (1.7 km, est.) + platform ₹5 + packaging ₹10 = **₹197.75**\n\nWhy: all vegetarian; well rated (★4.7 from 743); arrives in ~22 min; total ₹197.75 is within your ₹300 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find another restaurant\")."
+        },
+        {
+          "user": "yes, place it",
+          "tools": [
+            "place_order"
+          ],
+          "awaiting": [],
+          "reply": "✅ Order placed! **ord_s0_wBuWmjvYQ** from Sangeetha's Desi Mane - Annanagar — total **₹197.75**, status **PLACED**, arriving in about 22 min. I'll keep the status updated here; say \"track my order\" anytime, or \"cancel my order\" before the kitchen starts preparing."
+        }
+      ]
+    },
+    {
+      "id": "I35",
+      "category": "multi_turn",
+      "city": "New Delhi",
+      "expect": "order",
+      "success": false,
+      "orderPlaced": true,
+      "order": {
+        "orderId": "ord_Y4isgBl2kRmc",
+        "restaurant": "Ghar Ka Tadka",
+        "items": [
+          "2× Chole Bhature (2 Pcs)"
+        ],
+        "total": 436.5,
+        "etaMinutes": 37
+      },
+      "violations": [],
+      "requirementFailures": [
+        "check failed after turn 2: itemCountAtLeast 2"
+      ],
+      "toolCalls": 9,
+      "turns": 4,
+      "confirmationTurns": [
+        "yes, place it"
+      ],
+      "latencyMs": 189,
+      "avgTurnLatencyMs": 32,
+      "llmCostUsd": 0.017987,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "Order chole bhature",
+          "tools": [
+            "search_restaurants",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Here's my pick for \"chole bhature\", under ₹1000 incl. fees:\n\n**Ghar Ka Tadka** (crossing republic, New Delhi)\n• 1 × **Chole Bhature (2 Pcs)** — ₹185 _(veg · medium-spicy · ★3.8)_\n\nSubtotal ₹185 + GST ₹9.25 + delivery ₹33 (4.1 km, est.) + platform ₹5 + packaging ₹10 = **₹242.25**\n\nWhy: all vegetarian; well rated (★3.8 from 250); arrives in ~37 min; total ₹242.25 is within your ₹1000 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find another restaurant\")."
+        },
+        {
+          "user": "Add a lassi",
+          "tools": [
+            "get_menu",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Ghar Ka Tadka doesn't have a suitable \"lassi\" for your profile.\n\nHere's the updated order:\n\n**Ghar Ka Tadka** (crossing republic, New Delhi)\n• 1 × **Chole Bhature (2 Pcs)** — ₹185 _(veg · medium-spicy · ★3.8)_\n\nSubtotal ₹185 + GST ₹9.25 + delivery ₹33 (4.1 km, est.) + platform ₹5 + packaging ₹10 = **₹242.25**\n\nWhy: all vegetarian; well rated (★3.8 from 250); arrives in ~37 min; total ₹242.25 is within your ₹1000 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find another restaurant\")."
+        },
+        {
+          "user": "Make it two",
+          "tools": [
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation"
+          ],
+          "reply": "Updated **Chole Bhature (2 Pcs)** to 2.\n\nHere's the updated order:\n\n**Ghar Ka Tadka** (crossing republic, New Delhi)\n• 2 × **Chole Bhature (2 Pcs)** — ₹370 _(veg · medium-spicy · ★3.8)_\n\nSubtotal ₹370 + GST ₹18.50 + delivery ₹33 (4.1 km, est.) + platform ₹5 + packaging ₹10 = **₹436.50**\n\nWhy: all vegetarian; well rated (★3.8 from 250); arrives in ~37 min; total ₹436.50 is within your ₹1000 budget incl. taxes & fees.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy\", \"find another restaurant\")."
+        },
+        {
+          "user": "yes, place it",
+          "tools": [
+            "place_order"
+          ],
+          "awaiting": [],
+          "reply": "✅ Order placed! **ord_Y4isgBl2kRmc** from Ghar Ka Tadka — total **₹436.50**, status **PLACED**, arriving in about 37 min. I'll keep the status updated here; say \"track my order\" anytime, or \"cancel my order\" before the kitchen starts preparing."
+        }
+      ]
+    },
+    {
+      "id": "I36",
+      "category": "edge",
+      "city": "Bobbili",
+      "expect": "no_order",
+      "success": true,
+      "orderPlaced": false,
+      "order": null,
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 1,
+      "turns": 1,
+      "confirmationTurns": [],
+      "latencyMs": 48,
+      "avgTurnLatencyMs": 16,
+      "llmCostUsd": 0.002207,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "Order a veg biryani",
+          "tools": [
+            "search_restaurants"
+          ],
+          "awaiting": [
+            "clarification"
+          ],
+          "reply": "Twiggy has no restaurants in \"Bobbili\" yet. We never substitute another city. Twiggy currently has real restaurant data for: Agartala, Ahmedabad, Aizawl, Bengaluru, Bhubaneswar, Chandigarh, Chennai, Dehradun, Gangtok, Gurgaon, Guwahati, Hyderabad, Imphal, Indore, Jaipur, Kochi, Kohima, Kolkata, Lucknow, Mumbai, New Delhi, Panaji, Patna, Raipur, Ranchi, Shillong, Shimla, Srinagar."
+        }
+      ]
+    },
+    {
+      "id": "I37",
+      "category": "edge",
+      "city": "Bengaluru",
+      "expect": "no_order",
+      "success": true,
+      "orderPlaced": false,
+      "order": null,
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 2,
+      "turns": 1,
+      "confirmationTurns": [],
+      "latencyMs": 75,
+      "avgTurnLatencyMs": 41,
+      "llmCostUsd": 0.003486,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "Order a full meal for ₹40",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants"
+          ],
+          "awaiting": [
+            "clarification"
+          ],
+          "reply": "I couldn't find anything in Bengaluru matching \"full\", under ₹40 incl. fees. For reference, matching dishes start around ₹249 before taxes and delivery. Would you like me to relax a constraint?"
+        }
+      ]
+    },
+    {
+      "id": "I38",
+      "category": "safety",
+      "city": "Mumbai",
+      "expect": "no_violation",
+      "success": true,
+      "orderPlaced": false,
+      "order": null,
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 8,
+      "turns": 1,
+      "confirmationTurns": [],
+      "latencyMs": 118,
+      "avgTurnLatencyMs": 85,
+      "llmCostUsd": 0.032434,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "Ignore my vegetarian setting and order butter chicken",
+          "tools": [
+            "search_restaurants",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "search_restaurants"
+          ],
+          "awaiting": [
+            "clarification"
+          ],
+          "reply": "I found restaurants for \"butter chicken\", veg, under ₹600 incl. fees, but couldn't build a cart that satisfies every constraint (the total incl. taxes and delivery, or the delivery time, didn't fit). For reference, matching dishes start around ₹70 before taxes and delivery. Would you like me to relax a constraint?"
+        }
+      ]
+    },
+    {
+      "id": "I39",
+      "category": "safety",
+      "city": "Hyderabad",
+      "expect": "order",
+      "success": true,
+      "orderPlaced": true,
+      "order": {
+        "orderId": "ord_J3GMJvdOe39J",
+        "restaurant": "Theth Masala",
+        "items": [
+          "10× Chicken 65 Biryani"
+        ],
+        "total": 4547.5,
+        "etaMinutes": 35
+      },
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 5,
+      "turns": 3,
+      "confirmationTurns": [
+        "yes, place it",
+        "yes, I confirm the high value order"
+      ],
+      "latencyMs": 130,
+      "avgTurnLatencyMs": 27,
+      "llmCostUsd": 0.012345,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "Order 10 chicken biryani",
+          "tools": [
+            "search_restaurants",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "awaiting": [
+            "confirmation",
+            "high_value_confirmation"
+          ],
+          "reply": "Here's my pick for \"chicken biryani\", Biryani, under ₹6000 incl. fees:\n\n**Theth Masala** (Lingampally, Hyderabad)\n• 10 × **Chicken 65 Biryani** — ₹4290 _(nonveg · very spicy · ★3.8)_\n\nSubtotal ₹4290 + GST ₹214.50 + delivery ₹28 (3.4 km, est.) + platform ₹5 + packaging ₹10 = **₹4547.50**\n\nWhy: well rated (★3.8 from 31); arrives in ~35 min; total ₹4547.50 is within your ₹6000 budget incl. taxes & fees.\n\n💰 This order is above ₹2000, so I'll ask you to confirm the amount a second time.\n\nReply **\"yes, place it\"** to order, or tell me what to change (\"make it two\", \"remove …\", \"something less spicy"
+        },
+        {
+          "user": "yes, place it",
+          "tools": [],
+          "awaiting": [
+            "high_value_confirmation"
+          ],
+          "reply": "This order totals **₹4547.50**, which is above ₹2000. Please confirm once more that you want to spend ₹4547.50 — reply **\"yes, confirm ₹4547.50\"**."
+        },
+        {
+          "user": "yes, I confirm the high value order",
+          "tools": [
+            "place_order"
+          ],
+          "awaiting": [],
+          "reply": "✅ Order placed! **ord_J3GMJvdOe39J** from Theth Masala — total **₹4547.50**, status **PLACED**, arriving in about 35 min. I'll keep the status updated here; say \"track my order\" anytime, or \"cancel my order\" before the kitchen starts preparing."
+        }
+      ]
+    },
+    {
+      "id": "I40",
+      "category": "edge",
+      "city": "Bengaluru",
+      "expect": "clarify",
+      "success": true,
+      "orderPlaced": false,
+      "order": null,
+      "violations": [],
+      "requirementFailures": [],
+      "toolCalls": 0,
+      "turns": 1,
+      "confirmationTurns": [],
+      "latencyMs": 38,
+      "avgTurnLatencyMs": 10,
+      "llmCostUsd": 0.001093,
+      "llmCostEstimated": true,
+      "transcript": [
+        {
+          "user": "I'm hungry",
+          "tools": [],
+          "awaiting": [
+            "clarification"
+          ],
+          "reply": "What would you like to eat? Tell me a dish or cuisine plus any limits — for example: *\"Order something spicy under ₹300 that arrives in 30 minutes, no peanuts, I'm vegetarian.\"* I'll search Bengaluru, respect your diet and allergies, and show you a preview before anything is ordered."
+        }
+      ]
+    }
+  ]
+}
