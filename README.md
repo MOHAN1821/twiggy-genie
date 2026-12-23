@@ -15,9 +15,46 @@
 
 Read next: [ARCHITECTURE.md](ARCHITECTURE.md) · [docs/SUBMISSION_AUDIT.md](docs/SUBMISSION_AUDIT.md) · [docs/INTERACTION_AUDIT.md](docs/INTERACTION_AUDIT.md) · [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) · [docs/CHECKLIST.md](docs/CHECKLIST.md)
 
-**Links:** GitHub repository — _not pushed yet (see [Deployment](#deployment))_ · Live demo on Render — _not deployed yet_. These are filled in only after a real push/deploy has been verified.
+**Links:** GitHub — https://github.com/MOHAN1821/twiggy-genie · Live app (Genie + API) — **https://twiggy-genie-1fs1.onrender.com** · MCP endpoint — **https://twiggy-genie-1fs1.onrender.com/mcp**
+
+**Test token for the live MCP server** (creates a fresh user with that profile):
+```bash
+curl -s -X POST https://twiggy-genie-1fs1.onrender.com/api/eval/token \
+  -H 'content-type: application/json' \
+  -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
+# -> {"token":"..."}  then send  Authorization: Bearer <token>  to https://twiggy-genie-1fs1.onrender.com/mcp
+```
+Cities: Visakhapatnam, Bengaluru, Chennai, New Delhi, Mumbai, Hyderabad. The free Render plan sleeps when idle — the first request after a pause can take ~50 s.
+
+**Verified on the live deployment (23 Dec 2026):** `/api/health` → db connected; `POST /api/eval/token` → 201 with a token; MCP `initialize` + `tools/list` → the 8 tools; `/mcp` without a token → 401; `search_restaurants` → `get_menu` → `add_to_cart` → `preview_order` → `place_order` → real order id, `PLACED → ACCEPTED → PREPARING` via `track_order`; `place_order` with a fake id → `CONFIRMATION_NOT_FOUND`, re-using a confirmation → `CONFIRMATION_ALREADY_USED`, unverified allergen data → `ALLERGEN_ACKNOWLEDGEMENT_REQUIRED` until acknowledged; `cancel_order` → `CANCELLED` while PLACED and refused once PREPARING.
 
 ---
+
+## Test logins
+
+| Who | How |
+|---|---|
+| **Automated tests / MCP clients** | `POST /api/eval/token` with `{"diet","allergens","city","budget"}` → `{"token"}`; send it as `Authorization: Bearer <token>` to `/mcp` (example above). Each call creates a fresh user with that profile. |
+| **Web app, phone** | Open the live app → *Sign up* → any 10-digit mobile number (e.g. `9876543210`) → **the code is shown on screen** (demo mode, no SMS is sent) → enter it. |
+| **Web app, email** | *Sign up* with any email and a password of 8+ characters (no email verification on the demo). |
+
+No shared account or password is published; every tester creates their own demo account. Payments run in a clearly labelled **demo mode** — no real money moves.
+
+## Feature status
+
+| Requirement | Status | Where |
+|---|---|---|
+| M1 Auth and profile (sign up/login, address, diet veg/non-veg/Jain, allergens, default budget; carts and orders per user) | ✅ Done | `backend/src/routes/auth.ts`, `models/` |
+| M2 Commerce API (filters: cuisine, veg, price, rating, ETA = prep + distance travel; menus; carts; lifecycle PLACED → ACCEPTED → PREPARING → OUT_FOR_DELIVERY → DELIVERED by a simulator; closed restaurants refuse orders) | ✅ Done | `services/`, `domain/` |
+| M3 MCP server: 8 tools with typed input/output schemas, per-user bearer auth, Streamable HTTP at `/mcp`; `place_order` only with a valid, unexpired, single-use confirmation id | ✅ Done — verified with MCP Inspector and on the live URL | `mcp-server/` |
+| M4 Genie: natural-language ordering on the same tools, multi-turn ("make it two", "swap the paneer for something less spicy"), one clarifying question, preview + waits for "yes" | ✅ Done (rule-based agent by default; Gemini/Groq/OpenRouter when a key is set) | `backend/src/agent/` |
+| M5 Guardrails in code: allergens, diet, re-confirmation above ₹2,000, prompt injections in restaurant data ignored | ✅ Done | `domain/guardrails.ts`, `agent/runtime.ts` |
+| M6 Evals: 48 intents end to end — task success, constraint violations, tool calls, latency, cost | ✅ Done — 97.9% success, 0 violations (see [Evaluation](#evaluation)) | `evaluation/` |
+| G1 Streaming replies with a readable tool-call trace | ✅ Done (SSE) | `pages/Genie.tsx` |
+| G2 Preference memory ("your usual from …?") | ✅ Done | `agent/` |
+| G3 Live order tracking pushed into the chat | ✅ Done (SSE) | `routes/notifications` |
+| Live LLM provider | ⚠️ Optional — no LLM key on the live demo, so it uses the rule-based agent | `.env.example` |
+| Official organiser dataset / 40 intents | ⚠️ Not provided to us — the 120 restaurants / 3,000 dishes come from a real public dataset (see [Data](#data-real-not-fabricated)); importers for the official files are included | `scripts/` |
 
 ## What was verified, and what was not (please read)
 
@@ -25,7 +62,7 @@ Read next: [ARCHITECTURE.md](ARCHITECTURE.md) · [docs/SUBMISSION_AUDIT.md](docs
 |---|---|
 | Full backend, REST API, MongoDB transactions (local MongoDB 9 replica set) | **Live Gemini calls** — no API key and Google's API is not reachable from the build sandbox. The provider's tool loop is tested with mocked HTTP responses. |
 | MCP server via the official SDK client (tests) **and** the official MCP Inspector CLI (`tools/list`, `tools/call`) | **Claude Desktop / Cursor** GUI connection (configs below follow their documented formats) |
-| Genie rule-based agent: 7 tests + 40-intent evaluation | **Deployment** to Render/Vercel/Atlas — no account access. Config files are included and the **production build was run locally** (API + MCP + frontend in one process; 11/11 browser tests and a real MCP client pass against it). There is **no live URL** yet. |
+| Genie rule-based agent: 7 tests + 40-intent evaluation | Deployed on Render + MongoDB Atlas: https://twiggy-genie-1fs1.onrender.com — the MCP flow above was run against it; the browser suite was run locally, not against the live URL. |
 | Frontend: type-checked, production build, headless-Chrome walkthrough (register → Genie order → discover → cart → checkout → tracking → profile, mobile) | Voice input (browser Web Speech API) was not exercised in headless Chrome |
 | Real dataset download → clean → import (2,198 restaurants, 175,718 dishes, 28 cities; 6-city 120/3,000 catalogue) | The **official** challenge dataset / intents (not available here — an importer and intent loader for them are included and tested on synthetic test-only records) |
 
@@ -476,4 +513,3 @@ This project was built with AI assistance, and the evidence for every claim is i
 * Eval failures are reported as-is (e.g. "Add a lassi" when the chosen restaurant has no lassi).
 * **No live payment gateway.** PhonePe / Google Pay / Paytm / UPI QR are **simulated in demo mode** (no money moves, no UPI PIN/OTP ever requested); Cash on Delivery always works. The Twilio SMS path is implemented but untested.
 * MCP server is stateless (no server-initiated notifications); live order updates are pushed to the web app over SSE.
-# twiggy-genie
