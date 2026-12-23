@@ -53,7 +53,7 @@ No shared account or password is published; every tester creates their own demo 
 | G1 Streaming replies with a readable tool-call trace | ✅ Done (SSE) | `pages/Genie.tsx` |
 | G2 Preference memory ("your usual from …?") | ✅ Done | `agent/` |
 | G3 Live order tracking pushed into the chat | ✅ Done (SSE) | `routes/notifications` |
-| Live LLM provider | ⚠️ Optional — no LLM key on the live demo, so it uses the rule-based agent | `.env.example` |
+| Live LLM provider | ✅ The live demo runs Genie on **Google Gemini** (`gemini-3.5-flash-lite`, function calling); if Gemini fails or returns nothing usable, that turn is answered by the rule-based agent automatically | `agent/geminiProvider.ts`, `agent/genie.ts` |
 | Official organiser dataset / 40 intents | ⚠️ Not provided to us — the 120 restaurants / 3,000 dishes come from a real public dataset (see [Data](#data-real-not-fabricated)); importers for the official files are included | `scripts/` |
 
 ## What was verified, and what was not (please read)
@@ -423,6 +423,10 @@ Twiggy is new: restaurants are **not** partnered with us. The app keeps three th
 Diet (incl. Jain) and allergens are enforced in search, menu, add-to-cart, preview **and** again at placement; unknown allergen data is never treated as safe (explicit acknowledgement or `strict` blocking); budget includes all fees; > ₹2,000 needs a second confirmation; prices always come from the DB; confirmations are single-use, user-bound, expiring and invalidated by cart edits; Genie additionally cannot place an order in the same turn as the preview or without an explicit "yes". Restaurant text is treated as untrusted data. Details: [ARCHITECTURE.md §4–5](ARCHITECTURE.md).
 
 ## Evaluation
+
+> **Which agent the numbers below measure.** The scored run uses the **deterministic rule-based agent** (`npm run eval`, no LLM, $0, reproducible). The live demo runs Genie on **Gemini**, with the same tools and the same server-side guardrails (allergens, diet, ₹2,000 re-confirmation, confirmation ids and prompt-injection handling all run in code, whichever agent answers). The full eval was not re-run on Gemini: on Gemini's free tier one order takes several model calls of 3–8 s each and the run would exceed the free daily quota. To run it on an LLM yourself: set `GEMINI_API_KEY` and use `npm run eval -- --base-url https://<host>`.
+>
+> **Checked by hand on the live Gemini deployment (23 Dec 2026):** an ambiguous request ("I am hungry, get me something") → one clarifying question; "order paneer tikka" → search → add_to_cart → preview, waiting for "yes"; "make it two" → quantity 2 via update_cart and a new preview; the brief's example order (spicy, veg, under ₹300, no peanuts) → preview → asked to acknowledge unverified peanut data → order placed only after "yes". Latency on the free tier: about 15–35 s per ordering turn (the rule-based agent answers in under 1 s).
 
 ```bash
 npm run eval                                   # in-process, deterministic provider, all 40 intents
