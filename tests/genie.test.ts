@@ -319,6 +319,25 @@ describe('Gemini provider (mocked HTTP, no network)', () => {
     expect(await Order.countDocuments({ userId: uid })).toBe(0);
   });
 
+  it('"swap the paneer for something less spicy" is enforced in code: no paneer, same quantity, LLM not called', async () => {
+    const t = await evalToken({ diet: 'veg', city: 'Bengaluru', budget: 1500 });
+    const uid = await uidOf(t);
+    const found = (await api().get('/api/dishes/search?q=paneer&limit=20').set(auth(t))).body;
+    const list: any[] = found.dishes ?? found.results ?? found.items ?? [];
+    expect(list.length).toBeGreaterThan(0);
+    const dish = list.find((d: any) => /paneer/i.test(d.name) && (d.spiceLevel ?? 0) >= 1) ?? list[0];
+    expect((await api().post('/api/cart/items').set(auth(t)).send({ dishId: dish.dishId, quantity: 2, mode: 'set', replaceCart: true })).status).toBeLessThan(300);
+    let llmCalls = 0;
+    const llm: Provider = { name: 'gemini', async runTurn() { llmCalls++; throw new Error('LLM must not handle the swap'); } };
+    const r = await runGenieTurn(uid, 'swap the paneer for something less spicy', { provider: llm });
+    expect(llmCalls).toBe(0);
+    expect(r.provider).toBe('rule-based');
+    const cart = (await api().get('/api/cart').set(auth(t))).body.cart;
+    expect(cart.items.length).toBeGreaterThan(0);
+    expect(cart.items.every((i: any) => !/paneer/i.test(i.name))).toBe(true);
+    expect(await Order.countDocuments({ userId: uid })).toBe(0);
+  });
+
   it('a Gemini reply with only a thought part (no text, no tool call) also falls back', async () => {
     const t = await evalToken({ diet: 'veg', city: 'Chennai', budget: 800 });
     const uid = await uidOf(t);

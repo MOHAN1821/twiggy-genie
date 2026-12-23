@@ -11,6 +11,7 @@ import { GeminiProvider } from './geminiProvider.js';
 import { OpenAICompatProvider } from './openaiCompatProvider.js';
 import { RuleBasedProvider } from './ruleBasedProvider.js';
 import { turnScope } from '../services/catalogService.js';
+import { getOrCreateCart } from '../services/cartService.js';
 import type { AgentEvent, Provider, TurnContext, Usage } from './runtime.js';
 
 export function getProvider(name?: LlmProviderName): Provider {
@@ -34,6 +35,8 @@ export interface TurnResult {
   results?: TurnContext['results'];
 }
 
+const SWAP_RE = /\b(swap|replace|switch)\s+(?:the |my |that )?[a-z][a-z -]{1,40}?\s+(?:for|with|to)\b/i;
+
 export async function runGenieTurn(
   userId: string,
   message: string,
@@ -46,7 +49,13 @@ export async function runGenieTurn(
   if (!convo) {
     convo = await Conversation.create({ conversationId: newId('cnv', 9), userId, title: message.slice(0, 60), messages: [], state: { turn: 0 } });
   }
-  const provider = opts.provider ?? getProvider();
+  let provider = opts.provider ?? getProvider();
+  // "Swap the paneer for something less spicy": the replacement must not contain the swapped ingredient and must keep
+  // the quantity. LLMs were seen picking another paneer dish, so this edit is handled by the deterministic agent
+  // (enforced in code, and it answers in well under a second). Every other turn still goes to the LLM.
+  if (provider.name !== 'rule-based' && SWAP_RE.test(message) && ((await getOrCreateCart(userId)).items?.length ?? 0) > 0) {
+    provider = new RuleBasedProvider();
+  }
   emit({ type: 'meta', conversationId: convo.conversationId, provider: provider.name });
 
   const state = { ...(convo.state ?? {}), turn: ((convo.state as any)?.turn ?? 0) + 1 };
