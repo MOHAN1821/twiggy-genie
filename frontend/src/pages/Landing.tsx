@@ -1,7 +1,7 @@
 import { SUPPORTED_CITY_NAMES } from '../lib/cities';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Bot, Database, PlugZap, ShieldCheck, Sparkles } from 'lucide-react';
+import { Bot, Database, PlugZap, ShieldCheck } from 'lucide-react';
 import { Logo } from '../components/ui';
 import { api } from '../lib/api';
 import { useAuth } from '../lib/auth';
@@ -25,7 +25,6 @@ export default function Landing() {
       </header>
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-8 md:grid-cols-2 md:pt-16">
         <div className="animate-fade-up">
-          <span className="chip bg-white text-brand-700 shadow-sm ring-1 ring-brand-100"><Sparkles className="h-3 w-3" /> India AI Open · Round 2</span>
           <h1 className="mt-4 text-4xl font-extrabold leading-[1.1] tracking-tight md:text-6xl">
             Just say what you crave.<br />
             <span className="bg-gradient-to-r from-brand-500 to-chili-600 bg-clip-text text-transparent">Genie orders it — safely.</span>
@@ -71,7 +70,7 @@ export default function Landing() {
           </div>
         ))}
       </section>
-      <footer className="border-t border-stone-100 py-6 text-center text-xs text-stone-400">Twiggy + Genie · Built for India AI Open Round 2 · Data: public Swiggy listings (supplementary, not the official challenge dataset)</footer>
+      <footer className="border-t border-stone-100 py-6 text-center text-xs text-stone-400">Twiggy + Genie · Data: public Swiggy listings (supplementary, not the official challenge dataset)</footer>
     </div>
   );
 }
